@@ -1,5 +1,5 @@
 /* Money Basics v2 service worker: cache-first, fully offline after first load. */
-var CACHE = "money-basics-v3.5.1";
+var CACHE = "money-basics-v3.5.2";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-v3.svg", "./icon-v3-512.png", "./icon-v3-dark-512.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {

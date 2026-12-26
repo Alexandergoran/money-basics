@@ -586,6 +586,7 @@ details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
   color:var(--money); font-weight:700; text-decoration:underline;
   display:inline-block; padding:12px 4px; margin:-10px 0;
 }
+.monthly-btn{font-size:0.88rem; font-weight:600; text-align:left; padding:12px 0; margin:4px 0 -10px;}
 .stamp{
   display:inline-block; margin-top:var(--sp-4);
   padding:var(--sp-2) var(--sp-4);
@@ -982,9 +983,9 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <button type="button" id="mode-varies" aria-pressed="false" data-i18n="modeVaries">It changes</button>
     </div>
     <div class="row">
-      <label for="money-in"><span data-i18n="moneyInL">Money in this week</span>
-        <span class="hint" data-i18n="incSteadyHint">Paid monthly? Divide by 4.</span></label>
+      <label for="money-in" data-i18n="moneyInL">Money in this week</label>
       <div class="field"><span class="cur" aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" id="money-in" placeholder="0"></div>
+      <button type="button" class="linky monthly-btn" id="btn-monthly" data-i18n="monthlyBtn">Paid monthly? Get your weekly amount</button>
     </div>
     <div id="varies-box" hidden>
       <div class="grid2">
@@ -1545,7 +1546,9 @@ en:{
   budgetLede:"Enter what comes in and what you pay. The tape at the bottom shows what's left.",
   qPay:"How do you get paid?",
   modeSteady:"Same most weeks", modeVaries:"It changes",
-  moneyInL:"Money in this week", incSteadyHint:"Paid monthly? Divide by 4.",
+  moneyInL:"Money in this week", monthlyBtn:"Paid monthly? Get your weekly amount",
+  monthlyT:"Monthly pay to weekly", monthlyMsg:"A month is a little longer than 4 weeks. The app turns a year of pay into 52 equal weeks and fills in the amount for this week.",
+  monthlyL:"Pay each month", monthlyOk:"Fill in", monthlyDone:function(a){ return "Set to "+a+" a week"; },
   incLowL:"A low week for you", incNormalL:"A normal week",
   lowNote1:"Plan with your low week:",
   lowNote2:". Keep anything above that as backup.",
@@ -1771,7 +1774,9 @@ es:{
   budgetLede:"Escriba lo que entra y lo que paga. La cinta de abajo muestra lo que queda.",
   qPay:"¿Cómo le pagan?",
   modeSteady:"Casi igual cada semana", modeVaries:"Cambia",
-  moneyInL:"Dinero que entra esta semana", incSteadyHint:"¿Le pagan por mes? Divida entre 4.",
+  moneyInL:"Dinero que entra esta semana", monthlyBtn:"¿Le pagan por mes? Calcule su semana",
+  monthlyT:"De pago mensual a semanal", monthlyMsg:"Un mes dura un poco más de 4 semanas. La app reparte un año de pago en 52 semanas iguales y pone la cantidad de esta semana.",
+  monthlyL:"Pago de cada mes", monthlyOk:"Poner", monthlyDone:function(a){ return "Quedó en "+a+" por semana"; },
   incLowL:"Una semana baja para usted", incNormalL:"Una semana normal",
   lowNote1:"Planee con su semana baja:",
   lowNote2:". Guarde lo que pase de ahí como respaldo.",
@@ -1989,18 +1994,18 @@ es:{
 };
 
 /* ================= HELPERS ================= */
-var APP_VERSION = "3.5.1"; /* keep in step with CACHE in sw.js — every push bumps both */
+var APP_VERSION = "3.5.2"; /* keep in step with CACHE in sw.js — every push bumps both */
 function $(id){ return document.getElementById(id); }
 var device, prof; // device meta + active profile data
 function L(){ return STR[device.lang]; }
 function t(k){ return L()[k]; }
 function num(id){
   var el = $(id); if (!el) return 0;
-  var v = parseFloat(String(el.value).replace(/,/g,".").replace(/[^0-9.]/g,""));
+  var v = parseFloat(cleanAmount(el.value));
   return isNaN(v) || v < 0 ? 0 : v;
 }
 function parseAmt(s){
-  var v = parseFloat(String(s||"").replace(/,/g,".").replace(/[^0-9.]/g,""));
+  var v = parseFloat(cleanAmount(s || ""));
   return isNaN(v) || v <= 0 ? 0 : v;
 }
 function fmt(n){
@@ -2073,8 +2078,8 @@ function fastTap(el, handler){
   });
 }
 
-/* every decimal field, typed or pasted: digits plus one decimal point.
-   "$1,234.56" -> 1234.56 · "12,50" (es) -> 12.50 · letters never land. */
+/* how an amount is READ: digits plus one decimal point.
+   "$1,234.56" -> 1234.56 · "2,000" -> 2000 · "12,50" (es) -> 12.50 */
 function cleanAmount(s){
   s = String(s).replace(/[^0-9.,]/g, "");
   if (s.indexOf(".") !== -1) s = s.replace(/,/g, "");
@@ -2088,7 +2093,9 @@ function cleanAmount(s){
 document.addEventListener("input", function(e){
   var el = e.target;
   if (!el || el.tagName !== "INPUT" || el.getAttribute("inputmode") !== "decimal") return;
-  var clean = cleanAmount(el.value);
+  /* letters never land, but commas stay as typed: at "2," nobody can know yet
+     whether 2,000 or 2,50 is coming, and guessing turned $2,000 into $2 */
+  var clean = el.value.replace(/[^0-9.,]/g, "");
   if (clean !== el.value) el.value = clean;
 }, true);
 
@@ -3681,6 +3688,18 @@ $("money-in").addEventListener("input", function(){
   wk.f["money-in"] = this.value;
   wk.inSet = parseAmt(this.value) > 0; /* only THIS field and the + money add mint a real week */
   calcAll(); queueSave();
+});
+/* 12 months over 52 weeks, rounded down so the plan never counts money that isn't there */
+$("btn-monthly").addEventListener("click", function(){
+  openSheet({title:t("monthlyT"), message:t("monthlyMsg"), okLabel:t("monthlyOk"), field2:{label:t("monthlyL")}, onOk:function(_, monthly){
+    var weekly = Math.floor(monthly * 12 / 52);
+    if (weekly <= 0) return;
+    var wk = W();
+    wk.f["money-in"] = String(weekly);
+    wk.inSet = true;
+    profToFields(); calcAll(); persist(true);
+    toast(t("monthlyDone")(fmt(weekly)));
+  }});
 });
 $("inc-low").addEventListener("input", function(){
   prof.income.low = this.value; /* profile setting: no week materializes */
