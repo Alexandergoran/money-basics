@@ -404,37 +404,53 @@ function plan(p, today){
   r.food.give = give(r.food.ask);
   r.shortDue += r.food.ask - r.food.give;
 
-  var list = [], far = [];
+  var list = [], far = [], end = until, kept = 0;
   p.bills.forEach(function(b, i){
     var x, n;
-    function put(kind, owed, due){
-      var x = { id:b.id, type:b.type, name:b.name, owed:owed, due:due, every:b.every, later:kind > 0, more:kind === 1,
+    function put(kind, owed, due, more){
+      var x = { id:b.id, type:b.type, name:b.name, owed:owed, due:due, every:b.every, later:kind > 0, more:!!more, again:kind === 1,
         late:!!due && due < today, ask:owed, i:i, kind:kind, rank:TYPES.indexOf(b.type) };
-      list.push(x); return x;
+      list.push(x); if (kind === 2) far.push(x); return x;
     }
-    if (b.owed) x = put(b.due && b.due > until ? 2 : 0, b.owed, b.due);
-    if (b.owed && b.due > until) far.push(x);
+    if (b.owed) put(b.due && b.due > until ? 2 : 0, b.owed, b.due);
     /* the same bill can come due again before more money does */
-    n = times(b, today, until); if (n) put(1, int(n * b.amt), until);
+    n = times(b, today, until); if (n) put(1, int(n * b.amt), until, true);
+    /* and the next one after that is on its way, even right after this one is paid */
+    x = b.due && b.every !== "once" && b.amt ? b.due : "";
+    for (var g = 0; x && x <= until && g++ < 600;) x = step(x, b.every, b.dom);
+    if (x && b.owed === 0 && x === b.due) x = step(x, b.every, b.dom);
+    if (!x || daysBetween(today, x) > 31) return;
+    if (!b.owed && !n) put(2, b.amt, x, true); else if (x > end) end = x;
   });
-  /* Bills due after the next money: keep a share now. The pay to come is counted once,
-     after the food and the other bills it also has to cover. */
+  /* Bills due after the next money: keep an equal share from each pay. */
   far.sort(function(x, y){ return x.due < y.due ? -1 : x.due > y.due ? 1 : x.rank - y.rank || x.i - y.i; });
-  var kept = 0;
   far.forEach(function(x){
     var n = known ? paydaysBefore(nx, today, x.due) : 0, d = daysBetween(today, x.due);
-    if (!n) x.ask = d > 31 ? upDollar(x.owed * 31 / d) : x.owed; /* nothing sure is coming, so it has to come from this money */
-    else {
-      x.ask = upDollar(x.owed / (n + 1));
-      if (nx.amt){
-        var out = Math.max(0, food(daysBetween(until, x.due)) - (p.snap - snapUse));
-        far.forEach(function(y){ if (y.due <= x.due) out += y.owed; });
-        p.bills.forEach(function(b){ out += times(b, until, x.due) * b.amt; });
-        x.ask = Math.max(x.ask, out - n * nx.amt - kept);
-      }
-    }
+    x.ask = n ? upDollar(x.owed / (n + 1)) : d > 31 ? upDollar(x.owed * 31 / d) : x.owed; /* nothing sure is coming: it has to come from this money */
     x.ask = Math.min(x.ask, x.owed); kept += x.ask;
+    if (x.due > end) end = x.due;
   });
+  /* Then walk day by day to the last of them: food and bills go out, sure pay comes in.
+     The lowest point is what this money still has to cover. */
+  if (known && nx.amt){
+    var low = 0, d = until, out = 0, paid = 0, snap = p.snap - snapUse, pay = {}, g = 0, base = nx.was || nx.date, k = nx.date;
+    while (k && k <= end && g++ < 400){ pay[k] = 1; do { base = step(base, nx.every, nx.dom); } while (base && base <= k); k = base; }
+    var bill = {};
+    far.forEach(function(x){ if (!x.more) bill[x.due] = (bill[x.due] || 0) + x.owed; });
+    p.bills.forEach(function(b){
+      if (!b.due || b.every === "once" || !b.amt) return;
+      for (var q = step(b.due, b.every, b.dom), h = 0; q && q <= end && h++ < 600; q = step(q, b.every, b.dom)) if (q > until) bill[q] = (bill[q] || 0) + b.amt;
+    });
+    for (g = 0; d < end && g < 400; g++){
+      if (pay[d]) paid += nx.amt; /* pay that lands on the day a bill is due may be too late for it */
+      d = addDays(d, 1);
+      out += bill[d] || 0;
+      low = Math.max(low, out + Math.max(0, food(g + 1) - snap) - paid);
+    }
+    var rest = low - kept;
+    far.forEach(function(x){ if (rest > 0){ var m = Math.min(rest, x.owed - x.ask); x.ask += m; rest -= m; } });
+    if (rest > 0) list.push({ id:"", type:"", name:"", owed:rest, due:end, every:"once", later:true, more:true, ahead:true, late:false, ask:rest, i:0, kind:3, rank:0 });
+  }
   list.sort(function(x, y){
     return (LAST[x.type] || 0) - (LAST[y.type] || 0) || x.kind - y.kind || x.rank - y.rank || (x.due < y.due ? -1 : x.due > y.due ? 1 : 0) || x.i - y.i; });
   list.forEach(function(x){
@@ -642,7 +658,7 @@ en:{
   foodRow:function(d){ return "Food until " + d; }, foodRow7:"Food for 7 days",
   foodKeep:function(a){ return "Keep " + a; }, foodSnap:function(a){ return "SNAP covers " + a; }, foodT:"Food each week", foodAsk:"How much do you spend on food each week?",
   foodNone:"Add what you spend on food", foodShort:function(a){ return a + " short for food"; },
-  due:function(d){ return "Due " + d; }, late:function(d){ return "Was due " + d; }, noDue:"No due date", again:function(d){ return "Due again by " + d; },
+  due:function(d){ return "Due " + d; }, late:function(d){ return "Was due " + d; }, noDue:"No due date", ahead:function(d){ return "Food and bills until " + d; }, aheadP:"Your next pay will not cover all of it.", again:function(d){ return "Due again by " + d; },
   payNow:function(a){ return "Pay " + a + " now"; }, payPart:function(a,b){ return "You have " + a + " of " + b; }, payNone:function(a){ return a + " not covered"; }, wait:function(a){ return a + " can wait"; },
   keep:function(a,b){ return "Set aside " + a + " of " + b; }, keepPart:function(a,b){ return "Set aside " + a + " now. Try for " + b + "."; },
   iPaid:function(a){ return "I paid " + a; }, paidH:"Paid", paidOn:function(a,d){ return "Paid " + a + " " + d; }, paidMsg:function(a,n){ return n + ": paid " + a; }, undone:"Undone",
@@ -722,7 +738,7 @@ en:{
   peopleP:"Each person has their own numbers. Anyone holding this phone can open them.", inUse:"In use", addPerson:"Add a person", me:"Me", personName:"Name", personFull:"This phone can hold 6 people.", personDelQ:function(n){ return "Delete " + n + " and all of " + n + "'s numbers? You can't undo this."; }, hello:function(n){ return "Now showing: " + n; }, who:"Who is using the app?",
   privStart:"Use without saving", privStartP:"Start blank. Nothing is saved, and the numbers on this phone stay hidden.", privOn:"Not saving. Your numbers go away when you stop or close the app.", privStop:"Stop and clear",
   look:"Colors", light:"Light", dark:"Dark", auto:"Same as phone", size:"Text size", sizes:["Normal","Large","Largest"], cover:"Hide my numbers when I leave the app", coverP:"You tap to show them again. This is a cover, not a lock.", on:"On", off:"Off", covered:"Your numbers are hidden", show:"Show",
-  copyH:"Keep a copy", copyP:"If you lose or change this phone, your numbers are gone unless you keep a copy. Anyone who opens the copy can read it.", copyBtn:"Save a copy", copyIn:"Bring back a copy", copyBad:"That file is not a copy from this app.", copyQ:function(n){ return "Add these people from the copy: " + n + "? Nobody on this phone is deleted."; }, copyDone:"Your copy is here",
+  copyH:"Keep a copy", copyP:"If you lose or change this phone, your numbers are gone unless you keep a copy. Anyone who opens the copy can read it.", copyBtn:"Save a copy", copyIn:"Bring back a copy", copyTwin:"You will see the same name twice, because the numbers are different.", copyBad:"That file is not a copy from this app.", copyQ:function(n){ return "Add these people from the copy: " + n + "? Nobody on this phone is deleted."; }, copyDone:"Your copy is here",
   eraseH:"Erase", eraseMe:function(n){ return n ? "Erase " + n + "'s numbers" : "Erase my numbers"; }, eraseMeQ:function(n){ return "Erase all of " + (n ? n + "'s" : "your") + " numbers on this phone? You can't undo this."; }, eraseAll:"Erase everything on this phone", eraseAllQ:function(n){ return "This erases the numbers of everyone on this phone: " + n + ". You can't undo this."; }, eraseOk:"Erase", erased:"Erased",
   histP:"Show this to a landlord or case worker, or keep it for yourself. It is your own list, not a receipt from them.", histNone:"Nothing yet. When you tap \"I paid\", it shows here.", histIn:"Money in", histGoal:"Saved", oldH:"Weeks from the old app", oldLine:function(a,b){ return a + " in, " + b + " bills"; },
   aboutP:["Money Basics helps you see what to pay first and what is left. Alexander G., a student volunteer, built it for guests of the Hoboken Shelter.","What you type stays on this phone. There is no sign-up, no tracking and no ads. Links and calls leave the app.","This is general information, not legal or financial advice. A case worker or free lawyer can help with your own situation."],
@@ -766,7 +782,7 @@ es:{
   foodRow:function(d){ return "Comida hasta " + el(d); }, foodRow7:"Comida para 7 días",
   foodKeep:function(a){ return "Guarde " + a; }, foodSnap:function(a){ return "SNAP cubre " + a; }, foodT:"Comida cada semana", foodAsk:"¿Cuánto gasta en comida cada semana?",
   foodNone:"Agregue lo que gasta en comida", foodShort:function(a){ return "Le faltan " + a + " para comida"; },
-  due:function(d){ return "Vence " + el(d); }, late:function(d){ return "Venció " + el(d); }, noDue:"Sin fecha de pago", again:function(d){ return "Vence otra vez hasta " + el(d); },
+  due:function(d){ return "Vence " + el(d); }, late:function(d){ return "Venció " + el(d); }, noDue:"Sin fecha de pago", ahead:function(d){ return "Comida y cuentas hasta " + el(d); }, aheadP:"Su próximo pago no alcanza para todo.", again:function(d){ return "Vence otra vez hasta " + el(d); },
   payNow:function(a){ return "Pague " + a + " ahora"; }, payPart:function(a,b){ return "Tiene " + a + " de " + b; }, payNone:function(a){ return a + " sin cubrir"; }, wait:function(a){ return a + " puede esperar"; },
   keep:function(a,b){ return "Guarde " + a + " de " + b; }, keepPart:function(a,b){ return "Guarde " + a + " ahora. Trate de llegar a " + b + "."; },
   iPaid:function(a){ return "Ya pagué " + a; }, paidH:"Pagado", paidOn:function(a,d){ return "Pagó " + a + " " + el(d); }, paidMsg:function(a,n){ return n + ": pagó " + a; }, undone:"Deshecho",
@@ -840,7 +856,7 @@ es:{
   peopleP:"Cada persona tiene sus propios números. Quien tenga este teléfono puede abrirlos.", inUse:"En uso", addPerson:"Agregar una persona", me:"Yo", personName:"Nombre", personFull:"En este teléfono caben 6 personas.", personDelQ:function(n){ return "¿Borrar a " + n + " y todos sus números? No se puede deshacer."; }, hello:function(n){ return "Ahora se ve: " + n; }, who:"¿Quién usa la app?",
   privStart:"Usar sin guardar", privStartP:"Empiece en blanco. No se guarda nada, y los números de este teléfono quedan ocultos.", privOn:"No se guarda nada. Sus números se borran cuando termine o cierre la app.", privStop:"Terminar y borrar",
   look:"Colores", light:"Claro", dark:"Oscuro", auto:"Igual que el teléfono", size:"Tamaño de letra", sizes:["Normal","Grande","Más grande"], cover:"Tapar mis números cuando salgo de la app", coverP:"Toque para verlos otra vez. Los tapa, pero no los bloquea.", on:"Sí", off:"No", covered:"Sus números están tapados", show:"Mostrar",
-  copyH:"Guarde una copia", copyP:"Si pierde o cambia este teléfono, pierde sus números, a menos que guarde una copia. Quien abra la copia puede leerla.", copyBtn:"Guardar una copia", copyIn:"Recuperar una copia", copyBad:"Ese archivo no es una copia de esta app.", copyQ:function(n){ return "¿Agregar a estas personas de la copia: " + n + "? No se borra a nadie de este teléfono."; }, copyDone:"Su copia está aquí",
+  copyH:"Guarde una copia", copyP:"Si pierde o cambia este teléfono, pierde sus números, a menos que guarde una copia. Quien abra la copia puede leerla.", copyBtn:"Guardar una copia", copyIn:"Recuperar una copia", copyTwin:"Verá el mismo nombre dos veces, porque los números son diferentes.", copyBad:"Ese archivo no es una copia de esta app.", copyQ:function(n){ return "¿Agregar a estas personas de la copia: " + n + "? No se borra a nadie de este teléfono."; }, copyDone:"Su copia está aquí",
   eraseH:"Borrar", eraseMe:function(n){ return n ? "Borrar los números de " + n : "Borrar mis números"; }, eraseMeQ:function(n){ return "¿Borrar todos " + (n ? "los números de " + n : "sus números") + " en este teléfono? No se puede deshacer."; }, eraseAll:"Borrar todo en este teléfono", eraseAllQ:function(n){ return "Esto borra los números de todas las personas en este teléfono: " + n + ". No se puede deshacer."; }, eraseOk:"Borrar", erased:"Borrado",
   histP:"Muéstrelo al dueño o a un trabajador de caso, o guárdelo para usted. Es su propia lista, no un recibo de ellos.", histNone:"Todavía nada. Cuando toque \"Ya pagué\", aparece aquí.", histIn:"Recibió", histGoal:"Ahorró", oldH:"Semanas de la app anterior", oldLine:function(a,b){ return "Entró " + a + ", cuentas " + b; },
   aboutP:["Money Basics le ayuda a ver qué pagar primero y cuánto le queda. Alexander G., estudiante voluntario, la hizo para los huéspedes del Hoboken Shelter.","Lo que escriba se queda en este teléfono. No tiene que registrarse, y no hay rastreo ni anuncios. Los enlaces y las llamadas salen de la app.","Esta es información general, no consejo legal ni financiero. Un trabajador de caso o un abogado gratis puede ayudarle con su situación."],
@@ -901,7 +917,7 @@ function pkey(){ return "mb4.p." + dev.active; }
    Another open window can't be overwritten with old numbers. */
 function up(fn){
   var l = priv ? null : js(rd("mb4.device"));
-  if (l && Array.isArray(l.people) && !l.people.some(function(x){ return x && x.id === dev.active; }) && dev.people.length > 1) throw GONE;
+  if (!saveBad && l && Array.isArray(l.people) && !l.people.some(function(x){ return x && x.id === dev.active; }) && dev.people.length > 1) throw GONE;
   if (!priv && !saveBad && rd(pkey()) !== seen[pkey()]) p = loadP(dev.active);
   var out = fn(p);
   if (!priv) saved(wr(pkey(), p));
@@ -992,6 +1008,7 @@ document.addEventListener("input", function(e){
 var view = "now", tab = "now", open = null, ret = null, step = 0, pick = false, draft = {};
 /* The phone's Back button closes what is open, one thing at a time. depth is how many
    history entries are ours; it should match how many things there are to close. */
+var owner = "";
 var depth = 0, backT = 0, ours = false;
 function need(){ return (open ? 1 : 0) + (view !== tab ? 1 : 0) + step; }
 function hist(){
@@ -1002,8 +1019,11 @@ function hist(){
 }
 window.addEventListener("popstate", function(){
   if (ours){ ours = false; hist(); return; }
+  var at = 0; try { at = history.state && history.state.mb || 0; } catch(e){}
+  clearTimeout(backT);
+  if (at > depth){ depth = at; hist(); return; } /* that was Forward: nothing to reopen */
   if (!depth) return;
-  depth--; clearTimeout(backT);
+  depth--;
   if (open) closeSheet();
   else if (view !== tab){ view = tab; render(true); }
   else if (step){ if (tab === "now") step--; tab = view = "now"; render(true); }
@@ -1099,9 +1119,13 @@ function payList(r){
     (p.food === null ? "<span>" + t.foodNone + "</span>" : (f.snap ? "<span>" + esc(t.foodSnap(fmt(f.snap))) + "</span>" : "") + (p.cash === null ? "<span>" + fmt(f.ask) + "</span>" : f.ask || !f.snap ? '<span class="do">' + esc(t.foodKeep(fmt(f.give))) + "</span>" : "") +
       (short ? '<span class="no">' + esc(t.foodShort(fmt(short))) + "</span>" : "")) + "</span><em>" + t.change + "</em></button>" + (short ? advice("food") : "") + "</li>";
   r.items.forEach(function(x){
+    if (x.ahead){
+      h += '<li><div class="row">' + ic("wallet") + "<span><b>" + esc(t.ahead(dayF(x.due))) + "</b><span>" + t.aheadP + '</span><span class="' + (x.give >= x.ask ? "do" : "no") + '">' + esc(p.cash === null ? fmt(x.ask) : x.give >= x.ask ? t.foodKeep(fmt(x.give)) : t.keepPart(fmt(x.give), fmt(x.ask))) + "</span></span></div></li>";
+      return;
+    }
     var b = C.find(p.bills, x.id), full = x.give >= x.ask, s, cls = "do";
     if (p.cash === null) s = fmt(x.owed);
-    else if (x.more) s = full ? t.foodKeep(fmt(x.give)) : t.keepPart(fmt(x.give), fmt(x.ask));
+    else if (x.again) s = full ? t.foodKeep(fmt(x.give)) : t.keepPart(fmt(x.give), fmt(x.ask));
     else if (x.later) s = full ? t.keep(fmt(x.give), fmt(x.owed)) : t.keepPart(fmt(x.give), fmt(x.ask));
     else if (full) s = t.payNow(fmt(x.owed));
     else { cls = "no"; s = x.type === "debt" ? t.wait(fmt(x.ask - x.give)) : x.give ? t.payPart(fmt(x.give), fmt(x.owed)) : t.payNone(fmt(x.owed)); }
@@ -1257,7 +1281,9 @@ function look(){
 }
 /* answers typed but not saved yet live through a language change, Back, or a new day */
 function keepTyped(){
-  var f = $("setup") || $("ci"); if (!f) return;
+  var f = $("setup") || $("ci"), me = priv ? "guest" : dev.active;
+  if (owner !== me){ owner = me; draft = {}; return; } /* never carry one person's answers to another */
+  if (!f) return;
   Array.prototype.forEach.call(f.querySelectorAll("input,select"), function(x){ draft[x.id || x.name + "=" + x.value] = /radio|checkbox/.test(x.type) ? x.checked : x.value; });
 }
 function putTyped(){
@@ -1313,7 +1339,7 @@ function rcp(){
     if (ask > give) need.push(["l", n, fmt(ask - give)]);
   }
   if (r.food.ask) put(t.types.food, r.food.give, r.food.ask, true, "");
-  r.items.forEach(function(x){ put(bname(C.find(p.bills, x.id)), x.give, x.ask, x.later, x.due); });
+  r.items.forEach(function(x){ put(x.ahead ? t.ahead(dayF(x.due)) : bname(C.find(p.bills, x.id)), x.give, x.ask, x.later, x.more ? "" : x.due); });
   if (pay.length) a.push(["g", t.rPay]); a = a.concat(pay);
   if (keep.length) a.push(["g", t.rKeep]); a = a.concat(keep);
   if (need.length) a.push(["g", t.rNeed]); a = a.concat(need);
@@ -1363,11 +1389,13 @@ function billSheet(id){
     '<div id="b-full"' + (b && b.every !== "once" ? "" : " hidden") + ">" + field({ id:"b-amt", kind:"money", label:t.billFull, val:b ? b.amt : "", opt:1 }) + "</div>" + (b ? '<button type="button" class="btn danger" data-act="del-bill" data-id="' + id + '">' + t.billDel + "</button>" : ""), run:function(){
       var o = amount("b-owed", b ? "0" : "1"); if (o === null) return false; var a = amount("b-amt", ""); if (a === null) return false;
       var d = $("b-due").value, v = { type:$("b-type").value, name:$("b-name").value.trim(), every:$("b-every").value, due:C.isDate(d) ? d : "" };
-      if (v.due && (!b || v.due !== b.due)) v.dom = +v.due.slice(8), v.due = C.lastDue(v.due, v.every, v.dom, today);
+      if (v.due && (!b || v.due !== b.due || v.every !== b.every)) v.dom = +v.due.slice(8), v.due = C.lastDue(v.due, v.every, v.dom, today);
       if (v.type === "other" && !v.name){ err("b-name", t.eName); return false; }
       up(function(p){
         var x = b && C.find(p.bills, id);
         if (!x){ x = { id:"b" + (p.n++), dom:0, paidOn:"", pays:[] }; p.bills.push(x); }
+        /* a new day typed on a paid bill means the next one is due then */
+        if (b && !x.owed && !o && v.due > today && v.due !== x.due){ x.owed = -1; o = a || x.amt; }
         if (o !== x.owed){ x.pays = []; x.paidOn = o ? "" : today; }
         x.type = v.type; x.name = v.name; x.every = v.every; if (v.due !== x.due || v.dom) x.dom = v.dom || (v.due ? +v.due.slice(8) : 0); x.due = v.due; x.owed = o; x.amt = v.every !== "once" && a ? a : o || x.amt; p.ready = true;
       }); toast(t.billSaved); } });
@@ -1423,7 +1451,8 @@ function openCopy(f){
     if (!l.length){ usePerson(same); toast(t.copyDone); return; }
     var blankHere = dev.people.length === 1 && p.cash === null && !p.ready && !p.bills.length && !p.goals.length && !p.log.length;
     if (l.length + dev.people.length - (blankHere ? 1 : 0) > 6){ toast(t.personFull); return; }
-    ask(t.copyIn, t.copyQ(l.map(function(x){ return String(x.name || t.me).slice(0, 30); }).join(", ")), t.copyIn, function(){
+    var twin = !blankHere && l.some(function(x){ return dev.people.some(function(y){ return y.name === String(x.name || "").slice(0, 30); }); });
+    ask(t.copyIn, t.copyQ(l.map(function(x){ return String(x.name || t.me).slice(0, 30); }).join(", ")) + (twin ? " " + t.copyTwin : ""), t.copyIn, function(){
       var ok = true, first = "", add = [];
       l.forEach(function(x, i){ var id = blankHere && !i ? dev.active : "u" + Date.now().toString(36) + i; first = first || id; var d = C.normalize(x.data); d.ready = true; ok = wr("mb4.p." + id, d) && ok; add.push({ id:id, name:String(x.name || "").slice(0, 30) }); });
       upDev(function(d){ add.forEach(function(x){ var y = C.find(d.people, x.id); if (y) y.name = x.name; else d.people.push(x); }); d.active = first; });
@@ -1492,11 +1521,12 @@ $("main").addEventListener("submit", function(e){
   newDay();
   if (e.target.id === "setup") return safely(setupNext);
   if (e.target.id !== "ci") return;
+  safely(function(){
   var c = amount("ci-cash", "0"); if (c === null) return; var s = amount("ci-snap", ""); if (s === null) return;
   var paid = p.bills.filter(function(b){ return rval("ci-" + b.id) === "1"; }).map(function(b){ return b.id; });
   draft = {}; $("ci").id = "";
   up(function(p){ paid.forEach(function(id){ C.wasPaid(p, id, today); }); C.roll(p, today); C.count(p, c, s, today); delete p.fromOld; if (p.next.date && p.next.date <= today) C.nextDone(p, today); p.ready = true; });
-  render(true);
+  render(true); });
 });
 
 /* ================= START ================= */

@@ -60,6 +60,39 @@ t("rent due today comes before medicine next month, but not before debt gets it"
   r = C.plan(P({ cash:10000, bills:[{ type:"debt", owed:10000, due:T }, { type:"rent", owed:10000, due:"2027-01-05" }] }), T); eq(got(r,"b1").give, 10000); });
 t("future pay has to feed people too", function(){
   var r = C.plan(P({ cash:20000, food:10000, next:{ date:"2026-12-29", amt:10000, sure:true, every:"week" }, bills:[{ type:"rent", owed:10000, due:"2027-01-12" }] }), T); eq([r.left, got(r,"b0").ask], [0, 10000]); });
+/* a second, separate way to work it out: live it day by day, spend what is "left" today */
+function runsOut(p, r, end){
+  var cash = p.cash - r.left, day = T, snap = p.snap, pays = {}, d = p.next.date, k;
+  if (p.next.sure) for (k = 0; d && k < 60; k++){ if (d > T) pays[d] = 1; d = C.step(d, p.next.every, p.next.dom); }
+  var due = {}; function add(x, a){ x = x || T; if (x < T) x = T; due[x] = (due[x] || 0) + a; }
+  p.bills.forEach(function(b){ if (b.owed) add(b.due, b.owed);
+    if (b.due && b.every !== "once") for (var x = C.step(b.due, b.every, b.dom), i = 0; x <= end && i < 99; i++, x = C.step(x, b.every, b.dom)) if (x > T) add(x, b.amt); });
+  for (k = 0; day <= end; k++, day = C.addDays(day, 1)){
+    cash -= due[day] || 0;
+    if (k){ var f = (p.food || 0) / 7, s = Math.min(snap, f); snap -= s; cash -= f - s; }
+    if (cash < -1) return day;
+    if (pays[day]) cash += p.next.amt;
+  }
+  return "";
+}
+t("what it calls free really is free, 20,000 made-up people", function(){
+  var s = 11, tried = 0; function rnd(k){ s = (s * 16807) % 2147483647; return s % k; }
+  for (var i = 0; i < 20000; i++){
+    var bills = []; for (var j = rnd(5); j > 0; j--) bills.push({ type:C.TYPES[rnd(10)], owed:(1 + rnd(400)) * 100, due:C.addDays(T, rnd(32)), every:C.EVERY[rnd(4)] });
+    var p = P({ cash:rnd(1500) * 100, snap:rnd(3) ? 0 : rnd(30000), food:rnd(120) * 100, bills:bills, next:{ date:C.addDays(T, 1 + rnd(16)), amt:(1 + rnd(700)) * 100, sure:true, every:C.EVERY[rnd(4)] } });
+    p.next.dom = +p.next.date.slice(8); if (rnd(4) === 0 && p.bills[0]) C.pay(p, "b0", p.bills[0].owed, T);
+    var r = C.plan(p, T); if (r.state !== "ok" || !r.left) continue;
+    var end = r.until; p.bills.forEach(function(b){ if (b.owed && b.due > end) end = b.due; });
+    p.bills.forEach(function(b){ if (b.every === "once") return; for (var x = b.due; x <= r.until || (!b.owed && x === b.due); ) x = C.step(x, b.every, b.dom); if (C.daysBetween(T, x) <= 31 && x > end) end = x; });
+    tried++; eq([i, runsOut(p, r, end)], [i, ""]);
+  }
+  assert(tried > 3000); });
+t("food before a later bill is held back", function(){
+  var r = C.plan(P({ cash:90000, food:10000, next:{ date:"2026-12-25", amt:5000, sure:true, every:"week" }, bills:[{ type:"rent", owed:30000, due:"2027-01-15" }] }), T);
+  assert(r.left <= 41000, r.left); });
+t("the day after paying looks like the day of paying", function(){
+  var p = P({ cash:100000, bills:[{ type:"rent", owed:70000, due:T, every:"month" }] }); C.pay(p, "b0", 70000, T);
+  var a = C.plan(p, T); C.roll(p, "2026-12-23"); var b = C.plan(p, "2026-12-23"); eq([a.left, a.short], [b.left, b.short]); });
 t("money always adds up", function(){
   var s = 7; function rnd(k){ s = (s * 16807) % 2147483647; return s % k; }
   for (var i = 0; i < 20000; i++){
