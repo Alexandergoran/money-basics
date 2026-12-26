@@ -36,6 +36,7 @@ if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
 /* ============ TOKENS — Charcoal Ledger ============ */
 /* light: derived from the same system (money green nudged for AA on white) */
 :root{
+  color-scheme:light;
   --bg:#F6F7F6;
   --deep:#EDEFED;
   --surface:#FFFFFF;
@@ -44,14 +45,11 @@ if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
   --muted:#565E68;
   --line:#E2E5E2;
   --line-strong:#B4BAB6;
-  --shadow:0 1px 2px rgba(21,24,29,0.05), 0 3px 10px rgba(21,24,29,0.07);
   --money:#177245;
   --accent-bg:#177245;
   --accent-ink:#FFFFFF;
-  --acc-green:#177245;  --acc-green-dim:#DFF0E6;
-  --acc-amber:#8A6114;  --acc-amber-dim:#F4EBD8;
-  --acc-blue:#2D6CB0;   --acc-blue-dim:#DFEAF5;
-  --acc-purple:#8A4FA8; --acc-purple-dim:#EFE4F5;
+  --acc-green:#177245;
+  --acc-amber:#8A6114;
   --seg-2:#3E9268; --seg-3:#2A6B4C;
   --caution:#B23B25;
   --track:#E4E7E4;
@@ -62,7 +60,7 @@ if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
   --focus:#177245;
   --scrim:rgba(21,24,29,0.45);
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:36px; --sp-7:56px;
-  --r-card:20px; --r-tile:14px; --r-ctl:12px;
+  --r-card:14px; --r-tile:10px; --r-ctl:10px;
   --font-ui:"Archivo", -apple-system, "Segoe UI", sans-serif;
   --font-money:"Plex Mono", ui-monospace, "SF Mono", "Roboto Mono", Menlo, monospace;
   --z-rail:10; --z-scrim:25; --z-tape:30; --z-tabbar:32; --z-toast:40;
@@ -70,16 +68,14 @@ if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
 }
 /* dark: design-exact Charcoal Ledger values */
 html[data-theme="dark"]{
+  color-scheme:dark;
   --bg:#15181D; --deep:#0E1013; --surface:#1A1E24; --surface2:#1E2228;
   --ink:#F2F3F1; --muted:#8A929C;
   --line:#262B32; --line-strong:#33383F;
-  --shadow:none;
   --money:#8FE3AE;
   --accent-bg:#8FE3AE; --accent-ink:#0E1013;
-  --acc-green:#5FAE83;  --acc-green-dim:#22331F;
-  --acc-amber:#E8B04C;  --acc-amber-dim:#2C2418;
-  --acc-blue:#7FB2E8;   --acc-blue-dim:#1E2530;
-  --acc-purple:#C99AE0; --acc-purple-dim:#291E2C;
+  --acc-green:#5FAE83;
+  --acc-amber:#E8B04C;
   --seg-2:#5FAE83; --seg-3:#3D7458;
   --caution:#E0705A;
   --track:#262B32;
@@ -88,16 +84,14 @@ html[data-theme="dark"]{
 }
 @media (prefers-color-scheme: dark){
   html:not([data-theme="light"]):not([data-theme="dark"]){
+    color-scheme:dark;
     --bg:#15181D; --deep:#0E1013; --surface:#1A1E24; --surface2:#1E2228;
     --ink:#F2F3F1; --muted:#8A929C;
     --line:#262B32; --line-strong:#33383F;
-    --shadow:none;
     --money:#8FE3AE;
     --accent-bg:#8FE3AE; --accent-ink:#0E1013;
-    --acc-green:#5FAE83;  --acc-green-dim:#22331F;
-    --acc-amber:#E8B04C;  --acc-amber-dim:#2C2418;
-    --acc-blue:#7FB2E8;   --acc-blue-dim:#1E2530;
-    --acc-purple:#C99AE0; --acc-purple-dim:#291E2C;
+    --acc-green:#5FAE83;
+    --acc-amber:#E8B04C;
     --seg-2:#5FAE83; --seg-3:#3D7458;
     --caution:#E0705A;
     --track:#262B32;
@@ -181,12 +175,11 @@ h1.wordmark .wb{color:var(--money);}
   border-radius:var(--r-card);
   padding:var(--sp-5) var(--sp-4);
   margin-bottom:var(--sp-4);
-  box-shadow:var(--shadow);
 }
 .hero .hero-cols{display:flex; justify-content:space-between; align-items:flex-end; gap:var(--sp-3);}
 .hero .hero-cols .right{text-align:right;}
 .hero .hero-label{
-  font-size:0.7rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
+  font-size:0.82rem; font-weight:600;
   color:var(--muted); margin-bottom:4px;
 }
 .hero .hero-fig{
@@ -201,7 +194,7 @@ h1.wordmark .wb{color:var(--money);}
 }
 .segbar span{height:100%;}
 .hero .hero-line{
-  font-family:var(--font-money); font-weight:600; font-size:0.94rem;
+  font-weight:600; font-size:0.94rem;
   color:var(--money);
 }
 .hero .hero-line.neg{color:var(--caution);}
@@ -235,7 +228,7 @@ h2.greet-line{color:var(--muted); font-size:0.94rem; font-weight:400; letter-spa
 
 /* ============ PANELS ============ */
 main{min-height:60vh;}
-section[role="tabpanel"]{padding-top:var(--sp-3);}
+#panel-goals, #panel-learn{padding-top:var(--sp-3);} /* no week bar above these two */
 h2{font-size:1.5rem; line-height:1.15; margin-bottom:var(--sp-2); font-weight:800; letter-spacing:-0.02em;}
 h3{font-size:1.02rem; margin:var(--sp-5) 0 var(--sp-3); font-weight:700;}
 .lede{color:var(--muted); font-size:0.92rem; margin-bottom:var(--sp-4); max-width:52ch;}
@@ -245,7 +238,6 @@ h3{font-size:1.02rem; margin:var(--sp-5) 0 var(--sp-3); font-weight:700;}
   border-radius:var(--r-card);
   padding:var(--sp-4);
   margin-bottom:var(--sp-3);
-  box-shadow:var(--shadow);
 }
 .card > .q{font-weight:700; font-size:0.98rem; margin-bottom:var(--sp-3);}
 .q .hint{margin-top:2px;}
@@ -253,22 +245,17 @@ h3{font-size:1.02rem; margin:var(--sp-5) 0 var(--sp-3); font-weight:700;}
 /* essentials: category cards with underline progress */
 .ess-top .field input[type="text"]{min-height:48px; text-align:right; padding-right:12px;}
 .btn.ghost{
-  border:1.5px dashed var(--line-strong); background:none; color:var(--muted);
-  box-shadow:none;
+  background:none; color:var(--muted);
 }
 .btn.ghost:hover{color:var(--ink); border-color:var(--muted);}
 
-/* category tiles + dots */
+/* category tiles: one neutral tone; color is reserved for money and state */
 .cat-tile{
   width:44px; height:44px; border-radius:var(--r-tile); flex:none;
+  background:var(--surface2); color:var(--muted);
   display:flex; align-items:center; justify-content:center;
 }
 .cat-tile .icon{width:20px; height:20px;}
-.cat-dot{width:10px; height:10px; border-radius:50%; flex:none; display:inline-block; margin-right:8px; vertical-align:baseline;}
-.tone-green .cat-tile, .cat-tile.tone-green{background:var(--acc-green-dim); color:var(--acc-green);}
-.tone-amber .cat-tile, .cat-tile.tone-amber{background:var(--acc-amber-dim); color:var(--acc-amber);}
-.tone-blue .cat-tile, .cat-tile.tone-blue{background:var(--acc-blue-dim); color:var(--acc-blue);}
-.tone-purple .cat-tile, .cat-tile.tone-purple{background:var(--acc-purple-dim); color:var(--acc-purple);}
 
 /* ============ FORMS ============ */
 .row{margin-bottom:var(--sp-4);}
@@ -341,10 +328,11 @@ select{
 .chip{
   display:inline-flex; align-items:center; gap:6px;
   min-height:48px; padding:0 var(--sp-4);
-  font-family:var(--font-money); font-size:0.9rem; font-weight:600;
+  font-size:0.9rem; font-weight:600;
   background:var(--surface2); color:var(--ink);
   border:1.5px solid var(--line); border-radius:999px; cursor:pointer;
 }
+.chip[data-gadd]{font-family:var(--font-money);}
 .chip:hover{border-color:var(--muted);}
 .chip .icon{width:16px; height:16px;}
 .chip-group{display:inline-flex;}
@@ -374,7 +362,8 @@ select{
 .switch[aria-checked="true"]::after{transform:translateX(20px);}
 
 /* ============ LIST ROWS (You / Settings) ============ */
-.rows{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); overflow:hidden; margin-bottom:var(--sp-4); box-shadow:var(--shadow);}
+.rows{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); overflow:hidden; margin-bottom:var(--sp-4);}
+#plan-summary{padding:0; overflow:hidden;}
 .rowitem{
   display:flex; align-items:center; gap:var(--sp-3);
   width:100%; min-height:60px; padding:var(--sp-2) var(--sp-4);
@@ -392,8 +381,8 @@ select{
 .rowitem.static{cursor:default;}
 .rowitem.static:hover{background:none;}
 .group-h{
-  font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
-  color:var(--muted); margin:var(--sp-5) 0 var(--sp-2); padding:0 var(--sp-1);
+  font-size:0.94rem; font-weight:700;
+  margin:var(--sp-5) 0 var(--sp-2);
 }
 .you-head{display:flex; align-items:center; gap:var(--sp-4); padding:var(--sp-4) 0 var(--sp-2);}
 .avatar{
@@ -446,11 +435,9 @@ select{
 
 /* ============ BILLS ALLOCATOR ============ */
 .avail-fig{font-family:var(--font-money); font-size:2rem; font-weight:600; line-height:1.15; color:var(--money);}
-.bill{
-  background:var(--surface); border:1px solid var(--line);
-  border-radius:var(--r-card); box-shadow:var(--shadow);
-  padding:var(--sp-3) var(--sp-4); margin-bottom:10px;
-}
+#bill-list, .folds{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card);}
+.bill{padding:var(--sp-3) var(--sp-4);}
+.bill + .bill, .folds details + details{border-top:1px solid var(--line);}
 .bill .toprow{display:flex; align-items:flex-start; gap:var(--sp-3);}
 .bill input[type="checkbox"]{
   flex:none; width:24px; height:24px;
@@ -475,20 +462,17 @@ button.verdict-chip{cursor:pointer;}
 .bill .verdict-chip.done{border:2px solid var(--money); color:var(--money); background:none;}
 .bill .verdict-chip.part{border:1.5px solid var(--money); color:var(--money);}
 .bill .verdict-chip.waits{border:1.5px solid var(--line-strong); color:var(--muted);}
-.bill .owed-row{margin:var(--sp-3) 0 0 52px; max-width:220px;}
+/* the verdict sits beside the amount, so the bill's name keeps the full width */
+.bill .owed-row{margin:var(--sp-3) 0 0 36px; display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2) var(--sp-3);}
+.bill .owed-row label{flex:1 0 100%; margin-bottom:0;}
+.bill .owed-row .field{flex:1 1 110px; max-width:220px;}
 .bill .script{
-  margin:var(--sp-3) 0 0 52px; font-size:0.8rem; color:var(--muted);
+  margin:var(--sp-3) 0 0 36px; font-size:0.8rem; color:var(--muted);
   padding:var(--sp-2) var(--sp-3);
   background:var(--surface2); border-radius:var(--r-ctl);
 }
 
 /* ============ LEARN ============ */
-details{
-  background:var(--surface);
-  border:1px solid var(--line); border-radius:var(--r-card);
-  margin-bottom:var(--sp-3);
-  box-shadow:var(--shadow);
-}
 summary{
   list-style:none; cursor:pointer;
   min-height:56px; padding:var(--sp-4);
@@ -506,19 +490,17 @@ details .body p{margin-bottom:var(--sp-3); max-width:60ch;}
 details .body p:last-child{margin-bottom:0;}
 details .body ol, details .body ul{margin:0 0 var(--sp-3) 1.2em;}
 details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
-#panel-learn h3{
-  font-size:0.72rem; font-weight:700; letter-spacing:0.13em; text-transform:uppercase;
-  color:var(--muted); margin:var(--sp-5) 0 var(--sp-3);
-}
+#panel-learn h3{margin:var(--sp-6) 0 var(--sp-2);}
+#panel-learn .lede + h3{margin-top:var(--sp-5);}
 .where{font-family:var(--font-money); font-size:0.84rem; font-weight:600;}
-.fee-cost{font-family:var(--font-money); font-size:0.98rem; font-weight:600; margin-top:var(--sp-3);}
-.fee-cost .yr{color:var(--caution);}
+.fee-cost{font-size:0.98rem; font-weight:600; margin-top:var(--sp-3);}
+.fee-cost .yr{font-family:var(--font-money); color:var(--caution);}
 .free-move{margin-top:var(--sp-3); padding-top:var(--sp-3); border-top:1px solid var(--line); font-size:0.88rem;}
 .free-move b{color:var(--money);}
 .weightbar{display:flex; align-items:center; gap:var(--sp-2); margin-bottom:var(--sp-2); font-size:0.85rem;}
 .weightbar .wb-label{flex:1;}
 .weightbar .wb-track{flex:1.4; height:9px; background:var(--track); border-radius:999px; overflow:hidden;}
-.weightbar .wb-fill{height:100%; background:var(--acc-green); border-radius:999px;}
+.weightbar .wb-fill{display:block; height:100%; background:var(--acc-green); border-radius:999px;}
 .weightbar .wb-pct{font-family:var(--font-money); font-weight:600; width:48px; text-align:right;}
 
 /* ============ THE TAPE (receipt: stays paper in both themes) ============ */
@@ -584,6 +566,7 @@ details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
 }
 .receipt .line{display:flex; justify-content:space-between; gap:var(--sp-3); padding:2px 0;}
 .receipt .line .lbl{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.receipt .line .amt{flex:none; white-space:nowrap;}
 .receipt .line.total{
   border-top:1.5px dashed var(--tape-rule);
   margin-top:var(--sp-2); padding-top:var(--sp-2); font-weight:600;
@@ -593,6 +576,7 @@ details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
   border-top:1.5px dashed var(--tape-rule);
   color:var(--tape-muted); font-size:0.7rem; letter-spacing:0.14em;
 }
+.receipt .sect:first-child{border-top:none; margin-top:0; padding-top:0;}
 .receipt .line.subh{margin-top:6px; color:var(--tape-muted); font-size:0.68rem; letter-spacing:0.12em;}
 .receipt .line.sub{padding-left:14px; font-size:0.72rem; color:var(--tape-muted);}
 .receipt .amt.neg{color:#9E3226;}
@@ -660,7 +644,10 @@ details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
   max-width:calc(50vw - 40px);
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
 }
-@media (max-width: 355px){ #tape-lbl{max-width:calc(50vw - 56px);} }
+@media (max-width: 355px){
+  #tape-lbl{max-width:calc(50vw - 56px);}
+  .monogram{display:none;} /* the name needs the room more than the tile does */
+}
 /* the wordmark truncated to "money…" beside the EN/ES pill on a 375px phone:
    stack it on two lines there instead of clipping */
 @media (max-width: 430px){
@@ -689,7 +676,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   margin-top:var(--sp-3); text-align:center;
   font-family:var(--font-money); font-size:0.7rem; letter-spacing:0.12em; color:var(--muted);
 }
-.add-row.caution{color:var(--caution);}
+.add-row.caution, .add-row.caution .cat-tile{color:var(--caution);}
 .add-row.armed{color:var(--caution); font-weight:800;}
 .add-rows{display:flex; flex-direction:column;}
 .add-row{
@@ -755,7 +742,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .pick-foot .btn{margin-bottom:0; width:auto;}
 .pick-leg-btn{
   min-height:48px; padding:0 10px; background:none; border:none; cursor:pointer;
-  font-size:0.72rem; font-weight:700; letter-spacing:0.1em; color:var(--muted);
+  font-size:0.88rem; font-weight:600; color:var(--muted);
 }
 .pick-leg-btn:hover{color:var(--ink);}
 
@@ -807,13 +794,14 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
     box-shadow:none;
     padding:0 calc((100% - 660px) / 2);
   }
-  .tabbar button{
+  .tabbar button[data-controls]{
     flex:none; max-width:none; flex-direction:row; gap:8px;
     min-height:52px; padding:0 var(--sp-3);
     font-size:0.88rem;
+    justify-content:center; padding-top:0;
     border-bottom:3px solid transparent;
   }
-  .tabbar button[aria-current="page"]{border-bottom-color:var(--money);}
+  .tabbar button[data-controls][aria-current="page"]{border-bottom-color:var(--money);}
   .tabbar .badge{top:10px; right:2px;}
   .tape{bottom:0;}
 }
@@ -976,8 +964,8 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   <h2 class="greet-line" id="greet" data-i18n="budgetH">Plan your week</h2>
   <div class="hero" id="hero">
     <div class="hero-cols">
-      <div><p class="hero-label" id="hero-in-l">IN</p><p class="hero-fig mint" id="hero-in-fig">$0</p></div>
-      <div class="right"><p class="hero-label" id="hero-out-l">PLANNED OUT</p><p class="hero-fig" id="hero-out-fig">$0</p></div>
+      <div><p class="hero-label" id="hero-in-l">Money in</p><p class="hero-fig mint" id="hero-in-fig">$0</p></div>
+      <div class="right"><p class="hero-label" id="hero-out-l">Planned out</p><p class="hero-fig" id="hero-out-fig">$0</p></div>
     </div>
     <div class="segbar" id="hero-segbar" aria-hidden="true"></div>
     <p class="hero-line" id="hero-line" aria-live="polite">$0</p>
@@ -1011,13 +999,13 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   <p class="group-h" data-i18n="planSumH">Your plan</p>
   <div class="card" id="plan-summary">
     <button type="button" class="rowitem" id="sum-bills">
-      <span class="cat-tile tone-amber" aria-hidden="true"><svg class="icon"><use href="#i-list-ordered"/></svg></span>
+      <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-list-ordered"/></svg></span>
       <span class="grow" data-i18n="tabBills">Bills</span>
       <span class="val" id="sum-bills-val"></span>
       <svg class="icon chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
     </button>
     <button type="button" class="rowitem" id="sum-goals">
-      <span class="cat-tile tone-blue" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
+      <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
       <span class="grow" data-i18n="tabGoals">Goals</span>
       <span class="val" id="sum-goals-val"></span>
       <svg class="icon chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
@@ -1051,7 +1039,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   <div id="bill-list"><!-- rows built by JS --></div>
 
   <div class="note">
-    <span data-i18n="billsNote">Can't cover everything? Pay in this order until the cash runs out. Then call the rest before the due date. Most companies will set up a plan. Call 211 for bill help.</span>
+    <span data-i18n="billsNote">If you can't cover everything, pay in this order until the money runs out. Call the others before the due date. Most companies will set up a payment plan. Call 211 for help with bills.</span>
   </div>
 </section>
 
@@ -1064,22 +1052,23 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   <div id="goal-list"></div>
 
   <div class="empty" id="goals-empty" hidden>
-    <p data-i18n="goalsEmpty">No goals yet. Tap + to add your first goal.</p>
+    <p data-i18n="goalsEmpty">No goals yet. Tap + below to add your first goal.</p>
   </div>
 
   <div class="card">
     <p class="q" data-i18n="goalWhereH">Where to keep savings</p>
-    <p style="font-size:0.88rem" data-i18n="goalWhere">Cash at hand gets spent. A BankOn savings account is free, has no minimum, and you can take the money out the day you need it. Find one at bankon.org.</p>
+    <p style="font-size:0.88rem" data-i18n="goalWhere">Cash is easy to spend. A BankOn savings account is free, has no minimum, and you can take the money out the day you need it. Find one at bankon.org.</p>
   </div>
 </section>
 
 <!-- ================= LEARN ================= -->
 <section id="panel-learn" aria-labelledby="tab-learn" tabindex="-1" hidden>
   <h2 data-i18n="learnH">Learn</h2>
-  <p class="lede" data-i18n="learnLede">Short reads. Each one saves you money or stress.</p>
+  <p class="lede" data-i18n="learnLede">How to avoid fees, build credit, and find free help.</p>
 
   <h3 data-i18n="feesH">Stop losing money to fees</h3>
 
+  <div class="folds">
   <details>
     <summary data-i18n="qChk">Do you cash your paycheck at a store?</summary>
     <div class="body">
@@ -1096,7 +1085,6 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <p class="free-move"><b data-i18n="freeMove">Free instead:</b> <span data-i18n="chkFree">a BankOn account with direct deposit cashes your pay at no cost. No minimum, no overdraft. Find one at bankon.org.</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="qMO">Do you buy money orders?</summary>
     <div class="body">
@@ -1111,7 +1099,6 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <p class="free-move"><b data-i18n="freeMove">Free instead:</b> <span data-i18n="moFree">a basic checking account pays the same bills at no cost, online or by check.</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="qOD">Do overdraft fees hit you?</summary>
     <div class="body">
@@ -1126,7 +1113,6 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <p class="free-move"><b data-i18n="freeMove">Free instead:</b> <span data-i18n="odFree">ask the bank to turn overdraft off. Then the card declines and you pay nothing.</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="qPP">Do you use a prepaid card?</summary>
     <div class="body">
@@ -1143,32 +1129,32 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <p class="free-move"><b data-i18n="freeMove">Free instead:</b> <span data-i18n="ppFree">BankOn accounts have free ATM networks and no monthly fee. bankon.org.</span></p>
     </div>
   </details>
+  </div>
 
   <h3 data-i18n="creditH">Credit</h3>
   <p class="lede" data-i18n="creditLede">What a credit score is, how to check yours free, and how to build one from nothing.</p>
 
+  <div class="folds">
   <details>
     <summary data-i18n="cr1H">What a credit score is</summary>
     <div class="body">
-      <p data-i18n="cr1a">A number from 300 to 850. It tracks one thing: do you pay what you owe on time. Landlords, phone companies, and lenders check it before they say yes.</p>
-      <p data-i18n="cr1b">Here's what makes up the number:</p>
+      <p data-i18n="cr1a">A number from 300 to 850. It shows lenders how likely you are to pay what you owe on time. Landlords and phone companies check it too.</p>
+      <p data-i18n="cr1b">What goes into the number:</p>
       <div class="weightbar"><span class="wb-label" data-i18n="wb1">Paying on time</span><span class="wb-track"><span class="wb-fill" style="width:35%"></span></span><span class="wb-pct">~35%</span></div>
       <div class="weightbar"><span class="wb-label" data-i18n="wb2">How much of your limit you use</span><span class="wb-track"><span class="wb-fill" style="width:30%"></span></span><span class="wb-pct">~30%</span></div>
       <div class="weightbar"><span class="wb-label" data-i18n="wb3">Age of your accounts</span><span class="wb-track"><span class="wb-fill" style="width:15%"></span></span><span class="wb-pct">~15%</span></div>
       <div class="weightbar"><span class="wb-label" data-i18n="wb4">New applications</span><span class="wb-track"><span class="wb-fill" style="width:10%"></span></span><span class="wb-pct">~10%</span></div>
       <div class="weightbar"><span class="wb-label" data-i18n="wb5">Types of accounts</span><span class="wb-track"><span class="wb-fill" style="width:10%"></span></span><span class="wb-pct">~10%</span></div>
-      <p data-i18n="cr1c">Paying on time is the biggest piece. Start there.</p>
+      <p data-i18n="cr1c">Paying on time counts the most.</p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="cr2H">Check your report free</summary>
     <div class="body">
-      <p><span data-i18n="cr2a">One official site gives you your report free every week:</span> <span class="where">annualcreditreport.com</span><span data-i18n="cr2b">. Other sites with similar names charge money. Close them.</span></p>
+      <p><span data-i18n="cr2a">One official site gives you your report free every week:</span> <span class="where">annualcreditreport.com</span><span data-i18n="cr2b">. Other sites with similar names charge money.</span></p>
       <p data-i18n="cr2c">The report lists your accounts and payment history. Errors on it are common, and fixing them is free. See "Fix errors" below.</p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="cr3H">Build a score from nothing, in about 6 months</summary>
     <div class="body">
@@ -1176,14 +1162,13 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <ol>
         <li data-i18n="cr3s1">Put down a deposit at a bank. Most secured cards start at $200.</li>
         <li data-i18n="cr3s2">You get a card with a $200 limit. The deposit covers the bank, so approval is easy with no history.</li>
-        <li data-i18n="cr3s3">Put one small bill on it, like your phone. Keep the balance under $60. That's a third of the limit.</li>
+        <li data-i18n="cr3s3">Put one small bill on it, like your phone. Keep the balance under $60, about a third of the limit.</li>
         <li data-i18n="cr3s4">Pay the full balance every month, on time.</li>
         <li data-i18n="cr3s5">After about 6 months of this, you'll have your first score. Ask the bank when you get the deposit back.</li>
       </ol>
       <p><span data-i18n="cr3boost">Also free: Experian Boost counts your phone and utility payments toward your credit file. Sign up at</span> <span class="where">experian.com/boost</span><span data-i18n="cr3rent">. Some landlords can report your rent too. Ask yours.</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="cr4H">Fix errors on your report</summary>
     <div class="body">
@@ -1193,25 +1178,26 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
         <li data-i18n="cr4s2">Mark anything wrong.</li>
         <li data-i18n="cr4s3">File a dispute on the bureau's website (Equifax, Experian, or TransUnion) or by mail.</li>
         <li data-i18n="cr4s4">They must answer within 30 days.</li>
-        <li data-i18n="cr4s5">Get the result in writing. A fixed report fixes the score.</li>
+        <li data-i18n="cr4s5">Get the result in writing. Removing an error can raise your score.</li>
       </ol>
     </div>
   </details>
-
   <details>
     <summary data-i18n="cr5H">Traps to skip</summary>
     <div class="body">
       <ul>
-        <li data-i18n="trap1">Paid "credit repair" companies. Everything they sell, you can do free with the steps above.</li>
+        <li data-i18n="trap1">Paid "credit repair" companies. You can do the same work free with the steps above.</li>
         <li data-i18n="trap2">Payday and title loans. They're illegal in New Jersey. If someone offers you one, don't sign.</li>
         <li data-i18n="trap3">Report sites that charge. Only annualcreditreport.com is the official free one.</li>
       </ul>
     </div>
   </details>
+  </div>
 
   <h3 id="help-anchor" data-i18n="helpH">Free help near you</h3>
-  <p class="lede" data-i18n="helpLede">Everything on this page is free. Not sure where to start? Call 211.</p>
+  <p class="lede" data-i18n="helpLede">Everything on this page is free. If you're not sure where to start, call 211.</p>
 
+  <div class="folds">
   <details>
     <summary data-i18n="h211H">Any problem: call 211</summary>
     <div class="body">
@@ -1219,15 +1205,13 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <p><span data-i18n="callW">Call:</span> <span class="where">211</span> · <span data-i18n="webW">Online:</span> <span class="where">nj211.org</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hSnapH">Food money: NJ SNAP</summary>
     <div class="body">
-      <p data-i18n="hSnapA">Monthly money for groceries on a card. Many working people qualify.</p>
+      <p data-i18n="hSnapA">Money each month for groceries, on a card. Many working people qualify.</p>
       <p><span data-i18n="callW">Call:</span> <span class="where">1-800-687-9512</span> · <span data-i18n="applyW">Apply:</span> <span class="where">mynjhelps.gov</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hHeatH">Heat and lights: LIHEAP</summary>
     <div class="body">
@@ -1235,7 +1219,6 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <p><span data-i18n="callW">Call:</span> <span class="where">1-800-510-3102</span> · <span data-i18n="applyW">Apply:</span> <span class="where">nj.gov/dca/dcaid</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hFamH">Health coverage: NJ FamilyCare</summary>
     <div class="body">
@@ -1243,16 +1226,14 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <p><span data-i18n="callW">Call:</span> <span class="where">1-800-701-0710</span> · <span data-i18n="applyW">Apply:</span> <span class="where">njfamilycare.org</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hVitaH">Free tax filing: VITA</summary>
     <div class="body">
       <p class="hint" data-i18n="eitcDef">EITC: a tax refund for workers with low pay. It can be thousands of dollars. VITA volunteers check if you qualify.</p>
       <p data-i18n="hVitaA">IRS-trained volunteers file your taxes free.</p>
-      <p data-i18n="hVitaLocal">Free tax prep in Hoboken: HOPES, 301 Garden St. Call 201-468-8805 or search "HOPES VITA" to book an appointment. Sites and hours change each tax season — the always-current list is at irs.gov (search VITA) or 800-906-9887.</p>
+      <p data-i18n="hVitaLocal">Free tax prep in Hoboken: HOPES, 301 Garden St. Call 201-468-8805 or search "HOPES VITA" to book an appointment. Sites and hours change each tax season. For the current list, search VITA at irs.gov or call 800-906-9887.</p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hShelH">The Hoboken Shelter</summary>
     <div class="body">
@@ -1260,7 +1241,6 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <p><span class="where">300 Bloomfield St, Hoboken</span> · <span data-i18n="callW">Call:</span> <span class="where">201-656-5069</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hReadyH">Have this ready when you call</summary>
     <div class="body">
@@ -1273,6 +1253,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       </ul>
     </div>
   </details>
+  </div>
 </section>
 
 <!-- ================= YOU ================= -->
@@ -1281,9 +1262,9 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   <div id="you-profiles" hidden>
     <div class="subhead">
       <button type="button" class="back" data-back aria-label="Back" data-i18n-aria="ariaBack"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
-      <h2 data-i18n="profilesH">Profiles</h2>
+      <h2 data-i18n="profilesH">People</h2>
     </div>
-    <p class="lede" data-i18n="profilesLede">For shared phones. Each profile keeps its own budget, goals, and bills. Profiles live on this phone only.</p>
+    <p class="lede" data-i18n="profilesLede">For shared phones. Each profile keeps its own budget, goals, and bills. Profiles live on this phone only. Tap + below to add a person.</p>
     <div class="rows" id="profile-list"></div>
   </div>
 
@@ -1349,7 +1330,6 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 
     <div class="settings-foot">
       <p><span id="foot-version">Money Basics</span> · <span data-i18n="ftDate">November 2026</span></p>
-      <p data-i18n="ftBy">Built by Alexander G., student volunteer</p>
     </div>
   </div>
 
@@ -1364,11 +1344,11 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
     </div>
     <div class="card">
       <p class="q" data-i18n="abPrivH">Privacy</p>
-      <p style="font-size:0.88rem" data-i18n="abPriv">This app has no accounts and no tracking. It doesn't connect to the internet. What you type stays on this phone. To erase it all, open Settings and tap "Erase everything on this phone."</p>
+      <p style="font-size:0.88rem" data-i18n="abPriv">This app has no accounts and no tracking. It doesn't connect to the internet. What you type stays on this phone. To erase it all, tap ⋯ at the top and then "Erase everything on this phone."</p>
     </div>
     <div class="card">
       <p class="q" data-i18n="abDiscH">Not financial advice</p>
-      <p style="font-size:0.88rem" data-i18n="abDisc">This app teaches general money skills. It's not financial advice. For help with your own situation, use the free services under Get help.</p>
+      <p style="font-size:0.88rem" data-i18n="abDisc">This app covers general money skills. For help with your own situation, use the free services under Get help.</p>
     </div>
     <div class="card" id="install-card">
       <p class="q" data-i18n="abInstH">Add this app to your phone</p>
@@ -1414,7 +1394,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <div class="tape-actions">
         <button type="button" class="btn" id="btn-print">
           <svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg>
-          <span data-i18n="btnPrint">Print this page</span>
+          <span data-i18n="btnPrint">Print this receipt</span>
         </button>
       </div>
       <p class="tape-foot" id="tape-foot">✂ NOTHING SENT · SAVED ON THIS PHONE ONLY</p>
@@ -1446,28 +1426,28 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
     <h3 id="menu-title" data-i18n="menuTitle">Menu</h3>
     <div class="add-rows">
       <button type="button" class="add-row" id="menu-people">
-        <span class="cat-tile tone-green" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
         <span class="grow" data-i18n="rowProfiles">People</span>
         <span class="val" id="profiles-count"></span>
       </button>
       <button type="button" class="add-row" id="menu-settings">
-        <span class="cat-tile tone-blue" aria-hidden="true"><svg class="icon"><use href="#i-settings"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-settings"/></svg></span>
         <span data-i18n="rowSettings">Settings</span>
       </button>
       <button type="button" class="add-row" id="menu-about">
-        <span class="cat-tile tone-purple" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
         <span data-i18n="rowAbout">About and privacy</span>
       </button>
       <button type="button" class="add-row" id="menu-help">
-        <span class="cat-tile tone-amber" aria-hidden="true"><svg class="icon"><use href="#i-life-buoy"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-life-buoy"/></svg></span>
         <span data-i18n="rowHelp">Get help</span>
       </button>
       <button type="button" class="add-row" id="menu-restart">
-        <span class="cat-tile tone-blue" aria-hidden="true"><svg class="icon"><use href="#i-rotate-ccw"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-rotate-ccw"/></svg></span>
         <span data-i18n="menuRestart">Start over (this week)</span>
       </button>
       <button type="button" class="add-row caution" id="menu-erase">
-        <span class="cat-tile tone-amber" aria-hidden="true"><svg class="icon"><use href="#i-trash-2"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-trash-2"/></svg></span>
         <span id="menu-erase-label" data-i18n="setErase">Erase everything on this phone</span>
       </button>
     </div>
@@ -1481,19 +1461,19 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
     <h3 id="add-title" data-i18n="addSheetTitle">Add</h3>
     <div class="add-rows">
       <button type="button" class="add-row" data-add="money">
-        <span class="cat-tile tone-green" aria-hidden="true"><svg class="icon"><use href="#i-banknote"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-banknote"/></svg></span>
         <span data-i18n="addMoney">Money coming in</span>
       </button>
       <button type="button" class="add-row" data-add="bill">
-        <span class="cat-tile tone-amber" aria-hidden="true"><svg class="icon"><use href="#i-list-ordered"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-list-ordered"/></svg></span>
         <span data-i18n="addBill">A bill</span>
       </button>
       <button type="button" class="add-row" data-add="goal">
-        <span class="cat-tile tone-blue" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
         <span data-i18n="addGoalRow">A goal</span>
       </button>
       <button type="button" class="add-row" data-add="person">
-        <span class="cat-tile tone-purple" aria-hidden="true"><svg class="icon"><use href="#i-circle-user"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-circle-user"/></svg></span>
         <span data-i18n="addPerson">A person</span>
       </button>
     </div>
@@ -1556,7 +1536,7 @@ var STR = {
 en:{
   tabBudget:"Budget", tabBills:"Bills", tabGoals:"Goals", tabLearn:"Learn",
   budgetH:"Plan your week",
-  heroInL:"IN", heroOutL:"PLANNED OUT",
+  heroInL:"Money in", heroOutL:"Planned out",
   heroLineLeft:function(a){ return a+" left over"; },
   heroLineShort:function(a){ return a+" short"; },
   heroLineEmpty:"Add money in to start",
@@ -1567,7 +1547,7 @@ en:{
   moneyInL:"Money in this week", incSteadyHint:"Paid monthly? Divide by 4.",
   incLowL:"A low week for you", incNormalL:"A normal week",
   lowNote1:"Plan with your low week:",
-  lowNote2:". Money above that is backup, not spending.",
+  lowNote2:". Keep anything above that as backup.",
   latelyNote:"Your lowest real week lately:",
   planSumH:"Your plan",
   weeksPlan:function(w,amt){ return "At "+amt+" a week, about "+w+" week"+(w===1?"":"s")+" to go."; },
@@ -1580,7 +1560,7 @@ en:{
   youHaveH:"You have this week", fromBudget:"From your Budget.", yourNumber:"Your number for this week.",
   noIncomeHint:"Add money in on the Budget tab first, or set an amount here.",
   overrideBtn:"Use a different amount", overrideOff:"Use my Budget number", overrideL:"Amount for this week",
-  billsNote:"Can't cover everything? Pay in this order until the cash runs out. Then call the rest before the due date. Most companies will set up a plan. Call 211 for bill help.",
+  billsNote:"If you can't cover everything, pay in this order until the money runs out. Call the others before the due date. Most companies will set up a payment plan. Call 211 for help with bills.",
   owedL:"How much?",
   stPaid:function(a){ return "PAY "+a; },
   stDone:function(a){ return "✓ PAID "+a; },
@@ -1589,18 +1569,18 @@ en:{
   scriptPart:function(paid){ return 'Pay '+paid+' now, then call: "I paid '+paid+' today. Can I pay the rest on my next payday?"'; },
   scriptWaits:'Call before the due date: "I can\'t pay this today. Can we set up a payment plan?"',
   bills:[
-    {b:"Rent or program fee", w:"Housing keeps everything else possible."},
+    {b:"Rent or program fee", w:"Keep your housing before anything else."},
     {b:"Electric, gas, water", w:"A shutoff adds deposits and reconnect fees."},
     {b:"Food and medicine", w:"Feed your household before any debt."},
-    {b:"Bus, PATH, or gas to get to work", w:"No ride, no paycheck."},
+    {b:"Bus, PATH, or gas to get to work", w:"You need this to keep working and get paid."},
     {b:"Child support", w:"A court order. If your income dropped, ask the court to lower the amount."},
     {b:"Car payment, if work needs the car", w:"Miss payments and they can take the car."},
     {b:"Phone", w:"Ask your carrier about Lifeline, a federal discount on phone bills."},
     {b:"Rent-to-own or title loan payments", w:"They can take the item if you stop paying."},
-    {b:"Credit cards, medical bills, old debts", w:"These wait last. No one can take your home over them. Ask hospitals about financial assistance."}
+    {b:"Credit cards, medical bills, old debts", w:"Pay these last. No one can take your home over them. Ask hospitals about financial assistance."}
   ],
   goalsH:"Your goals",
-  goalsLede:"Pick something to save for. Set an amount you can add each week. Tap + below to add a goal.",
+  goalsLede:"Pick something to save for. Set an amount you can add each week.",
   goalsEmpty:"No goals yet. Tap + below to add your first goal.",
   addGoal:"Add a goal", goalFull:"You can keep 5 goals. Delete one first.",
   goalNameQ:"What are you saving for? (example: Work boots)",
@@ -1620,8 +1600,8 @@ en:{
   planAdd:function(a){ return "Add "+a; }, planSkip:"Skip",
   planNote:"The app tracks your plan. It can't move money.",
   goalWhereH:"Where to keep savings",
-  goalWhere:"Cash at hand gets spent. A BankOn savings account is free, has no minimum, and you can take the money out the day you need it. Find one at bankon.org.",
-  learnH:"Learn", learnLede:"Short reads. Each one saves you money or stress.",
+  goalWhere:"Cash is easy to spend. A BankOn savings account is free, has no minimum, and you can take the money out the day you need it. Find one at bankon.org.",
+  learnH:"Learn", learnLede:"How to avoid fees, build credit, and find free help.",
   feesH:"Stop losing money to fees",
   qChk:"Do you cash your paycheck at a store?",
   chkDef:"Check cashing: a store turns your paycheck into cash and keeps a cut, often 1 to 6 percent.",
@@ -1643,20 +1623,20 @@ en:{
   creditH:"Credit",
   creditLede:"What a credit score is, how to check yours free, and how to build one from nothing.",
   cr1H:"What a credit score is",
-  cr1a:"A number from 300 to 850. It tracks one thing: do you pay what you owe on time. Landlords, phone companies, and lenders check it before they say yes.",
-  cr1b:"Here's what makes up the number:",
+  cr1a:"A number from 300 to 850. It shows lenders how likely you are to pay what you owe on time. Landlords and phone companies check it too.",
+  cr1b:"What goes into the number:",
   wb1:"Paying on time", wb2:"How much of your limit you use", wb3:"Age of your accounts",
   wb4:"New applications", wb5:"Types of accounts",
-  cr1c:"Paying on time is the biggest piece. Start there.",
+  cr1c:"Paying on time counts the most.",
   cr2H:"Check your report free",
   cr2a:"One official site gives you your report free every week:",
-  cr2b:". Other sites with similar names charge money. Close them.",
+  cr2b:". Other sites with similar names charge money.",
   cr2c:"The report lists your accounts and payment history. Errors on it are common, and fixing them is free. See \"Fix errors\" below.",
   cr3H:"Build a score from nothing, in about 6 months",
   secDef:"Secured card: a credit card backed by your own deposit.",
   cr3s1:"Put down a deposit at a bank. Most secured cards start at $200.",
   cr3s2:"You get a card with a $200 limit. The deposit covers the bank, so approval is easy with no history.",
-  cr3s3:"Put one small bill on it, like your phone. Keep the balance under $60. That's a third of the limit.",
+  cr3s3:"Put one small bill on it, like your phone. Keep the balance under $60, about a third of the limit.",
   cr3s4:"Pay the full balance every month, on time.",
   cr3s5:"After about 6 months of this, you'll have your first score. Ask the bank when you get the deposit back.",
   cr3boost:"Also free: Experian Boost counts your phone and utility payments toward your credit file. Sign up at",
@@ -1667,18 +1647,18 @@ en:{
   cr4s2:"Mark anything wrong.",
   cr4s3:"File a dispute on the bureau's website (Equifax, Experian, or TransUnion) or by mail.",
   cr4s4:"They must answer within 30 days.",
-  cr4s5:"Get the result in writing. A fixed report fixes the score.",
+  cr4s5:"Get the result in writing. Removing an error can raise your score.",
   cr5H:"Traps to skip",
-  trap1:"Paid \"credit repair\" companies. Everything they sell, you can do free with the steps above.",
+  trap1:"Paid \"credit repair\" companies. You can do the same work free with the steps above.",
   trap2:"Payday and title loans. They're illegal in New Jersey. If someone offers you one, don't sign.",
   trap3:"Report sites that charge. Only annualcreditreport.com is the official free one.",
   helpH:"Free help near you",
-  helpLede:"Everything on this page is free. Not sure where to start? Call 211.",
+  helpLede:"Everything on this page is free. If you're not sure where to start, call 211.",
   h211H:"Any problem: call 211",
   h211a:"Free, 24 hours, in English and Spanish. They connect you to food, housing, and bill help in Hudson County.",
   callW:"Call:", webW:"Online:", applyW:"Apply:",
   hSnapH:"Food money: NJ SNAP",
-  hSnapA:"Monthly money for groceries on a card. Many working people qualify.",
+  hSnapA:"Money each month for groceries, on a card. Many working people qualify.",
   hHeatH:"Heat and lights: LIHEAP",
   hHeatA:"Help paying heating and electric bills, about $300 to $400 a season for most who qualify.",
   hFamH:"Health coverage: NJ FamilyCare",
@@ -1686,7 +1666,7 @@ en:{
   hVitaH:"Free tax filing: VITA",
   eitcDef:"EITC: a tax refund for workers with low pay. It can be thousands of dollars. VITA volunteers check if you qualify.",
   hVitaA:"IRS-trained volunteers file your taxes free.",
-  hVitaLocal:"Free tax prep in Hoboken: HOPES, 301 Garden St. Call 201-468-8805 or search \"HOPES VITA\" to book an appointment. Sites and hours change each tax season — the always-current list is at irs.gov (search VITA) or 800-906-9887.",
+  hVitaLocal:"Free tax prep in Hoboken: HOPES, 301 Garden St. Call 201-468-8805 or search \"HOPES VITA\" to book an appointment. Sites and hours change each tax season. For the current list, search VITA at irs.gov or call 800-906-9887.",
   hShelH:"The Hoboken Shelter",
   hShelA:"Meals, showers, case management, and budgeting help. Entrance on 3rd Street, on the ramp.",
   hReadyH:"Have this ready when you call",
@@ -1699,7 +1679,7 @@ en:{
   menuTitle:"Menu",
   menuRestart:"Start over (this week)",
   restartQ:"This clears what you entered for this week. Other weeks stay the same. Start over?",
-  restartOk:"Start over", restartDone:"This week starts fresh",
+  restartOk:"Start over", restartDone:"This week is cleared",
   eraseArm:"Tap again to erase everything",
   profilesH:"People",
   profilesLede:"For shared phones. Each profile keeps its own budget, goals, and bills. Profiles live on this phone only. Tap + below to add a person.",
@@ -1723,14 +1703,13 @@ en:{
   tsNormal:"Normal", tsLg:"Large", tsXl:"Extra large",
   langName:"English",
   ftDate:"November 2026",
-  ftBy:"Built by Alexander G., student volunteer",
   aboutH:"About and privacy",
   abWhatH:"What this is",
   abWhat:"Money Basics helps you plan a week of money, sort bills when cash is short, and save toward a goal. Alexander G., a student volunteer, built it for guests of the Hoboken Shelter.",
   abPrivH:"Privacy",
   abPriv:"This app has no accounts and no tracking. It doesn't connect to the internet. What you type stays on this phone. To erase it all, tap ⋯ at the top and then \"Erase everything on this phone.\"",
   abDiscH:"Not financial advice",
-  abDisc:"This app teaches general money skills. It's not financial advice. For help with your own situation, use the free services under Get help.",
+  abDisc:"This app covers general money skills. For help with your own situation, use the free services under Get help.",
   abInstH:"Add this app to your phone",
   abInst:"It opens full screen and works without internet.",
   abInstIos:"On iPhone: tap Share, then \"Add to Home Screen.\" On Android: tap the browser menu, then \"Add to Home screen.\"",
@@ -1757,7 +1736,7 @@ en:{
   planAfter:"Call anything that waits before its due date. 211 can connect you to bill help.",
   rcpFoot:"✂ NOTHING SENT · SAVED ON THIS PHONE ONLY",
   stampLeft:"LEFT OVER", stampShort:"SHORT",
-  afterEven:"Money in equals money out. One surprise breaks even weeks. The fees section under Learn can find slack.",
+  afterEven:"Money in equals money out, so any extra cost would leave you short. See the fees section under Learn for ways to save.",
   afterPos:"You can add some of this to a goal.",
   wkThis:"This week",
   wkPrevA:"Previous week", wkNextA:"Next week",
@@ -1768,7 +1747,7 @@ en:{
   billDelQ:function(n){ return 'Delete the bill "'+n+'"?'; },
   moneyAdded:function(a){ return "Added "+a+" to money in"; },
   customFull:"You can keep 6 extra bills. Delete one first.",
-  legend:"LEGEND",
+  legend:"Key",
   legendKey:"Filled: today · Ring: your pick · Dot: week with saved changes",
   pickOk:"OK", pickPrevM:"Previous month", pickNextM:"Next month",
   monthsS:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
@@ -1783,7 +1762,7 @@ en:{
 es:{
   tabBudget:"Presupuesto", tabBills:"Cuentas", tabGoals:"Metas", tabLearn:"Aprender",
   budgetH:"Planee su semana",
-  heroInL:"ENTRA", heroOutL:"SALE (PLAN)",
+  heroInL:"Entra", heroOutL:"Sale (plan)",
   heroLineLeft:function(a){ return "le quedan "+a; },
   heroLineShort:function(a){ return "faltan "+a; },
   heroLineEmpty:"Ponga lo que entra para empezar",
@@ -1794,7 +1773,7 @@ es:{
   moneyInL:"Dinero que entra esta semana", incSteadyHint:"¿Le pagan por mes? Divida entre 4.",
   incLowL:"Una semana baja para usted", incNormalL:"Una semana normal",
   lowNote1:"Planee con su semana baja:",
-  lowNote2:". Lo que pase de ahí es respaldo, no gasto.",
+  lowNote2:". Guarde lo que pase de ahí como respaldo.",
   latelyNote:"Su semana real más baja últimamente:",
   planSumH:"Su plan",
   weeksPlan:function(w,amt){ return "Con "+amt+" a la semana, faltan unas "+w+" semana"+(w===1?"":"s")+"."; },
@@ -1807,7 +1786,7 @@ es:{
   youHaveH:"Lo que tiene esta semana", fromBudget:"De su Presupuesto.", yourNumber:"Su número para esta semana.",
   noIncomeHint:"Primero ponga lo que entra en Presupuesto, o fije una cantidad aquí.",
   overrideBtn:"Usar otra cantidad", overrideOff:"Usar mi número del Presupuesto", overrideL:"Cantidad para esta semana",
-  billsNote:"¿No alcanza para todo? Pague en este orden hasta donde llegue. Luego llame a los demás antes de la fecha de pago. La mayoría acepta un plan de pagos. Llame al 211 para ayuda con cuentas.",
+  billsNote:"Si no alcanza para todo, pague en este orden hasta donde llegue. Llame a los demás antes de la fecha de pago. La mayoría acepta un plan de pagos. Llame al 211 para ayuda con cuentas.",
   owedL:"¿Cuánto?",
   stPaid:function(a){ return "PAGUE "+a; },
   stDone:function(a){ return "✓ PAGÓ "+a; },
@@ -1816,18 +1795,18 @@ es:{
   scriptPart:function(paid){ return 'Pague '+paid+' hoy y luego llame: "Pagué '+paid+' hoy. ¿Puedo pagar el resto en mi próximo pago?"'; },
   scriptWaits:'Llame antes de la fecha: "No puedo pagar esto hoy. ¿Podemos hacer un plan de pagos?"',
   bills:[
-    {b:"Renta o cuota del programa", w:"La vivienda hace posible todo lo demás."},
+    {b:"Renta o cuota del programa", w:"Cuide su vivienda antes que nada."},
     {b:"Luz, gas, agua", w:"Un corte suma depósitos y cargos de reconexión."},
     {b:"Comida y medicinas", w:"Alimente a su familia antes que cualquier deuda."},
-    {b:"Bus, PATH o gasolina para trabajar", w:"Sin transporte no hay pago."},
+    {b:"Bus, PATH o gasolina para trabajar", w:"Lo necesita para seguir trabajando y cobrar."},
     {b:"Manutención de hijos", w:"Es orden de la corte. Si bajó su ingreso, pida a la corte que baje el monto."},
     {b:"Pago del carro, si lo necesita para trabajar", w:"Si deja de pagar, se lo pueden llevar."},
     {b:"Teléfono", w:"Pregunte por Lifeline, un descuento federal en el teléfono."},
     {b:"Rent-to-own o préstamos de título", w:"Pueden llevarse la cosa si deja de pagar."},
-    {b:"Tarjetas, cuentas médicas, deudas viejas", w:"Esperan al final. Nadie puede quitarle la casa por ellas. Pregunte al hospital por asistencia financiera."}
+    {b:"Tarjetas, cuentas médicas, deudas viejas", w:"Páguelas al final. Nadie puede quitarle la casa por ellas. Pregunte al hospital por asistencia financiera."}
   ],
   goalsH:"Sus metas",
-  goalsLede:"Elija algo para ahorrar. Fije una cantidad que pueda agregar cada semana. Toque + abajo para agregar una meta.",
+  goalsLede:"Elija algo para ahorrar. Fije una cantidad que pueda agregar cada semana.",
   goalsEmpty:"Todavía no hay metas. Toque + abajo para agregar su primera meta.",
   addGoal:"Agregar una meta", goalFull:"Puede tener 5 metas. Borre una primero.",
   goalNameQ:"¿Para qué está ahorrando? (ejemplo: Botas de trabajo)",
@@ -1847,8 +1826,8 @@ es:{
   planAdd:function(a){ return "Agregar "+a; }, planSkip:"Ahora no",
   planNote:"La app lleva la cuenta del plan. No puede mover dinero.",
   goalWhereH:"Dónde guardar los ahorros",
-  goalWhere:"El efectivo a la mano se gasta. Una cuenta de ahorros BankOn es gratis, sin mínimo, y puede sacar el dinero el día que lo necesite. Búsquela en bankon.org.",
-  learnH:"Aprender", learnLede:"Lecturas cortas. Cada una le ahorra dinero o estrés.",
+  goalWhere:"El efectivo se gasta fácil. Una cuenta de ahorros BankOn es gratis, sin mínimo, y puede sacar el dinero el día que lo necesite. Búsquela en bankon.org.",
+  learnH:"Aprender", learnLede:"Cómo evitar cobros, crear crédito y encontrar ayuda gratis.",
   feesH:"Deje de perder dinero en cobros",
   qChk:"¿Cambia su cheque en una tienda?",
   chkDef:"Cambio de cheques: una tienda convierte su cheque en efectivo y se queda con una parte, entre 1 y 6 por ciento.",
@@ -1870,20 +1849,20 @@ es:{
   creditH:"Crédito",
   creditLede:"Qué es el puntaje de crédito, cómo verlo gratis y cómo construirlo desde cero.",
   cr1H:"Qué es el puntaje de crédito",
-  cr1a:"Un número de 300 a 850. Mide una sola cosa: si usted paga lo que debe a tiempo. Caseros, compañías de teléfono y prestamistas lo revisan antes de decir que sí.",
-  cr1b:"Esto es lo que forma el número:",
+  cr1a:"Un número de 300 a 850. Muestra a los prestamistas qué tan probable es que usted pague a tiempo lo que debe. Los caseros y las compañías de teléfono también lo revisan.",
+  cr1b:"Qué cuenta para el número:",
   wb1:"Pagar a tiempo", wb2:"Cuánto de su límite usa", wb3:"Edad de sus cuentas",
   wb4:"Solicitudes nuevas", wb5:"Tipos de cuentas",
-  cr1c:"Pagar a tiempo es la parte más grande. Empiece ahí.",
+  cr1c:"Pagar a tiempo es lo que más cuenta.",
   cr2H:"Vea su reporte gratis",
   cr2a:"Un solo sitio oficial le da su reporte gratis cada semana:",
-  cr2b:". Otros sitios con nombres parecidos cobran. Ciérrelos.",
+  cr2b:". Otros sitios con nombres parecidos cobran.",
   cr2c:"El reporte muestra sus cuentas y su historial de pagos. Los errores son comunes y corregirlos es gratis. Vea \"Corrija errores\" abajo.",
   cr3H:"Construya un puntaje desde cero, en unos 6 meses",
   secDef:"Tarjeta asegurada: una tarjeta de crédito respaldada por su propio depósito.",
   cr3s1:"Deje un depósito en un banco. La mayoría de las tarjetas aseguradas empiezan en $200.",
   cr3s2:"Recibe una tarjeta con límite de $200. El depósito cubre al banco, así que aprueban fácil sin historial.",
-  cr3s3:"Ponga una sola cuenta chica en la tarjeta, como el teléfono. Mantenga el saldo bajo $60. Eso es un tercio del límite.",
+  cr3s3:"Ponga una sola cuenta chica en la tarjeta, como el teléfono. Mantenga el saldo por debajo de $60, cerca de un tercio del límite.",
   cr3s4:"Pague el saldo completo cada mes, a tiempo.",
   cr3s5:"Después de unos 6 meses así, tendrá su primer puntaje. Pregunte al banco cuándo le devuelven el depósito.",
   cr3boost:"También gratis: Experian Boost cuenta sus pagos de teléfono y servicios para su historial. Regístrese en",
@@ -1894,18 +1873,18 @@ es:{
   cr4s2:"Marque lo que esté mal.",
   cr4s3:"Presente una disputa en el sitio del buró (Equifax, Experian o TransUnion) o por correo.",
   cr4s4:"Deben responder en 30 días.",
-  cr4s5:"Pida el resultado por escrito. Un reporte corregido corrige el puntaje.",
+  cr4s5:"Pida el resultado por escrito. Quitar un error puede subir su puntaje.",
   cr5H:"Trampas que debe evitar",
-  trap1:"Compañías de \"reparación de crédito\" que cobran. Todo lo que venden, usted lo puede hacer gratis con los pasos de arriba.",
+  trap1:"Compañías de \"reparación de crédito\" que cobran. Usted puede hacer lo mismo gratis con los pasos de arriba.",
   trap2:"Préstamos payday y de título. Son ilegales en New Jersey. Si alguien le ofrece uno, no firme.",
   trap3:"Sitios de reportes que cobran. Solo annualcreditreport.com es el oficial gratis.",
   helpH:"Ayuda gratis cerca de usted",
-  helpLede:"Todo en esta página es gratis. ¿No sabe por dónde empezar? Llame al 211.",
+  helpLede:"Todo en esta página es gratis. Si no sabe por dónde empezar, llame al 211.",
   h211H:"Cualquier problema: llame al 211",
   h211a:"Gratis, 24 horas, en inglés y español. Lo conectan con comida, vivienda y ayuda con cuentas en el condado de Hudson.",
   callW:"Llame:", webW:"En línea:", applyW:"Solicite:",
   hSnapH:"Dinero para comida: NJ SNAP",
-  hSnapA:"Dinero mensual para el mercado en una tarjeta. Mucha gente que trabaja califica.",
+  hSnapA:"Dinero cada mes para comida, en una tarjeta. Mucha gente que trabaja califica.",
   hHeatH:"Calefacción y luz: LIHEAP",
   hHeatA:"Ayuda para pagar calefacción y luz, entre $300 y $400 por temporada para la mayoría que califica.",
   hFamH:"Seguro médico: NJ FamilyCare",
@@ -1913,7 +1892,7 @@ es:{
   hVitaH:"Impuestos gratis: VITA",
   eitcDef:"EITC: un reembolso de impuestos para trabajadores con pago bajo. Puede ser de miles de dólares. Los voluntarios de VITA revisan si califica.",
   hVitaA:"Voluntarios entrenados por el IRS preparan sus impuestos gratis.",
-  hVitaLocal:"Impuestos gratis en Hoboken: HOPES, 301 Garden St. Llame al 201-468-8805 o busque \"HOPES VITA\" para hacer una cita. Los sitios y horarios cambian cada temporada de impuestos — la lista siempre al día está en irs.gov (busque VITA) o al 800-906-9887.",
+  hVitaLocal:"Impuestos gratis en Hoboken: HOPES, 301 Garden St. Llame al 201-468-8805 o busque \"HOPES VITA\" para hacer una cita. Los sitios y horarios cambian cada temporada de impuestos. Para la lista actual, busque VITA en irs.gov o llame al 800-906-9887.",
   hShelH:"El Hoboken Shelter",
   hShelA:"Comidas, duchas, manejo de casos y ayuda con presupuestos. Entrada por la calle 3, por la rampa.",
   hReadyH:"Tenga esto listo cuando llame",
@@ -1926,7 +1905,7 @@ es:{
   menuTitle:"Menú",
   menuRestart:"Empezar de nuevo (esta semana)",
   restartQ:"Esto borra lo que escribió para esta semana. Las otras semanas no cambian. ¿Empezar de nuevo?",
-  restartOk:"Empezar de nuevo", restartDone:"Esta semana empieza de nuevo",
+  restartOk:"Empezar de nuevo", restartDone:"Se borró esta semana",
   eraseArm:"Toque otra vez para borrar todo",
   profilesH:"Personas",
   profilesLede:"Para teléfonos compartidos. Cada perfil guarda su propio presupuesto, metas y cuentas. Los perfiles viven solo en este teléfono. Toque + abajo para agregar una persona.",
@@ -1950,14 +1929,13 @@ es:{
   tsNormal:"Normal", tsLg:"Grande", tsXl:"Extra grande",
   langName:"Español",
   ftDate:"noviembre 2026",
-  ftBy:"Hecho por Alexander G., estudiante voluntario",
   aboutH:"Acerca de y privacidad",
   abWhatH:"Qué es esto",
   abWhat:"Money Basics le ayuda a planear una semana de dinero, ordenar cuentas cuando falta efectivo y ahorrar para una meta. Alexander G., estudiante voluntario, lo hizo para los huéspedes del Hoboken Shelter.",
   abPrivH:"Privacidad",
   abPriv:"Esta app no tiene cuentas ni rastreo. No se conecta a internet. Lo que escribe se queda en este teléfono. Para borrarlo todo, toque ⋯ arriba y luego \"Borrar todo en este teléfono\".",
   abDiscH:"No es asesoría financiera",
-  abDisc:"Esta app enseña destrezas generales de dinero. No es asesoría financiera. Para su situación personal, use los servicios gratis en Buscar ayuda.",
+  abDisc:"Esta app cubre destrezas generales de dinero. Para su situación personal, use los servicios gratis en Buscar ayuda.",
   abInstH:"Agregue esta app a su teléfono",
   abInst:"Se abre en pantalla completa y funciona sin internet.",
   abInstIos:"En iPhone: toque Compartir y luego \"Agregar a inicio\". En Android: toque el menú del navegador y luego \"Agregar a pantalla de inicio\".",
@@ -1984,7 +1962,7 @@ es:{
   planAfter:"Llame por lo que espera antes de la fecha de pago. El 211 lo conecta con ayuda para cuentas.",
   rcpFoot:"✂ NADA ENVIADO · GUARDADO SOLO EN ESTE TELÉFONO",
   stampLeft:"LE QUEDA", stampShort:"FALTA",
-  afterEven:"Entra lo mismo que sale. Una sorpresa rompe las semanas parejas. La sección de cobros en Aprender puede encontrar espacio.",
+  afterEven:"Entra lo mismo que sale, así que cualquier gasto extra lo dejaría corto. Vea la sección de cobros en Aprender para ahorrar.",
   afterPos:"Puede agregar una parte a una meta.",
   wkThis:"Esta semana",
   wkPrevA:"Semana anterior", wkNextA:"Semana siguiente",
@@ -1995,7 +1973,7 @@ es:{
   billDelQ:function(n){ return '¿Borrar la cuenta "'+n+'"?'; },
   moneyAdded:function(a){ return "Agregó "+a+" a lo que entra"; },
   customFull:"Puede tener 6 cuentas extra. Borre una primero.",
-  legend:"LEYENDA",
+  legend:"Leyenda",
   legendKey:"Relleno: hoy · Aro: su elección · Punto: semana con cambios guardados",
   pickOk:"OK", pickPrevM:"Mes anterior", pickNextM:"Mes siguiente",
   monthsS:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
@@ -2010,7 +1988,7 @@ es:{
 };
 
 /* ================= HELPERS ================= */
-var APP_VERSION = "3.4.3"; /* keep in step with CACHE in sw.js — every push bumps both */
+var APP_VERSION = "3.5.0"; /* keep in step with CACHE in sw.js — every push bumps both */
 function $(id){ return document.getElementById(id); }
 var device, prof; // device meta + active profile data
 function L(){ return STR[device.lang]; }
@@ -3019,10 +2997,8 @@ function renderAvail(){
   $("override-row").hidden = !wb.overrideOn;
   if (document.activeElement !== $("avail-override")) $("avail-override").value = wb.override;
 }
-var BILL_LOOK = [
-  {icon:"house", tone:"green"}, {icon:"zap", tone:"amber"}, {icon:"utensils", tone:"green"},
-  {icon:"bus", tone:"blue"}, {icon:"baby", tone:"purple"}, {icon:"car", tone:"blue"},
-  {icon:"phone", tone:"purple"}, {icon:"banknote", tone:"amber"}, {icon:"credit-card", tone:"purple"}
+var BILL_ICON = [
+  "house", "zap", "utensils", "bus", "baby", "car", "phone", "banknote", "credit-card"
 ];
 function renderBills(){
   renderAvail();
@@ -3035,17 +3011,17 @@ function renderBills(){
     else if (a && a.state === "pay") chipHtml = '<button type="button" class="verdict-chip pay" data-pay="'+i+'" data-amt="'+a.pay+'">'+t("stPaid")(fmt(a.pay))+'</button>';
     else if (a && a.state === "part") chipHtml = '<button type="button" class="verdict-chip part" data-pay="'+i+'" data-amt="'+a.pay+'">'+t("stPart")(fmt(a.pay),fmt(a.owed))+'</button>';
     else if (a && a.state === "waits") chipHtml = '<span class="verdict-chip waits">'+t("stWaits")+'</span>';
-    var look = BILL_LOOK[i] || {icon:"banknote", tone:"amber"};
+    var icon = BILL_ICON[i] || "banknote";
     html += '<div class="bill">'
       + '<div class="toprow">'
       + '<label class="tap"><input type="checkbox" data-bill="'+i+'"'+(checked?' checked':'')+'>'
-      + '<span class="cat-tile tone-'+look.tone+'" aria-hidden="true"><svg class="icon"><use href="#i-'+look.icon+'"/></svg></span>'
+      + '<span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-'+icon+'"/></svg></span>'
       + '<span class="what"><b>'+esc(bills[i].b)+'</b><span class="why">'+esc(bills[i].w)+'</span></span>'
-      + '</label>' + chipHtml + '</div>';
+      + '</label></div>';
     if (checked){
       html += '<div class="owed-row"><label for="owed-'+i+'">'+t("owedL")+'</label>'
         + '<div class="field"><span class="cur" aria-hidden="true">$</span>'
-        + '<input type="text" inputmode="decimal" autocomplete="off" id="owed-'+i+'" data-owed="'+i+'" value="'+esc(wb.owed[i]||"")+'" placeholder="0"></div></div>';
+        + '<input type="text" inputmode="decimal" autocomplete="off" id="owed-'+i+'" data-owed="'+i+'" value="'+esc(wb.owed[i]||"")+'" placeholder="0"></div>'+chipHtml+'</div>';
       if (a && a.state === "part") html += '<p class="script">'+t("scriptPart")(fmt(a.pay))+'</p>';
       else if (a && a.state === "waits") html += '<p class="script">'+t("scriptWaits")+'</p>';
     }
@@ -3060,14 +3036,14 @@ function renderBills(){
     else if (ca && ca.state === "waits") cchip = '<span class="verdict-chip waits">'+t("stWaits")+'</span>';
     html += '<div class="bill"><div class="toprow">'
       + '<span class="tap">'
-      + '<span class="cat-tile tone-amber" aria-hidden="true"><svg class="icon"><use href="#i-banknote"/></svg></span>'
+      + '<span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-banknote"/></svg></span>'
       + '<span class="what"><b>'+esc(cb.name)+'</b></span>'
-      + '</span>' + cchip
+      + '</span>'
       + '<button type="button" class="iconbtn" data-cdel="'+c+'" aria-label="'+esc(t("billDelQ")(cb.name))+'"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg></button>'
       + '</div>'
       + '<div class="owed-row"><label for="cowed-'+c+'">'+t("owedL")+'</label>'
       + '<div class="field"><span class="cur" aria-hidden="true">$</span>'
-      + '<input type="text" inputmode="decimal" autocomplete="off" id="cowed-'+c+'" data-cowed="'+c+'" value="'+esc(cb.owed||"")+'" placeholder="0"></div></div>';
+      + '<input type="text" inputmode="decimal" autocomplete="off" id="cowed-'+c+'" data-cowed="'+c+'" value="'+esc(cb.owed||"")+'" placeholder="0"></div>'+cchip+'</div>';
     if (ca && ca.state === "part") html += '<p class="script">'+t("scriptPart")(fmt(ca.pay))+'</p>';
     else if (ca && ca.state === "waits") html += '<p class="script">'+t("scriptWaits")+'</p>';
     html += '</div>';
@@ -3594,7 +3570,7 @@ function renderReceipt(){
   function money(nv){ return nv < 0 ? "−"+fmt(-nv) : fmt(nv); }
   var h = '<div class="sect">'+t("rcpPlanH")+'</div>';
   h += line(t("rcpInc"), fmt(A));
-  h += line(t("rcpBills"), "−"+fmt(B));
+  h += line(t("rcpBills"), money(-B));
   if (C > 0) h += line(t("rcpGoal"), "−"+fmt(C));
   h += '<div class="line total"><span class="lbl">'+t("stampLeft")+'</span><span class="amt'+(D<0?' neg':'')+'">'+money(D)+'</span></div>';
   h += '<div class="sect">'+t("rcpNowH")+'</div>';
@@ -3646,7 +3622,6 @@ function goalsDept(standalone){
 }
 
 /* ================= HERO ================= */
-var TONE_VAR = {green:"--acc-green", amber:"--acc-amber", blue:"--acc-blue", purple:"--acc-purple"};
 function renderHero(){
   var A = effectiveIncome(viewKey), B = billsPlannedTotal(viewKey), C = goalWeeklyTotal(), D = A - B - C;
   $("hero-in-l").textContent = t("heroInL");
@@ -3661,18 +3636,19 @@ function renderHero(){
   } else {
     line.textContent = t("heroLineShort")(fmt(-D)); line.className = "hero-line neg";
   }
-  var segs = "", wb = getWeek().bills, i, v;
+  /* bills alternate two greens so neighbours stay distinct; goals take the money green */
+  var segs = "", wb = getWeek().bills, i, v, nseg = 0;
+  function billSeg(v){
+    return '<span style="width:'+Math.min(100, v/A*100)+'%; background:var('+(nseg++ % 2 ? "--seg-3" : "--seg-2")+')"></span>';
+  }
   if (A > 0){
     for (i=0;i<wb.checked.length;i++){
       v = parseAmt(wb.owed[wb.checked[i]]);
-      if (v > 0){
-        var look = BILL_LOOK[wb.checked[i]] || {tone:"amber"};
-        segs += '<span style="width:'+Math.min(100, v/A*100)+'%; background:var('+TONE_VAR[look.tone]+')"></span>';
-      }
+      if (v > 0) segs += billSeg(v);
     }
     for (i=0;i<wb.custom.length;i++){
       v = parseAmt(wb.custom[i].owed);
-      if (v > 0) segs += '<span style="width:'+Math.min(100, v/A*100)+'%; background:var(--line-strong)"></span>';
+      if (v > 0) segs += billSeg(v);
     }
     if (C > 0) segs += '<span style="width:'+Math.min(100, C/A*100)+'%; background:var(--money)"></span>';
   }
