@@ -36,6 +36,7 @@ if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
 /* ============ TOKENS — Charcoal Ledger ============ */
 /* light: derived from the same system (money green nudged for AA on white) */
 :root{
+  color-scheme:light;
   --bg:#F6F7F6;
   --deep:#EDEFED;
   --surface:#FFFFFF;
@@ -44,15 +45,12 @@ if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
   --muted:#565E68;
   --line:#E2E5E2;
   --line-strong:#B4BAB6;
-  --shadow:0 1px 2px rgba(21,24,29,0.05), 0 3px 10px rgba(21,24,29,0.07);
   --money:#177245;
   --accent-bg:#177245;
   --accent-ink:#FFFFFF;
-  --acc-green:#177245;  --acc-green-dim:#DFF0E6;
-  --acc-amber:#8A6114;  --acc-amber-dim:#F4EBD8;
-  --acc-blue:#2D6CB0;   --acc-blue-dim:#DFEAF5;
-  --acc-purple:#8A4FA8; --acc-purple-dim:#EFE4F5;
-  --seg-2:#3E9268; --seg-3:#2A6B4C;
+  --acc-green:#177245;
+  --acc-amber:#8A6114;
+  --seg-2:#3E9268;
   --caution:#B23B25;
   --track:#E4E7E4;
   --tape-bg:#FCFBF7;
@@ -61,8 +59,9 @@ if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
   --tape-rule:#C9C4BA;
   --focus:#177245;
   --scrim:rgba(21,24,29,0.45);
-  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:36px; --sp-7:56px;
-  --r-card:20px; --r-tile:14px; --r-ctl:12px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
+  --r-card:14px; --r-ctl:10px; --r-sheet:20px;
+  --ease:cubic-bezier(0.22,1,0.36,1);
   --font-ui:"Archivo", -apple-system, "Segoe UI", sans-serif;
   --font-money:"Plex Mono", ui-monospace, "SF Mono", "Roboto Mono", Menlo, monospace;
   --z-rail:10; --z-scrim:25; --z-tape:30; --z-tabbar:32; --z-toast:40;
@@ -70,17 +69,15 @@ if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)
 }
 /* dark: design-exact Charcoal Ledger values */
 html[data-theme="dark"]{
+  color-scheme:dark;
   --bg:#15181D; --deep:#0E1013; --surface:#1A1E24; --surface2:#1E2228;
   --ink:#F2F3F1; --muted:#8A929C;
   --line:#262B32; --line-strong:#33383F;
-  --shadow:none;
   --money:#8FE3AE;
   --accent-bg:#8FE3AE; --accent-ink:#0E1013;
-  --acc-green:#5FAE83;  --acc-green-dim:#22331F;
-  --acc-amber:#E8B04C;  --acc-amber-dim:#2C2418;
-  --acc-blue:#7FB2E8;   --acc-blue-dim:#1E2530;
-  --acc-purple:#C99AE0; --acc-purple-dim:#291E2C;
-  --seg-2:#5FAE83; --seg-3:#3D7458;
+  --acc-green:#5FAE83;
+  --acc-amber:#E8B04C;
+  --seg-2:#5FAE83;
   --caution:#E0705A;
   --track:#262B32;
   --focus:#8FE3AE;
@@ -88,17 +85,15 @@ html[data-theme="dark"]{
 }
 @media (prefers-color-scheme: dark){
   html:not([data-theme="light"]):not([data-theme="dark"]){
+    color-scheme:dark;
     --bg:#15181D; --deep:#0E1013; --surface:#1A1E24; --surface2:#1E2228;
     --ink:#F2F3F1; --muted:#8A929C;
     --line:#262B32; --line-strong:#33383F;
-    --shadow:none;
     --money:#8FE3AE;
     --accent-bg:#8FE3AE; --accent-ink:#0E1013;
-    --acc-green:#5FAE83;  --acc-green-dim:#22331F;
-    --acc-amber:#E8B04C;  --acc-amber-dim:#2C2418;
-    --acc-blue:#7FB2E8;   --acc-blue-dim:#1E2530;
-    --acc-purple:#C99AE0; --acc-purple-dim:#291E2C;
-    --seg-2:#5FAE83; --seg-3:#3D7458;
+    --acc-green:#5FAE83;
+    --acc-amber:#E8B04C;
+    --seg-2:#5FAE83;
     --caution:#E0705A;
     --track:#262B32;
     --focus:#8FE3AE;
@@ -128,7 +123,8 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after{
   transition:none !important; animation:none !important;
 }
 .wrap{max-width:660px; margin:0 auto; padding:0 var(--sp-4);}
-h1,h2,h3{font-family:var(--font-ui); font-weight:700; text-wrap:balance; letter-spacing:-0.01em;}
+h1,h2,h3{font-family:var(--font-ui); font-weight:600; text-wrap:balance;}
+b{font-weight:600;}
 button{font-family:var(--font-ui); color:inherit; font-size:1rem;}
 :focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:4px;}
 ::placeholder{color:var(--muted); opacity:1;}
@@ -145,68 +141,53 @@ body.kb-open, body.sheet-open{overscroll-behavior:none;}
 body.sheet-open{touch-action:none;}
 
 /* ============ HEADER: mb monogram + wordmark ============ */
-header.app{padding:var(--sp-4) 0 var(--sp-2); display:flex; align-items:center; justify-content:space-between;}
+header.app{position:relative; padding:var(--sp-4) 0 var(--sp-2); display:flex; align-items:center; justify-content:space-between;}
 .brand{display:flex; align-items:center; gap:10px;}
 .monogram{
   width:34px; height:34px; border-radius:10px; flex:none;
   background:#8FE3AE; color:#0E1013;
   display:flex; align-items:center; justify-content:center;
   font-family:var(--font-money); font-weight:600; font-size:0.88rem;
-  letter-spacing:-0.02em;
 }
 h1.wordmark{
-  font-size:1.12rem; font-weight:800; letter-spacing:-0.02em; line-height:1.2;
+  font-size:1.12rem; font-weight:700; line-height:1.2;
 }
 h1.wordmark .wb{color:var(--money);}
-.saved-flash{
-  font-size:0.82rem; color:var(--money); font-weight:600;
-  opacity:0; transition:opacity 200ms ease-out;
+.saved-flash{ /* in the strip above the buttons, so it never pushes the name */
+  position:absolute; top:0; right:0; line-height:16px; font-size:min(0.76rem, 14px); color:var(--money); font-weight:600;
+  opacity:0; transition:opacity 200ms var(--ease);
 }
 .saved-flash.show{opacity:1;}
 .head-right{display:flex; align-items:center; gap:var(--sp-3);}
 .lang-pill{
-  display:flex; background:var(--track); border-radius:999px; padding:2px;
+  display:flex; border:1px solid var(--line-strong); border-radius:var(--r-ctl); overflow:hidden;
 }
 .lang-pill button{
-  min-width:40px; min-height:30px; padding:0 10px;
-  border:none; border-radius:999px; background:none; cursor:pointer;
-  font-size:0.72rem; font-weight:700; letter-spacing:0.03em; color:var(--muted);
+  min-width:44px; min-height:44px; padding:0 8px;
+  border:none; background:none; cursor:pointer;
+  font-size:0.82rem; font-weight:600; color:var(--muted);
 }
-.lang-pill button[aria-pressed="true"]{background:var(--accent-bg); color:var(--accent-ink);}
+.lang-pill button + button{border-left:1px solid var(--line-strong);}
+.lang-pill button[aria-pressed="true"]{background:var(--surface2); color:var(--ink);}
+.lang-pill button:focus-visible{outline-offset:-3px;}
 
-/* ============ HERO (Budget: the week's number) ============ */
-.hero{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--r-card);
-  padding:var(--sp-5) var(--sp-4);
-  margin-bottom:var(--sp-4);
-  box-shadow:var(--shadow);
-}
-.hero .hero-cols{display:flex; justify-content:space-between; align-items:flex-end; gap:var(--sp-3);}
-.hero .hero-cols .right{text-align:right;}
-.hero .hero-label{
-  font-size:0.7rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
-  color:var(--muted); margin-bottom:4px;
-}
-.hero .hero-fig{
+/* ============ THE ANSWER (Budget: what is left this week) ============ */
+.hero{padding:var(--sp-2) 0 var(--sp-5);}
+.hero .hero-label{font-size:0.94rem; color:var(--muted);}
+.hero .hero-left{
   font-family:var(--font-money); font-weight:600;
-  font-size:1.9rem; line-height:1.1; letter-spacing:-0.02em;
-  color:var(--ink);
+  font-size:min(3.2rem, 13vw); line-height:1.1; letter-spacing:-0.02em;
+  color:var(--money); overflow-wrap:anywhere;
 }
-.hero .hero-fig.mint{color:var(--money);}
+.hero.neg .hero-left{color:var(--caution);}
+.hero.zero .hero-left{color:var(--muted);}
 .segbar{
-  display:flex; gap:3px; height:10px; margin:var(--sp-4) 0 var(--sp-3);
-  border-radius:999px; overflow:hidden; background:var(--track);
+  display:flex; gap:2px; height:12px; margin:var(--sp-4) 0 var(--sp-3);
+  border-radius:4px; overflow:hidden; background:var(--track);
 }
 .segbar span{height:100%;}
-.hero .hero-line{
-  font-family:var(--font-money); font-weight:600; font-size:0.94rem;
-  color:var(--money);
-}
-.hero .hero-line.neg{color:var(--caution);}
-.hero .hero-line.zero{color:var(--muted); font-weight:400;}
-h2.greet-line{color:var(--muted); font-size:0.94rem; font-weight:400; letter-spacing:0; margin-bottom:var(--sp-3);}
+.hero .hero-cols{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px var(--sp-4); font-size:0.88rem; color:var(--muted);}
+.hero .hero-fig{font-family:var(--font-money); font-weight:600; color:var(--ink); margin-left:4px;}
 
 /* ============ TAB BAR ============ */
 .tabbar{
@@ -221,7 +202,7 @@ h2.greet-line{color:var(--muted); font-size:0.94rem; font-weight:400; letter-spa
   display:flex; flex-direction:column; align-items:center; gap:3px;
   min-height:var(--tabbar-h); padding-top:10px;
   background:none; border:none; cursor:pointer;
-  font-size:0.66rem; font-weight:600; color:var(--muted);
+  font-size:0.72rem; font-weight:600; color:var(--muted);
   position:relative;
 }
 .tabbar button[data-controls] .icon{width:24px; height:24px;}
@@ -235,9 +216,9 @@ h2.greet-line{color:var(--muted); font-size:0.94rem; font-weight:400; letter-spa
 
 /* ============ PANELS ============ */
 main{min-height:60vh;}
-section[role="tabpanel"]{padding-top:var(--sp-3);}
-h2{font-size:1.5rem; line-height:1.15; margin-bottom:var(--sp-2); font-weight:800; letter-spacing:-0.02em;}
-h3{font-size:1.02rem; margin:var(--sp-5) 0 var(--sp-3); font-weight:700;}
+#panel-goals, #panel-learn{padding-top:var(--sp-3);} /* no week bar above these two */
+h2{font-size:1.5rem; line-height:1.15; margin-bottom:var(--sp-2); font-weight:600;}
+h3{font-size:1.02rem; margin:var(--sp-5) 0 var(--sp-3); font-weight:600;}
 .lede{color:var(--muted); font-size:0.92rem; margin-bottom:var(--sp-4); max-width:52ch;}
 .card{
   background:var(--surface);
@@ -245,30 +226,21 @@ h3{font-size:1.02rem; margin:var(--sp-5) 0 var(--sp-3); font-weight:700;}
   border-radius:var(--r-card);
   padding:var(--sp-4);
   margin-bottom:var(--sp-3);
-  box-shadow:var(--shadow);
 }
-.card > .q{font-weight:700; font-size:0.98rem; margin-bottom:var(--sp-3);}
+.card > .q{font-weight:600; font-size:0.98rem; margin-bottom:var(--sp-3);}
 .q .hint{margin-top:2px;}
 
 /* essentials: category cards with underline progress */
 .ess-top .field input[type="text"]{min-height:48px; text-align:right; padding-right:12px;}
 .btn.ghost{
-  border:1.5px dashed var(--line-strong); background:none; color:var(--muted);
-  box-shadow:none;
+  background:none; color:var(--muted);
 }
 .btn.ghost:hover{color:var(--ink); border-color:var(--muted);}
 
-/* category tiles + dots */
-.cat-tile{
-  width:44px; height:44px; border-radius:var(--r-tile); flex:none;
-  display:flex; align-items:center; justify-content:center;
-}
-.cat-tile .icon{width:20px; height:20px;}
-.cat-dot{width:10px; height:10px; border-radius:50%; flex:none; display:inline-block; margin-right:8px; vertical-align:baseline;}
-.tone-green .cat-tile, .cat-tile.tone-green{background:var(--acc-green-dim); color:var(--acc-green);}
-.tone-amber .cat-tile, .cat-tile.tone-amber{background:var(--acc-amber-dim); color:var(--acc-amber);}
-.tone-blue .cat-tile, .cat-tile.tone-blue{background:var(--acc-blue-dim); color:var(--acc-blue);}
-.tone-purple .cat-tile, .cat-tile.tone-purple{background:var(--acc-purple-dim); color:var(--acc-purple);}
+/* icons sit in one fixed column, in the muted text color, with no box around them */
+.cat-tile{width:24px; flex:none; color:var(--muted); display:flex; justify-content:center;}
+.cat-tile .icon, .rowitem .icon.lead{width:20px; height:20px; stroke-width:1.75;}
+.rowitem .icon.lead{margin:0 2px;}
 
 /* ============ FORMS ============ */
 .row{margin-bottom:var(--sp-4);}
@@ -302,19 +274,16 @@ select{
 .grid2 .row .field, .grid2 .row > input{margin-top:auto;}
 
 .seg{
-  display:flex; background:var(--track);
-  border-radius:var(--r-ctl); padding:3px; gap:3px;
-  margin-bottom:var(--sp-4);
+  display:flex; border:1px solid var(--line-strong);
+  border-radius:var(--r-ctl); overflow:hidden; margin-bottom:var(--sp-4);
 }
 .seg button{
-  flex:1; min-height:48px; font-size:0.88rem; font-weight:600;
-  border:none; border-radius:9px; background:none; color:var(--muted);
-  cursor:pointer;
+  flex:1; min-height:48px; padding:4px 8px; font-size:0.88rem; font-weight:600;
+  border:none; background:none; color:var(--muted); cursor:pointer;
 }
-.seg button[aria-pressed="true"]{
-  background:var(--surface); color:var(--ink);
-  box-shadow:0 1px 3px rgba(0,0,0,0.2);
-}
+.seg button + button{border-left:1px solid var(--line-strong);}
+.seg button[aria-pressed="true"]{background:var(--surface2); color:var(--ink); box-shadow:inset 0 -3px 0 var(--money);}
+.seg button:focus-visible{outline-offset:-3px;}
 
 .note{
   border:1px solid var(--line);
@@ -341,20 +310,21 @@ select{
 .chip{
   display:inline-flex; align-items:center; gap:6px;
   min-height:48px; padding:0 var(--sp-4);
-  font-family:var(--font-money); font-size:0.9rem; font-weight:600;
+  font-size:0.9rem; font-weight:600;
   background:var(--surface2); color:var(--ink);
-  border:1.5px solid var(--line); border-radius:999px; cursor:pointer;
+  border:1.5px solid var(--line); border-radius:var(--r-ctl); cursor:pointer;
 }
+.chip[data-gadd]{font-family:var(--font-money);}
 .chip:hover{border-color:var(--muted);}
 .chip .icon{width:16px; height:16px;}
 .chip-group{display:inline-flex;}
-.chip-group .chip{border-radius:999px 0 0 999px; border-right:none;}
+.chip-group .chip{border-radius:var(--r-ctl) 0 0 var(--r-ctl); border-right:none;}
 .chip-group .chip-x{
   display:inline-flex; align-items:center; justify-content:center;
-  min-height:48px; width:42px;
+  min-height:48px; width:48px;
   background:var(--surface2); color:var(--muted);
   border:1.5px solid var(--line); border-left:1px solid var(--line-strong);
-  border-radius:0 999px 999px 0; cursor:pointer;
+  border-radius:0 var(--r-ctl) var(--r-ctl) 0; cursor:pointer;
 }
 .chip-group .chip-x:hover{color:var(--caution);}
 .chip-group .chip-x .icon{width:15px; height:15px;}
@@ -362,19 +332,21 @@ select{
 .switch{
   position:relative; width:52px; height:32px; flex:none;
   background:var(--track); border:1.5px solid var(--line-strong); border-radius:999px;
-  cursor:pointer; transition:background 150ms ease-out;
+  cursor:pointer; transition:background 150ms var(--ease);
 }
+.switch::before{content:""; position:absolute; inset:-9px -4px;} /* a full-size tap area */
 .switch[aria-checked="true"]{background:var(--acc-green); border-color:var(--acc-green);}
 .switch::after{
   content:""; position:absolute; top:2px; left:2px;
   width:24px; height:24px; border-radius:50%;
   background:#fff; box-shadow:0 1px 2px rgba(0,0,0,0.25);
-  transition:transform 150ms ease-out;
+  transition:transform 150ms var(--ease);
 }
 .switch[aria-checked="true"]::after{transform:translateX(20px);}
 
 /* ============ LIST ROWS (You / Settings) ============ */
-.rows{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); overflow:hidden; margin-bottom:var(--sp-4); box-shadow:var(--shadow);}
+.rows{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); overflow:hidden; margin-bottom:var(--sp-4);}
+#plan-summary{padding:0; overflow:hidden;}
 .rowitem{
   display:flex; align-items:center; gap:var(--sp-3);
   width:100%; min-height:60px; padding:var(--sp-2) var(--sp-4);
@@ -384,7 +356,8 @@ select{
 .rowitem:last-child{border-bottom:none;}
 .rowitem:hover{background:var(--surface2);}
 .rowitem .grow{flex:1; min-width:0;}
-.rowitem .val{color:var(--muted); font-weight:400; font-size:0.88rem; white-space:nowrap; font-family:var(--font-money);}
+.rowitem .val{color:var(--muted); font-weight:400; font-size:0.88rem; white-space:nowrap;}
+#plan-summary .val{font-family:var(--font-money);}
 .rowitem .icon.lead{color:var(--muted);}
 .rowitem .icon.chev{width:18px; height:18px; color:var(--muted);}
 .rowitem.caution{color:var(--caution);}
@@ -392,31 +365,34 @@ select{
 .rowitem.static{cursor:default;}
 .rowitem.static:hover{background:none;}
 .group-h{
-  font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
-  color:var(--muted); margin:var(--sp-5) 0 var(--sp-2); padding:0 var(--sp-1);
+  font-size:0.94rem; font-weight:600;
+  margin:var(--sp-5) 0 var(--sp-2);
 }
-.you-head{display:flex; align-items:center; gap:var(--sp-4); padding:var(--sp-4) 0 var(--sp-2);}
 .avatar{
-  width:56px; height:56px; border-radius:16px; flex:none;
-  background:#8FE3AE; color:#0E1013;
+  width:36px; height:36px; border-radius:var(--r-ctl); flex:none;
+  background:var(--surface2); color:var(--ink);
   display:flex; align-items:center; justify-content:center;
-  font-family:var(--font-money); font-size:1.3rem; font-weight:600;
+  font-size:1rem; font-weight:600;
 }
-.you-head .name{font-size:1.25rem; font-weight:800; letter-spacing:-0.02em;}
-.you-head .since{color:var(--muted); font-size:0.82rem;}
 .subhead{display:flex; align-items:center; gap:var(--sp-2); margin-bottom:var(--sp-3);}
 .subhead .back{
   display:flex; align-items:center; justify-content:center;
-  width:48px; height:48px; margin-left:-12px;
+  flex:none; width:48px; height:48px; margin-left:-12px;
   background:none; border:none; cursor:pointer; color:var(--ink);
 }
 .subhead h2{margin:0;}
+.profile-pick{background:none; border:none; text-align:left; font:inherit; font-weight:600; cursor:pointer; min-height:48px;}
 .settings-foot{color:var(--muted); font-size:0.82rem; padding:var(--sp-4) var(--sp-1) 0;}
 .settings-foot p{margin-bottom:var(--sp-1);}
 
 /* ============ GOALS ============ */
-.goal-card .goal-top{display:flex; align-items:center; gap:var(--sp-2); margin-bottom:var(--sp-3);}
-.goal-card .goal-top b{flex:1; font-size:1rem; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.goal-card .goal-top{display:flex; align-items:center; gap:var(--sp-2); margin:-8px -8px 0 0;}
+.goal-card .goal-top b{flex:1; font-size:1.06rem; min-width:0; overflow-wrap:anywhere;}
+.goal-sum{font-size:0.88rem; color:var(--muted);}
+.goal-sum strong{font-family:var(--font-money); font-weight:600; font-size:1.6rem; color:var(--ink); margin-right:4px;}
+.goal-edit{border-top:1px solid var(--line); margin-top:var(--sp-4); padding-top:var(--sp-4);}
+.goal-edit .btn{margin:var(--sp-4) 0 0;}
+.goal-edit .btn.del{color:var(--caution);}
 .iconbtn{
   display:flex; align-items:center; justify-content:center;
   width:48px; height:48px; flex:none;
@@ -424,21 +400,21 @@ select{
   color:var(--muted); cursor:pointer;
 }
 .iconbtn:hover{background:var(--surface2); color:var(--ink);}
-.goal-bar{height:10px; background:var(--track); border-radius:999px; overflow:hidden; margin:var(--sp-3) 0 var(--sp-2);}
+.goal-bar{height:12px; background:var(--track); border-radius:4px; overflow:hidden; margin:var(--sp-3) 0 var(--sp-2);}
 .goal-fill{
-  height:100%; width:100%; background:var(--money); border-radius:999px;
+  height:100%; width:100%; background:var(--money);
   transform:scaleX(0); transform-origin:left;
 }
 @media (prefers-reduced-motion: no-preference){
-  .goal-fill{transition:transform 300ms cubic-bezier(0.22,1,0.36,1);}
+  .goal-fill{transition:transform 300ms var(--ease);}
 }
 .goal-read{display:flex; justify-content:space-between; font-family:var(--font-money); font-size:0.88rem;}
-.goal-read .pct{font-weight:600; color:var(--money);}
+.goal-read .pct{font-weight:600;}
 .goal-weeks{margin-top:var(--sp-2); font-size:0.8rem; color:var(--muted);}
 .plan-line{display:flex; align-items:center; gap:var(--sp-3); margin-top:var(--sp-3); padding-top:var(--sp-3); border-top:1px solid var(--line); font-size:0.88rem;}
 .plan-line .grow{flex:1;}
-.empty{text-align:center; padding:var(--sp-6) var(--sp-4);}
-.empty p{color:var(--muted); margin-bottom:var(--sp-4);}
+.empty{padding:0 0 var(--sp-5);}
+.empty p{color:var(--muted); margin-bottom:var(--sp-3);}
 .due-card{border-color:var(--acc-amber);}
 .due-card .q{margin-bottom:var(--sp-2);}
 .due-actions{display:flex; gap:var(--sp-2);}
@@ -446,49 +422,45 @@ select{
 
 /* ============ BILLS ALLOCATOR ============ */
 .avail-fig{font-family:var(--font-money); font-size:2rem; font-weight:600; line-height:1.15; color:var(--money);}
-.bill{
-  background:var(--surface); border:1px solid var(--line);
-  border-radius:var(--r-card); box-shadow:var(--shadow);
-  padding:var(--sp-3) var(--sp-4); margin-bottom:10px;
-}
-.bill .toprow{display:flex; align-items:flex-start; gap:var(--sp-3);}
+#bill-list, .folds{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card);}
+.bill{padding:var(--sp-3) var(--sp-4);}
+.bill + .bill, .folds details + details{border-top:1px solid var(--line);}
+.bill .toprow{display:flex; gap:var(--sp-3);}
 .bill input[type="checkbox"]{
-  flex:none; width:24px; height:24px;
-  accent-color:var(--acc-green); cursor:pointer;
+  -webkit-appearance:none; appearance:none; flex:none; width:24px; height:24px; margin:0;
+  display:grid; place-content:center; cursor:pointer;
+  background:var(--surface2); border:2px solid var(--muted); border-radius:6px;
+}
+.bill input[type="checkbox"]:checked{background:var(--accent-bg); border-color:var(--accent-bg);}
+.bill input[type="checkbox"]:checked::after{
+  content:""; width:6px; height:12px; margin-top:-3px;
+  border:solid var(--accent-ink); border-width:0 2.5px 2.5px 0; transform:rotate(45deg);
 }
 .bill .toprow{align-items:center;}
-.bill label.tap{display:flex; flex:1; align-items:center; cursor:pointer; margin:0; gap:var(--sp-3); min-width:0; font-weight:400;}
-.bill .cat-tile{width:40px; height:40px;}
-.bill .cat-tile .icon{width:19px; height:19px;}
+.bill .tap{display:flex; flex:1; align-items:center; cursor:pointer; margin:0; gap:var(--sp-3); min-width:0; font-weight:400;}
 .bill .what{flex:1; min-width:0;}
 .bill .what b{display:block; font-size:0.94rem;}
+.bill .tap.added{cursor:default; padding-left:36px;}
 .bill .why{font-size:0.8rem; color:var(--muted); margin-top:1px;}
 .bill .verdict-chip{
-  flex:none; align-self:center;
-  display:inline-flex; align-items:center; justify-content:center;
-  min-height:48px; padding:0 14px; border:none; background:none;
-  font-family:var(--font-money); font-size:0.76rem; font-weight:600; letter-spacing:0.04em;
-  border-radius:999px; white-space:nowrap;
+  flex:none; display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  min-height:52px; padding:0 var(--sp-4); border:1.5px solid transparent; background:none;
+  font-size:0.88rem; font-weight:600; font-variant-numeric:tabular-nums;
+  border-radius:var(--r-ctl); white-space:nowrap;
 }
 button.verdict-chip{cursor:pointer;}
+.bill .verdict-chip .icon{width:16px; height:16px; stroke-width:2.5;}
 .bill .verdict-chip.pay{background:var(--accent-bg); color:var(--accent-ink);}
-.bill .verdict-chip.done{border:2px solid var(--money); color:var(--money); background:none;}
-.bill .verdict-chip.part{border:1.5px solid var(--money); color:var(--money);}
-.bill .verdict-chip.waits{border:1.5px solid var(--line-strong); color:var(--muted);}
-.bill .owed-row{margin:var(--sp-3) 0 0 52px; max-width:220px;}
-.bill .script{
-  margin:var(--sp-3) 0 0 52px; font-size:0.8rem; color:var(--muted);
-  padding:var(--sp-2) var(--sp-3);
-  background:var(--surface2); border-radius:var(--r-ctl);
-}
+.bill .verdict-chip.done{color:var(--money);}
+.bill .verdict-chip.part{border-color:var(--money); color:var(--money);}
+.bill .verdict-chip.waits{color:var(--muted); padding:0;}
+/* the verdict sits beside the amount, so the bill's name keeps the full width */
+.bill .owed-row{margin:var(--sp-2) 0 0 36px; display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2) var(--sp-3);}
+.bill .owed-row .field{flex:1 1 calc(48px + 3rem); max-width:220px;}
+.bill .script{margin:var(--sp-2) 0 0 36px; font-size:0.88rem; color:var(--muted);}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
 
 /* ============ LEARN ============ */
-details{
-  background:var(--surface);
-  border:1px solid var(--line); border-radius:var(--r-card);
-  margin-bottom:var(--sp-3);
-  box-shadow:var(--shadow);
-}
 summary{
   list-style:none; cursor:pointer;
   min-height:56px; padding:var(--sp-4);
@@ -506,26 +478,25 @@ details .body p{margin-bottom:var(--sp-3); max-width:60ch;}
 details .body p:last-child{margin-bottom:0;}
 details .body ol, details .body ul{margin:0 0 var(--sp-3) 1.2em;}
 details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
-#panel-learn h3{
-  font-size:0.72rem; font-weight:700; letter-spacing:0.13em; text-transform:uppercase;
-  color:var(--muted); margin:var(--sp-5) 0 var(--sp-3);
-}
-.where{font-family:var(--font-money); font-size:0.84rem; font-weight:600;}
-.fee-cost{font-family:var(--font-money); font-size:0.98rem; font-weight:600; margin-top:var(--sp-3);}
-.fee-cost .yr{color:var(--caution);}
+#panel-learn h3{margin:var(--sp-6) 0 var(--sp-2);}
+#panel-learn .lede + h3{margin-top:var(--sp-5);}
+a.where{color:var(--money); font-weight:600; text-underline-offset:3px; display:inline-block; padding:8px 0; overflow-wrap:anywhere;}
+a.inl{color:var(--money); text-underline-offset:3px;}
+.fee-cost{font-size:0.98rem; font-weight:600; margin-top:var(--sp-3);}
+.fee-cost .yr{font-family:var(--font-money); color:var(--caution);}
 .free-move{margin-top:var(--sp-3); padding-top:var(--sp-3); border-top:1px solid var(--line); font-size:0.88rem;}
 .free-move b{color:var(--money);}
 .weightbar{display:flex; align-items:center; gap:var(--sp-2); margin-bottom:var(--sp-2); font-size:0.85rem;}
 .weightbar .wb-label{flex:1;}
-.weightbar .wb-track{flex:1.4; height:9px; background:var(--track); border-radius:999px; overflow:hidden;}
-.weightbar .wb-fill{height:100%; background:var(--acc-green); border-radius:999px;}
+.weightbar .wb-track{flex:1.4; height:8px; background:var(--track); border-radius:4px; overflow:hidden;}
+.weightbar .wb-fill{display:block; height:100%; background:var(--acc-green);}
 .weightbar .wb-pct{font-family:var(--font-money); font-weight:600; width:48px; text-align:right;}
 
 /* ============ THE TAPE (receipt: stays paper in both themes) ============ */
 .scrim{
   position:fixed; inset:0; z-index:var(--z-scrim);
   background:var(--scrim); opacity:0; pointer-events:none;
-  transition:opacity 200ms ease-out;
+  transition:opacity 200ms var(--ease);
 }
 .scrim.on{opacity:1; pointer-events:auto;}
 .tape{
@@ -533,7 +504,7 @@ details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
   bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
   z-index:var(--z-tape);
   max-width:660px; margin:0 auto;
-  filter:drop-shadow(0 -2px 10px rgba(0,0,0,0.25));
+  filter:drop-shadow(0 -1px 4px rgba(0,0,0,0.16));
 }
 .tape-torn{
   height:9px;
@@ -550,15 +521,13 @@ details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
   font-family:var(--font-money); font-size:0.88rem; letter-spacing:0.04em;
 }
 /* F: salience tracks signal, dark theme only — an EMPTY collapsed tape recedes
-   to aged paper and drops 6px; any verdict (SHORT above all) and the open
-   sheet print at full cream, full size. Static, no animation. */
+   to aged paper; any verdict (SHORT above all) and the open
+   sheet print at full cream. Static, no animation. */
 @media screen{
   html[data-theme="dark"] .tape.dim{--tape-bg:#E6E5E2;}
-  html[data-theme="dark"] .tape.dim .tape-bar{min-height:38px;}
 }
 @media screen and (prefers-color-scheme: dark){
   html:not([data-theme="light"]):not([data-theme="dark"]) .tape.dim{--tape-bg:#E6E5E2;}
-  html:not([data-theme="light"]):not([data-theme="dark"]) .tape.dim .tape-bar{min-height:38px;}
 }
 .tape-bar .verdict-line{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .tape-bar .amt{font-weight:600;}
@@ -573,17 +542,19 @@ details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
 .tape.open .tape-sheet{grid-template-rows:1fr;}
 .tape.open .tape-inner{max-height:min(62vh, 560px); overflow-y:auto;}
 @media (prefers-reduced-motion: no-preference){
-  .tape-sheet{transition:grid-template-rows 260ms cubic-bezier(0.22,1,0.36,1);}
+  .tape.open .receipt{animation:tape-rise 220ms var(--ease);}
+  @keyframes tape-rise{from{transform:translateY(12px); opacity:0;}}
 }
 .receipt{font-family:var(--font-money); font-size:0.82rem; padding:var(--sp-4) var(--sp-5) var(--sp-5);}
 .receipt h3{
   font-family:var(--font-money);
-  font-size:0.72rem; font-weight:600; letter-spacing:0.16em; text-align:center;
+  font-size:0.72rem; font-weight:600; letter-spacing:0.06em; text-align:center;
   padding-bottom:var(--sp-3); margin:0 0 var(--sp-3);
   border-bottom:1.5px dashed var(--tape-rule);
 }
 .receipt .line{display:flex; justify-content:space-between; gap:var(--sp-3); padding:2px 0;}
-.receipt .line .lbl{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.receipt .line .lbl{min-width:0; overflow-wrap:anywhere;}
+.receipt .line .amt{flex:none; white-space:nowrap;}
 .receipt .line.total{
   border-top:1.5px dashed var(--tape-rule);
   margin-top:var(--sp-2); padding-top:var(--sp-2); font-weight:600;
@@ -591,16 +562,20 @@ details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
 .receipt .sect{
   margin-top:var(--sp-4); padding-top:var(--sp-3);
   border-top:1.5px dashed var(--tape-rule);
-  color:var(--tape-muted); font-size:0.7rem; letter-spacing:0.14em;
+  color:var(--tape-muted); font-size:0.72rem; letter-spacing:0.06em;
 }
-.receipt .line.subh{margin-top:6px; color:var(--tape-muted); font-size:0.68rem; letter-spacing:0.12em;}
+#rcp-body .sect:first-child{border-top:none; margin-top:0; padding-top:0;}
+.receipt .line.subh{margin-top:6px; color:var(--tape-muted); font-size:0.72rem; letter-spacing:0.06em;}
 .receipt .line.sub{padding-left:14px; font-size:0.72rem; color:var(--tape-muted);}
 .receipt .amt.neg{color:#9E3226;}
-.linky{
+.linky{ /* text button */
   background:none; border:none; cursor:pointer; font:inherit;
-  color:var(--money); font-weight:700; text-decoration:underline;
+  color:var(--money); font-weight:600; text-decoration:underline;
   display:inline-block; padding:12px 4px; margin:-10px 0;
 }
+.monthly-btn{font-size:0.88rem; font-weight:600; text-align:left; padding:12px 0; margin:4px 0 -12px;}
+.pay-row{margin-bottom:0;}
+#varies-box{margin-top:var(--sp-4);}
 .stamp{
   display:inline-block; margin-top:var(--sp-4);
   padding:var(--sp-2) var(--sp-4);
@@ -614,7 +589,7 @@ details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
 .tape-actions .btn{border-color:var(--tape-rule); background:none; color:var(--tape-ink); margin-bottom:var(--sp-2);}
 .tape-actions .btn:hover{border-color:var(--tape-ink);}
 .tape-foot{
-  font-family:var(--font-money); font-size:0.66rem; letter-spacing:0.18em;
+  font-family:var(--font-money); font-size:0.72rem; letter-spacing:0.04em;
   color:var(--tape-muted); text-align:center;
   padding:0 var(--sp-4) var(--sp-4);
 }
@@ -624,45 +599,36 @@ details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
 .wk-arrow{
   min-width:48px; min-height:48px;
   display:flex; align-items:center; justify-content:center;
-  background:var(--surface); border:1px solid var(--line); border-radius:12px;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-ctl);
   cursor:pointer; color:var(--muted);
 }
 .wk-arrow:hover{color:var(--ink);}
 .wk-chip{
   flex:1; min-height:48px;
   display:flex; align-items:center; justify-content:center; gap:8px;
-  background:var(--surface); border:1px solid var(--line); border-radius:12px;
-  cursor:pointer; font-weight:700; font-size:0.94rem;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-ctl);
+  cursor:pointer; font-weight:600; font-size:0.94rem;
 }
-.wk-chip .icon{width:18px; height:18px; color:var(--muted);}
+.wk-chip .wk-txt{line-height:1.25;}
+.wk-chip small{display:block; font-size:0.76rem; font-weight:400; color:var(--muted);}
+.wk-chip .icon{width:20px; height:20px; color:var(--muted);}
 .wk-chip.away{box-shadow:0 0 0 2px var(--accent-bg);}
 
-/* ============ ADD (+): notched into the nav bar, dead center ============ */
-.bar-plus{
-  flex:1; max-width:110px;
-  display:flex; align-items:flex-start; justify-content:center;
-}
+/* ============ ADD (+): sits in the bar, covers nothing ============ */
+.bar-plus{flex:1; max-width:110px; display:flex; align-items:center; justify-content:center;}
 .fab{
-  width:62px; height:62px; border-radius:50%; margin-top:-18px;
-  background:var(--accent-bg); color:var(--accent-ink);
-  border:3px solid var(--bg); /* the notch ring: reads as cut into the bar */
-  cursor:pointer;
+  width:52px; height:48px; border-radius:12px; border:none;
+  background:var(--accent-bg); color:var(--accent-ink); cursor:pointer;
   display:flex; align-items:center; justify-content:center;
-  box-shadow:0 4px 14px rgba(0,0,0,0.3);
   touch-action:manipulation;
 }
-.fab .icon{width:26px; height:26px; stroke-width:2.5;}
-.fab:active{transform:scale(0.94);}
-/* the protruding circle owns the tape bar's center lane
-   (inline-block: max-width is inert on a plain inline span) */
-#tape-lbl{
-  display:inline-block; vertical-align:bottom;
-  max-width:calc(50vw - 40px);
-  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+.fab:active, .btn:active, .verdict-chip:active{transform:scale(0.98);}
+@media (max-width: 355px){
+  .tabbar button[data-controls]{font-size:min(0.64rem, 11px);}
+  .bill .verdict-chip{padding:0 var(--sp-3);}
+  .monogram{display:none;} /* the name needs the room more than the tile does */
 }
-@media (max-width: 355px){ #tape-lbl{max-width:calc(50vw - 56px);} }
-/* the wordmark truncated to "money…" beside the EN/ES pill on a 375px phone:
-   stack it on two lines there instead of clipping */
+/* the wordmark stacks on two lines on a phone instead of clipping */
 @media (max-width: 430px){
   h1.wordmark{white-space:normal; line-height:1.05; font-size:1rem;}
   h1.wordmark .wb{display:block;}
@@ -672,8 +638,8 @@ details .body li{margin-bottom:var(--sp-2); max-width:55ch;}
 .menu-btn{
   min-width:44px; min-height:44px; padding:0 6px;
   display:flex; align-items:center; justify-content:center;
-  background:var(--track); border:none; border-radius:999px;
-  font-size:1.3rem; font-weight:700; color:var(--ink); line-height:1;
+  background:none; border:1px solid var(--line-strong); border-radius:var(--r-ctl);
+  font-size:1.3rem; font-weight:600; color:var(--ink); line-height:1;
   cursor:pointer; position:relative;
 }
 .menu-btn .badge{
@@ -687,14 +653,14 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .head-right{flex:none;}
 .menu-version{
   margin-top:var(--sp-3); text-align:center;
-  font-family:var(--font-money); font-size:0.7rem; letter-spacing:0.12em; color:var(--muted);
+  font-size:0.76rem; color:var(--muted);
 }
-.add-row.caution{color:var(--caution);}
-.add-row.armed{color:var(--caution); font-weight:800;}
+.add-row.caution, .add-row.caution .cat-tile{color:var(--caution);}
+.add-row.armed{color:var(--caution); font-weight:600;}
 .add-rows{display:flex; flex-direction:column;}
 .add-row{
   display:flex; align-items:center; gap:var(--sp-3);
-  min-height:56px; padding:4px 2px; width:100%;
+  min-height:56px; padding:4px 0; width:100%;
   background:none; border:none; border-top:1px solid var(--line); border-radius:0;
   cursor:pointer; font-size:1rem; font-weight:600; text-align:left;
   touch-action:manipulation;
@@ -703,8 +669,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .tabbar button[data-controls], .tape-bar, .wk-arrow, .wk-chip{touch-action:manipulation;}
 @media (min-width: 900px){
   .bar-plus{flex:none; max-width:none; align-items:center; padding:0 var(--sp-2);}
-  .fab{width:44px; height:44px; margin-top:0; border-width:0;}
-  .fab .icon{width:22px; height:22px;}
+  .fab{width:44px; height:40px;}
 }
 
 /* ============ WEEK PICKER ============ */
@@ -714,33 +679,33 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .pick{
   position:relative; width:100%; max-width:372px;
   background:var(--surface); color:var(--ink);
-  border:1px solid var(--line); border-radius:22px;
+  border:1px solid var(--line); border-radius:var(--r-sheet);
   padding:var(--sp-4);
-  box-shadow:0 10px 40px rgba(0,0,0,0.45);
+  box-shadow:0 8px 24px rgba(0,0,0,0.2);
 }
 @media (prefers-reduced-motion: no-preference){
-  .pick{transform:translateY(10px) scale(0.98); opacity:0; transition:transform 180ms cubic-bezier(0.22,1,0.36,1), opacity 140ms ease-out;}
+  .pick{transform:translateY(10px) scale(0.98); opacity:0; transition:transform 180ms var(--ease), opacity 140ms var(--ease);}
   .pick-wrap.on .pick{transform:none; opacity:1;}
 }
-.pick-year{font-family:var(--font-money); font-size:0.78rem; color:var(--muted); letter-spacing:0.06em;}
-.pick-big{font-size:1.55rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:var(--sp-2);}
+.pick-year{font-size:0.82rem; color:var(--muted);}
+.pick-big{font-size:1.55rem; font-weight:600; margin-bottom:var(--sp-2);}
 .pick-band{display:flex; align-items:center; justify-content:space-between; gap:var(--sp-2); margin-bottom:var(--sp-2);}
-.pick-band-lbl{font-weight:700; font-size:0.94rem;}
+.pick-band-lbl{font-weight:600; font-size:0.94rem;}
 .pick-dow{
-  display:grid; grid-template-columns:repeat(7,1fr); text-align:center;
-  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; color:var(--muted); margin-bottom:2px;
+  display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center;
+  font-size:0.76rem; font-weight:600; color:var(--muted); margin-bottom:4px;
 }
-.pick-grid{display:grid; grid-template-columns:repeat(7,1fr);}
+.pick-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr));}
 .pick-day{
   min-height:48px; background:none; border:none; cursor:pointer; padding:0;
   display:flex; align-items:center; justify-content:center;
   font-family:var(--font-money); font-size:0.92rem; color:var(--ink);
 }
 .pick-day .n{
-  width:38px; height:38px; border-radius:50%; position:relative;
+  width:min(40px, 100%); height:40px; border-radius:var(--r-ctl); position:relative;
   display:flex; align-items:center; justify-content:center;
 }
-.pick-day.out{color:var(--muted); opacity:0.7;}
+.pick-day.out{color:var(--muted);}
 .pick-day.today .n{background:var(--accent-bg); color:var(--accent-ink); font-weight:600;}
 .pick-day.sel .n{box-shadow:0 0 0 2.5px var(--accent-bg);}
 .pick-day.today.sel .n{box-shadow:0 0 0 2.5px var(--accent-bg), inset 0 0 0 2px var(--surface);}
@@ -750,12 +715,13 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 }
 .pick-day.today .n::after{background:var(--accent-ink);}
 .pick-legend{font-size:0.78rem; color:var(--muted); margin-top:var(--sp-2);}
-.pick-foot{display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-3);}
+.pick-foot{display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2); margin-top:var(--sp-3);}
 .pick-foot .grow{flex:1;}
 .pick-foot .btn{margin-bottom:0; width:auto;}
+#pick-ok{margin-left:auto;}
 .pick-leg-btn{
   min-height:48px; padding:0 10px; background:none; border:none; cursor:pointer;
-  font-size:0.72rem; font-weight:700; letter-spacing:0.1em; color:var(--muted);
+  font-size:0.88rem; font-weight:600; color:var(--muted);
 }
 .pick-leg-btn:hover{color:var(--ink);}
 
@@ -768,15 +734,15 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   max-width:560px; margin:0 auto;
   background:var(--surface); color:var(--ink);
   border:1px solid var(--line); border-bottom:none;
-  border-radius:22px 22px 0 0;
-  box-shadow:0 -6px 30px rgba(0,0,0,0.35);
+  border-radius:var(--r-sheet) var(--r-sheet) 0 0;
+  max-height:92vh; overflow-y:auto; touch-action:pan-y;
   padding:var(--sp-5) var(--sp-4) calc(var(--sp-5) + env(safe-area-inset-bottom, 0px));
 }
 @media (prefers-reduced-motion: no-preference){
-  .sheet{transform:translateY(16px); opacity:0; transition:transform 200ms cubic-bezier(0.22,1,0.36,1), opacity 160ms ease-out;}
+  .sheet{transform:translateY(16px); opacity:0; transition:transform 200ms var(--ease), opacity 160ms var(--ease);}
   .sheet-wrap.on .sheet{transform:translateY(0); opacity:1;}
 }
-.sheet h3{font-size:1.1rem; margin:0 0 var(--sp-2); font-weight:800; letter-spacing:-0.01em;}
+.sheet h3{font-size:1.1rem; margin:0 0 var(--sp-2); font-weight:600;}
 .sheet .sheet-msg{font-size:0.92rem; color:var(--muted); margin-bottom:var(--sp-3); max-width:52ch;}
 .sheet .row{margin-bottom:var(--sp-4);}
 .sheet-actions{display:flex; gap:var(--sp-3);}
@@ -791,9 +757,9 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   z-index:var(--z-toast);
   background:var(--ink); color:var(--bg);
   font-size:0.88rem; font-weight:600;
-  padding:10px 18px; border-radius:999px;
+  padding:12px 16px; border-radius:var(--r-ctl); width:max-content; max-width:calc(100% - 32px); text-align:center;
   opacity:0; pointer-events:none;
-  transition:opacity 180ms ease-out, transform 180ms ease-out;
+  transition:opacity 180ms var(--ease), transform 180ms var(--ease);
 }
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
 
@@ -807,20 +773,28 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
     box-shadow:none;
     padding:0 calc((100% - 660px) / 2);
   }
-  .tabbar button{
+  .tabbar button[data-controls]{
     flex:none; max-width:none; flex-direction:row; gap:8px;
     min-height:52px; padding:0 var(--sp-3);
     font-size:0.88rem;
+    justify-content:center; padding-top:0;
     border-bottom:3px solid transparent;
   }
-  .tabbar button[aria-current="page"]{border-bottom-color:var(--money);}
+  .tabbar button[data-controls][aria-current="page"]{border-bottom-color:var(--money);}
   .tabbar .badge{top:10px; right:2px;}
   .tape{bottom:0;}
 }
-@media (min-width: 1160px){
-  body{padding-right:440px; padding-bottom:48px;}
-  .tabbar{padding:0 calc((100% - 440px - 660px) / 2);}
-  .tape{left:auto; right:24px; bottom:0; width:392px; margin:0;}
+@media screen and (min-width: 1160px){
+  body{padding:84px calc((100% - 1084px) / 2) 48px;}
+  .wrap{margin:0;}
+  .tabbar{padding:0 calc((100% - 1084px) / 2);}
+  .tape{
+    left:auto; right:calc((100% - 1084px) / 2); top:84px; bottom:auto;
+    width:392px; margin:0; z-index:1;
+  }
+  .tape .tape-bar, .scrim{display:none;}
+  .tape .tape-sheet{grid-template-rows:1fr;}
+  .tape .tape-inner, .tape.open .tape-inner{max-height:calc(100vh - 120px); overflow-y:auto;}
 }
 
 /* ============ PRINT: an actual receipt slip, centered ============ */
@@ -840,7 +814,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .receipt::before{
     content:"MONEY BASICS";
     display:block; text-align:center;
-    font-family:var(--font-money); font-size:15px; font-weight:600; letter-spacing:0.22em;
+    font-family:var(--font-money); font-size:15px; font-weight:600; letter-spacing:0.08em;
     padding-bottom:10px; margin-bottom:12px;
     border-bottom:1.5px dashed #999;
   }
@@ -954,7 +928,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   </button>
   <button type="button" class="wk-chip" id="wk-chip" aria-haspopup="dialog">
     <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
-    <span id="wk-chip-txt">This week</span>
+    <span class="wk-txt"><span id="wk-chip-txt">This week</span><small id="wk-chip-sub"></small></span>
   </button>
   <button type="button" class="wk-arrow" id="wk-next">
     <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
@@ -973,16 +947,19 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 
 <!-- ================= BUDGET ================= -->
 <section id="panel-budget" aria-labelledby="tab-budget" tabindex="-1">
-  <h2 class="greet-line" id="greet" data-i18n="budgetH">Plan your week</h2>
+  <h2 id="greet" data-i18n="budgetH">Plan your week</h2>
   <div class="hero" id="hero">
-    <div class="hero-cols">
-      <div><p class="hero-label" id="hero-in-l">IN</p><p class="hero-fig mint" id="hero-in-fig">$0</p></div>
-      <div class="right"><p class="hero-label" id="hero-out-l">PLANNED OUT</p><p class="hero-fig" id="hero-out-fig">$0</p></div>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="hero-label" id="hero-left-l">Left over</p>
+      <p class="hero-left" id="hero-left">$0</p>
     </div>
     <div class="segbar" id="hero-segbar" aria-hidden="true"></div>
-    <p class="hero-line" id="hero-line" aria-live="polite">$0</p>
+    <div class="hero-cols">
+      <p><span id="hero-in-l">Money in</span> <span class="hero-fig" id="hero-in-fig">$0</span></p>
+      <p><span id="hero-out-l">Planned out</span> <span class="hero-fig" id="hero-out-fig">$0</span></p>
+    </div>
   </div>
-  <p class="lede" data-i18n="budgetLede">Enter what comes in and what you pay. The tape at the bottom shows what's left.</p>
+  <p class="lede" id="budget-lede" data-i18n="budgetLede">Enter what comes in and what you pay. The tape at the bottom shows what's left.</p>
 
   <div class="chips" id="preset-chips" style="margin:0 0 var(--sp-3)"></div>
 
@@ -992,10 +969,10 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <button type="button" id="mode-steady" aria-pressed="true" data-i18n="modeSteady">Same most weeks</button>
       <button type="button" id="mode-varies" aria-pressed="false" data-i18n="modeVaries">It changes</button>
     </div>
-    <div class="row">
-      <label for="money-in"><span data-i18n="moneyInL">Money in this week</span>
-        <span class="hint" data-i18n="incSteadyHint">Paid monthly? Divide by 4.</span></label>
+    <div class="row pay-row">
+      <label for="money-in" data-i18n="moneyInL">Money in this week</label>
       <div class="field"><span class="cur" aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" id="money-in" placeholder="0"></div>
+      <button type="button" class="linky monthly-btn" id="btn-monthly" data-i18n="monthlyBtn">Paid monthly? Get your weekly amount</button>
     </div>
     <div id="varies-box" hidden>
       <div class="grid2">
@@ -1011,13 +988,13 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   <p class="group-h" data-i18n="planSumH">Your plan</p>
   <div class="card" id="plan-summary">
     <button type="button" class="rowitem" id="sum-bills">
-      <span class="cat-tile tone-amber" aria-hidden="true"><svg class="icon"><use href="#i-list-ordered"/></svg></span>
+      <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-list-ordered"/></svg></span>
       <span class="grow" data-i18n="tabBills">Bills</span>
       <span class="val" id="sum-bills-val"></span>
       <svg class="icon chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
     </button>
     <button type="button" class="rowitem" id="sum-goals">
-      <span class="cat-tile tone-blue" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
+      <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
       <span class="grow" data-i18n="tabGoals">Goals</span>
       <span class="val" id="sum-goals-val"></span>
       <svg class="icon chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
@@ -1033,7 +1010,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 <!-- ================= BILLS ================= -->
 <section id="panel-bills" aria-labelledby="tab-bills" tabindex="-1" hidden>
   <h2 data-i18n="billsH">What to pay first</h2>
-  <p class="lede" data-i18n="billsLede">Check what you owe. The list shows what to pay now and what can wait. Tap PAY when you hand over the money.</p>
+  <p class="lede" data-i18n="billsLede">Check what you owe. The list shows what to pay now and what can wait. Tap Pay when you hand over the money.</p>
 
   <div class="card">
     <p class="q" data-i18n="youHaveH">You have this week</p>
@@ -1051,7 +1028,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   <div id="bill-list"><!-- rows built by JS --></div>
 
   <div class="note">
-    <span data-i18n="billsNote">Can't cover everything? Pay in this order until the cash runs out. Then call the rest before the due date. Most companies will set up a plan. Call 211 for bill help.</span>
+    <span data-i18n="billsNote">If you can't cover everything, pay in this order until the money runs out. Call the others before the due date. Most companies will set up a payment plan. Call 211 for help with bills.</span>
   </div>
 </section>
 
@@ -1064,22 +1041,24 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   <div id="goal-list"></div>
 
   <div class="empty" id="goals-empty" hidden>
-    <p data-i18n="goalsEmpty">No goals yet. Tap + to add your first goal.</p>
+    <p data-i18n="goalsEmpty">No goals yet.</p>
+    <button type="button" class="btn small primary" id="btn-first-goal"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="addGoal">Add a goal</span></button>
   </div>
 
   <div class="card">
     <p class="q" data-i18n="goalWhereH">Where to keep savings</p>
-    <p style="font-size:0.88rem" data-i18n="goalWhere">Cash at hand gets spent. A BankOn savings account is free, has no minimum, and you can take the money out the day you need it. Find one at bankon.org.</p>
+    <p style="font-size:0.88rem" data-i18n="goalWhere">Cash is easy to spend. A Bank On checking account keeps it safe, and you can take it out when you need it. You can open one with $25 or less, and there are no overdraft fees. The monthly fee is $5 or less, or up to $10 if the bank gives you ways to skip it. Ask if they offer a free savings account too. Find one at joinbankon.org/accounts.</p>
   </div>
 </section>
 
 <!-- ================= LEARN ================= -->
 <section id="panel-learn" aria-labelledby="tab-learn" tabindex="-1" hidden>
   <h2 data-i18n="learnH">Learn</h2>
-  <p class="lede" data-i18n="learnLede">Short reads. Each one saves you money or stress.</p>
+  <p class="lede" data-i18n="learnLede">How to avoid fees, build credit, and find free help.</p>
 
   <h3 data-i18n="feesH">Stop losing money to fees</h3>
 
+  <div class="folds">
   <details>
     <summary data-i18n="qChk">Do you cash your paycheck at a store?</summary>
     <div class="body">
@@ -1093,10 +1072,9 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
           <input type="text" inputmode="decimal" autocomplete="off" id="chk-pct" value="2"></div>
       </div>
       <p class="fee-cost"><span data-i18n="costYear">Cost per year:</span> <span class="yr" id="chk-yr">$0</span></p>
-      <p class="free-move"><b data-i18n="freeMove">Free instead:</b> <span data-i18n="chkFree">a BankOn account with direct deposit cashes your pay at no cost. No minimum, no overdraft. Find one at bankon.org.</span></p>
+      <p class="free-move"><b data-i18n="tryMove">Try instead:</b> <span data-i18n="chkFree">get your pay by direct deposit into a Bank On account. The deposit is free, and there are no overdraft fees. The account costs $5 a month or less, or up to $10 if the bank gives you ways to skip the fee. Find one at joinbankon.org/accounts.</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="qMO">Do you buy money orders?</summary>
     <div class="body">
@@ -1111,7 +1089,6 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <p class="free-move"><b data-i18n="freeMove">Free instead:</b> <span data-i18n="moFree">a basic checking account pays the same bills at no cost, online or by check.</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="qOD">Do overdraft fees hit you?</summary>
     <div class="body">
@@ -1126,7 +1103,6 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <p class="free-move"><b data-i18n="freeMove">Free instead:</b> <span data-i18n="odFree">ask the bank to turn overdraft off. Then the card declines and you pay nothing.</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="qPP">Do you use a prepaid card?</summary>
     <div class="body">
@@ -1140,35 +1116,35 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <div class="row"><label for="atm-fee" data-i18n="atmFeeL">ATM fee each time ($)</label>
         <input type="text" inputmode="decimal" autocomplete="off" id="atm-fee" value="3"></div>
       <p class="fee-cost"><span data-i18n="costYear">Cost per year:</span> <span class="yr" id="pp-yr">$0</span></p>
-      <p class="free-move"><b data-i18n="freeMove">Free instead:</b> <span data-i18n="ppFree">BankOn accounts have free ATM networks and no monthly fee. bankon.org.</span></p>
+      <p class="free-move"><b data-i18n="tryMove">Try instead:</b> <span data-i18n="ppFree">a Bank On account. ATMs in the bank's network are free. The account costs $5 a month or less, or up to $10 if the bank gives you ways to skip the fee. Find one at joinbankon.org/accounts.</span></p>
     </div>
   </details>
+  </div>
 
   <h3 data-i18n="creditH">Credit</h3>
   <p class="lede" data-i18n="creditLede">What a credit score is, how to check yours free, and how to build one from nothing.</p>
 
+  <div class="folds">
   <details>
     <summary data-i18n="cr1H">What a credit score is</summary>
     <div class="body">
-      <p data-i18n="cr1a">A number from 300 to 850. It tracks one thing: do you pay what you owe on time. Landlords, phone companies, and lenders check it before they say yes.</p>
-      <p data-i18n="cr1b">Here's what makes up the number:</p>
+      <p data-i18n="cr1a">A number from 300 to 850. It shows lenders how likely you are to pay what you owe on time. Landlords and phone companies check it too.</p>
+      <p data-i18n="cr1b">What goes into the number:</p>
       <div class="weightbar"><span class="wb-label" data-i18n="wb1">Paying on time</span><span class="wb-track"><span class="wb-fill" style="width:35%"></span></span><span class="wb-pct">~35%</span></div>
       <div class="weightbar"><span class="wb-label" data-i18n="wb2">How much of your limit you use</span><span class="wb-track"><span class="wb-fill" style="width:30%"></span></span><span class="wb-pct">~30%</span></div>
       <div class="weightbar"><span class="wb-label" data-i18n="wb3">Age of your accounts</span><span class="wb-track"><span class="wb-fill" style="width:15%"></span></span><span class="wb-pct">~15%</span></div>
       <div class="weightbar"><span class="wb-label" data-i18n="wb4">New applications</span><span class="wb-track"><span class="wb-fill" style="width:10%"></span></span><span class="wb-pct">~10%</span></div>
       <div class="weightbar"><span class="wb-label" data-i18n="wb5">Types of accounts</span><span class="wb-track"><span class="wb-fill" style="width:10%"></span></span><span class="wb-pct">~10%</span></div>
-      <p data-i18n="cr1c">Paying on time is the biggest piece. Start there.</p>
+      <p data-i18n="cr1c">Paying on time counts the most.</p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="cr2H">Check your report free</summary>
     <div class="body">
-      <p><span data-i18n="cr2a">One official site gives you your report free every week:</span> <span class="where">annualcreditreport.com</span><span data-i18n="cr2b">. Other sites with similar names charge money. Close them.</span></p>
+      <p><span data-i18n="cr2a">One official site gives you your report free every week:</span> <a class="where" href="https://annualcreditreport.com" target="_blank" rel="noopener">annualcreditreport.com</a><span data-i18n="cr2b">. Other sites with similar names charge money.</span></p>
       <p data-i18n="cr2c">The report lists your accounts and payment history. Errors on it are common, and fixing them is free. See "Fix errors" below.</p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="cr3H">Build a score from nothing, in about 6 months</summary>
     <div class="body">
@@ -1176,14 +1152,13 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <ol>
         <li data-i18n="cr3s1">Put down a deposit at a bank. Most secured cards start at $200.</li>
         <li data-i18n="cr3s2">You get a card with a $200 limit. The deposit covers the bank, so approval is easy with no history.</li>
-        <li data-i18n="cr3s3">Put one small bill on it, like your phone. Keep the balance under $60. That's a third of the limit.</li>
+        <li data-i18n="cr3s3">Put one small bill on it, like your phone. Keep the balance under $60, about a third of the limit.</li>
         <li data-i18n="cr3s4">Pay the full balance every month, on time.</li>
         <li data-i18n="cr3s5">After about 6 months of this, you'll have your first score. Ask the bank when you get the deposit back.</li>
       </ol>
-      <p><span data-i18n="cr3boost">Also free: Experian Boost counts your phone and utility payments toward your credit file. Sign up at</span> <span class="where">experian.com/boost</span><span data-i18n="cr3rent">. Some landlords can report your rent too. Ask yours.</span></p>
+      <p><span data-i18n="cr3boost">Also free: Experian Boost counts your phone and utility payments toward your credit file. Sign up at</span> <a class="where" href="https://experian.com/boost" target="_blank" rel="noopener">experian.com/boost</a><span data-i18n="cr3rent">. Some landlords can report your rent too. Ask yours.</span></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="cr4H">Fix errors on your report</summary>
     <div class="body">
@@ -1193,74 +1168,69 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
         <li data-i18n="cr4s2">Mark anything wrong.</li>
         <li data-i18n="cr4s3">File a dispute on the bureau's website (Equifax, Experian, or TransUnion) or by mail.</li>
         <li data-i18n="cr4s4">They must answer within 30 days.</li>
-        <li data-i18n="cr4s5">Get the result in writing. A fixed report fixes the score.</li>
+        <li data-i18n="cr4s5">Get the result in writing. Removing an error can raise your score.</li>
       </ol>
     </div>
   </details>
-
   <details>
     <summary data-i18n="cr5H">Traps to skip</summary>
     <div class="body">
       <ul>
-        <li data-i18n="trap1">Paid "credit repair" companies. Everything they sell, you can do free with the steps above.</li>
+        <li data-i18n="trap1">Paid "credit repair" companies. You can do the same work free with the steps above.</li>
         <li data-i18n="trap2">Payday and title loans. They're illegal in New Jersey. If someone offers you one, don't sign.</li>
         <li data-i18n="trap3">Report sites that charge. Only annualcreditreport.com is the official free one.</li>
       </ul>
     </div>
   </details>
+  </div>
 
   <h3 id="help-anchor" data-i18n="helpH">Free help near you</h3>
-  <p class="lede" data-i18n="helpLede">Everything on this page is free. Not sure where to start? Call 211.</p>
+  <p class="lede" data-i18n="helpLede">Everything on this page is free. If you're not sure where to start, call 211.</p>
 
+  <div class="folds">
   <details>
     <summary data-i18n="h211H">Any problem: call 211</summary>
     <div class="body">
       <p data-i18n="h211a">Free, 24 hours, in English and Spanish. They connect you to food, housing, and bill help in Hudson County.</p>
-      <p><span data-i18n="callW">Call:</span> <span class="where">211</span> · <span data-i18n="webW">Online:</span> <span class="where">nj211.org</span></p>
+      <p><span data-i18n="callW">Call:</span> <a class="where" href="tel:211">211</a> · <span data-i18n="webW">Online:</span> <a class="where" href="https://nj211.org" target="_blank" rel="noopener">nj211.org</a></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hSnapH">Food money: NJ SNAP</summary>
     <div class="body">
-      <p data-i18n="hSnapA">Monthly money for groceries on a card. Many working people qualify.</p>
-      <p><span data-i18n="callW">Call:</span> <span class="where">1-800-687-9512</span> · <span data-i18n="applyW">Apply:</span> <span class="where">mynjhelps.gov</span></p>
+      <p data-i18n="hSnapA">Money each month for groceries, on a card. Many working people qualify.</p>
+      <p><span data-i18n="callW">Call:</span> <a class="where" href="tel:1-800-687-9512">1-800-687-9512</a> · <span data-i18n="applyW">Apply:</span> <a class="where" href="https://mynjhelps.gov" target="_blank" rel="noopener">mynjhelps.gov</a></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hHeatH">Heat and lights: LIHEAP</summary>
     <div class="body">
       <p data-i18n="hHeatA">Help paying heating and electric bills, about $300 to $400 a season for most who qualify.</p>
-      <p><span data-i18n="callW">Call:</span> <span class="where">1-800-510-3102</span> · <span data-i18n="applyW">Apply:</span> <span class="where">nj.gov/dca/dcaid</span></p>
+      <p><span data-i18n="callW">Call:</span> <a class="where" href="tel:1-800-510-3102">1-800-510-3102</a> · <span data-i18n="applyW">Apply:</span> <a class="where" href="https://nj.gov/dca/dcaid" target="_blank" rel="noopener">nj.gov/dca/dcaid</a></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hFamH">Health coverage: NJ FamilyCare</summary>
     <div class="body">
       <p data-i18n="hFamA">Free or low-cost health insurance. Live translators on the phone line.</p>
-      <p><span data-i18n="callW">Call:</span> <span class="where">1-800-701-0710</span> · <span data-i18n="applyW">Apply:</span> <span class="where">njfamilycare.org</span></p>
+      <p><span data-i18n="callW">Call:</span> <a class="where" href="tel:1-800-701-0710">1-800-701-0710</a> · <span data-i18n="applyW">Apply:</span> <a class="where" href="https://njfamilycare.org" target="_blank" rel="noopener">njfamilycare.org</a></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hVitaH">Free tax filing: VITA</summary>
     <div class="body">
       <p class="hint" data-i18n="eitcDef">EITC: a tax refund for workers with low pay. It can be thousands of dollars. VITA volunteers check if you qualify.</p>
       <p data-i18n="hVitaA">IRS-trained volunteers file your taxes free.</p>
-      <p data-i18n="hVitaLocal">Free tax prep in Hoboken: HOPES, 301 Garden St. Call 201-468-8805 or search "HOPES VITA" to book an appointment. Sites and hours change each tax season — the always-current list is at irs.gov (search VITA) or 800-906-9887.</p>
+      <p data-i18n="hVitaLocal">Free tax prep in Hoboken: HOPES, 301 Garden St. Call 201-468-8805 or search "HOPES VITA" to book an appointment. Sites and hours change each tax season. For the current list, search VITA at irs.gov or call 800-906-9887.</p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hShelH">The Hoboken Shelter</summary>
     <div class="body">
       <p data-i18n="hShelA">Meals, showers, case management, and budgeting help. Entrance on 3rd Street, on the ramp.</p>
-      <p><span class="where">300 Bloomfield St, Hoboken</span> · <span data-i18n="callW">Call:</span> <span class="where">201-656-5069</span></p>
+      <p><span class="where">300 Bloomfield St, Hoboken</span> · <span data-i18n="callW">Call:</span> <a class="where" href="tel:201-656-5069">201-656-5069</a></p>
     </div>
   </details>
-
   <details>
     <summary data-i18n="hReadyH">Have this ready when you call</summary>
     <div class="body">
@@ -1273,6 +1243,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       </ul>
     </div>
   </details>
+  </div>
 </section>
 
 <!-- ================= YOU ================= -->
@@ -1281,10 +1252,11 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   <div id="you-profiles" hidden>
     <div class="subhead">
       <button type="button" class="back" data-back aria-label="Back" data-i18n-aria="ariaBack"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
-      <h2 data-i18n="profilesH">Profiles</h2>
+      <h2 data-i18n="profilesH">People</h2>
     </div>
     <p class="lede" data-i18n="profilesLede">For shared phones. Each profile keeps its own budget, goals, and bills. Profiles live on this phone only.</p>
     <div class="rows" id="profile-list"></div>
+    <button type="button" class="btn" id="btn-add-profile"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="addProfile">Add a profile</span></button>
   </div>
 
   <div id="you-settings" hidden>
@@ -1348,8 +1320,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
     </div>
 
     <div class="settings-foot">
-      <p><span id="foot-version">Money Basics</span> · <span data-i18n="ftDate">November 2026</span></p>
-      <p data-i18n="ftBy">Built by Alexander G., student volunteer</p>
+      <p><span id="foot-version">Money Basics</span> · <span data-i18n="ftDate">December 2026</span></p>
     </div>
   </div>
 
@@ -1364,11 +1335,11 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
     </div>
     <div class="card">
       <p class="q" data-i18n="abPrivH">Privacy</p>
-      <p style="font-size:0.88rem" data-i18n="abPriv">This app has no accounts and no tracking. It doesn't connect to the internet. What you type stays on this phone. To erase it all, open Settings and tap "Erase everything on this phone."</p>
+      <p style="font-size:0.88rem" data-i18n="abPriv">This app has no accounts and no tracking. It doesn't connect to the internet. What you type stays on this phone. Web links open in your browser. To erase it all, tap ⋯ at the top and then "Erase everything on this phone."</p>
     </div>
     <div class="card">
       <p class="q" data-i18n="abDiscH">Not financial advice</p>
-      <p style="font-size:0.88rem" data-i18n="abDisc">This app teaches general money skills. It's not financial advice. For help with your own situation, use the free services under Get help.</p>
+      <p style="font-size:0.88rem" data-i18n="abDisc">This app covers general money skills. For help with your own situation, use the free services under Get help.</p>
     </div>
     <div class="card" id="install-card">
       <p class="q" data-i18n="abInstH">Add this app to your phone</p>
@@ -1405,7 +1376,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   <div class="tape-sheet" id="tape-sheet">
     <div class="tape-inner">
       <div class="receipt" id="receipt">
-        <h3 id="rcp-title">YOUR WEEK · MONEY BASICS</h3>
+        <h3 id="rcp-title"></h3>
         <div id="rcp-body"></div>
         <span class="stamp" id="rcp-stamp">LEFT OVER $0</span>
         <p class="after" id="rcp-after"></p>
@@ -1414,7 +1385,7 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       <div class="tape-actions">
         <button type="button" class="btn" id="btn-print">
           <svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg>
-          <span data-i18n="btnPrint">Print this page</span>
+          <span data-i18n="btnPrint">Print this receipt</span>
         </button>
       </div>
       <p class="tape-foot" id="tape-foot">✂ NOTHING SENT · SAVED ON THIS PHONE ONLY</p>
@@ -1446,28 +1417,28 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
     <h3 id="menu-title" data-i18n="menuTitle">Menu</h3>
     <div class="add-rows">
       <button type="button" class="add-row" id="menu-people">
-        <span class="cat-tile tone-green" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
         <span class="grow" data-i18n="rowProfiles">People</span>
         <span class="val" id="profiles-count"></span>
       </button>
       <button type="button" class="add-row" id="menu-settings">
-        <span class="cat-tile tone-blue" aria-hidden="true"><svg class="icon"><use href="#i-settings"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-settings"/></svg></span>
         <span data-i18n="rowSettings">Settings</span>
       </button>
       <button type="button" class="add-row" id="menu-about">
-        <span class="cat-tile tone-purple" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
         <span data-i18n="rowAbout">About and privacy</span>
       </button>
       <button type="button" class="add-row" id="menu-help">
-        <span class="cat-tile tone-amber" aria-hidden="true"><svg class="icon"><use href="#i-life-buoy"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-life-buoy"/></svg></span>
         <span data-i18n="rowHelp">Get help</span>
       </button>
       <button type="button" class="add-row" id="menu-restart">
-        <span class="cat-tile tone-blue" aria-hidden="true"><svg class="icon"><use href="#i-rotate-ccw"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-rotate-ccw"/></svg></span>
         <span data-i18n="menuRestart">Start over (this week)</span>
       </button>
       <button type="button" class="add-row caution" id="menu-erase">
-        <span class="cat-tile tone-amber" aria-hidden="true"><svg class="icon"><use href="#i-trash-2"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-trash-2"/></svg></span>
         <span id="menu-erase-label" data-i18n="setErase">Erase everything on this phone</span>
       </button>
     </div>
@@ -1481,19 +1452,19 @@ h1.wordmark{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
     <h3 id="add-title" data-i18n="addSheetTitle">Add</h3>
     <div class="add-rows">
       <button type="button" class="add-row" data-add="money">
-        <span class="cat-tile tone-green" aria-hidden="true"><svg class="icon"><use href="#i-banknote"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-banknote"/></svg></span>
         <span data-i18n="addMoney">Money coming in</span>
       </button>
       <button type="button" class="add-row" data-add="bill">
-        <span class="cat-tile tone-amber" aria-hidden="true"><svg class="icon"><use href="#i-list-ordered"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-list-ordered"/></svg></span>
         <span data-i18n="addBill">A bill</span>
       </button>
       <button type="button" class="add-row" data-add="goal">
-        <span class="cat-tile tone-blue" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
         <span data-i18n="addGoalRow">A goal</span>
       </button>
       <button type="button" class="add-row" data-add="person">
-        <span class="cat-tile tone-purple" aria-hidden="true"><svg class="icon"><use href="#i-circle-user"/></svg></span>
+        <span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-circle-user"/></svg></span>
         <span data-i18n="addPerson">A person</span>
       </button>
     </div>
@@ -1556,18 +1527,19 @@ var STR = {
 en:{
   tabBudget:"Budget", tabBills:"Bills", tabGoals:"Goals", tabLearn:"Learn",
   budgetH:"Plan your week",
-  heroInL:"IN", heroOutL:"PLANNED OUT",
-  heroLineLeft:function(a){ return a+" left over"; },
-  heroLineShort:function(a){ return a+" short"; },
+  heroInL:"Money in", heroOutL:"Planned out",
+  heroLeftL:"Left over", heroShortL:"Short",
   heroLineEmpty:"Add money in to start",
-  greetH:function(n){ return "Hi, "+n+". Plan your week"; },
+  greetH:function(n){ return n+"'s week"; },
   budgetLede:"Enter what comes in and what you pay. The tape at the bottom shows what's left.",
   qPay:"How do you get paid?",
   modeSteady:"Same most weeks", modeVaries:"It changes",
-  moneyInL:"Money in this week", incSteadyHint:"Paid monthly? Divide by 4.",
+  moneyInL:"Money in this week", monthlyBtn:"Paid monthly? Get your weekly amount",
+  monthlyT:"Monthly pay to weekly", monthlyMsg:"A month is a little longer than 4 weeks. The app turns a year of pay into 52 equal weeks and fills in the amount for this week.",
+  monthlyL:"Pay each month", monthlyOk:"Fill in", monthlyDone:function(a){ return "Set to "+a+" a week"; },
   incLowL:"A low week for you", incNormalL:"A normal week",
   lowNote1:"Plan with your low week:",
-  lowNote2:". Money above that is backup, not spending.",
+  lowNote2:". Keep anything above that as backup.",
   latelyNote:"Your lowest real week lately:",
   planSumH:"Your plan",
   weeksPlan:function(w,amt){ return "At "+amt+" a week, about "+w+" week"+(w===1?"":"s")+" to go."; },
@@ -1576,32 +1548,34 @@ en:{
   presetDelQ:function(n){ return 'Delete the saved budget "'+n+'"?'; },
   presetFull:"You can keep 6 saved budgets. Delete one first.",
   billsH:"What to pay first",
-  billsLede:"Check what you owe. The list shows what to pay now and what can wait. Tap PAY when you hand over the money.",
+  billsLede:"Check what you owe. The list shows what to pay now and what can wait. Tap Pay when you hand over the money.",
   youHaveH:"You have this week", fromBudget:"From your Budget.", yourNumber:"Your number for this week.",
   noIncomeHint:"Add money in on the Budget tab first, or set an amount here.",
   overrideBtn:"Use a different amount", overrideOff:"Use my Budget number", overrideL:"Amount for this week",
-  billsNote:"Can't cover everything? Pay in this order until the cash runs out. Then call the rest before the due date. Most companies will set up a plan. Call 211 for bill help.",
+  billsNote:"If you can't cover everything, pay in this order until the money runs out. Call the others before the due date. Most companies will set up a payment plan. Call 211 for help with bills.",
   owedL:"How much?",
-  stPaid:function(a){ return "PAY "+a; },
-  stDone:function(a){ return "✓ PAID "+a; },
-  stPart:function(a,o){ return a+" OF "+o; },
-  stWaits:"CAN WAIT",
+  stPaid:function(a){ return "Pay "+a; },
+  stDone:function(a){ return "Paid "+a; },
+  stPart:function(a,o){ return "Pay "+a+" of "+o; },
+  stDonePart:function(a,o){ return "Paid "+a+" of "+o; },
+  stMore:function(a){ return "Pay "+a+" more"; },
+  stWaits:"Can wait",
   scriptPart:function(paid){ return 'Pay '+paid+' now, then call: "I paid '+paid+' today. Can I pay the rest on my next payday?"'; },
   scriptWaits:'Call before the due date: "I can\'t pay this today. Can we set up a payment plan?"',
   bills:[
-    {b:"Rent or program fee", w:"Housing keeps everything else possible."},
+    {b:"Rent or program fee", w:"Keep your housing before anything else."},
     {b:"Electric, gas, water", w:"A shutoff adds deposits and reconnect fees."},
     {b:"Food and medicine", w:"Feed your household before any debt."},
-    {b:"Bus, PATH, or gas to get to work", w:"No ride, no paycheck."},
+    {b:"Bus, PATH, or gas to get to work", w:"You need this to keep working and get paid."},
     {b:"Child support", w:"A court order. If your income dropped, ask the court to lower the amount."},
     {b:"Car payment, if work needs the car", w:"Miss payments and they can take the car."},
     {b:"Phone", w:"Ask your carrier about Lifeline, a federal discount on phone bills."},
     {b:"Rent-to-own or title loan payments", w:"They can take the item if you stop paying."},
-    {b:"Credit cards, medical bills, old debts", w:"These wait last. No one can take your home over them. Ask hospitals about financial assistance."}
+    {b:"Credit cards, medical bills, old debts", w:"Pay these last. No one can take your home over them. Ask hospitals about financial assistance."}
   ],
   goalsH:"Your goals",
-  goalsLede:"Pick something to save for. Set an amount you can add each week. Tap + below to add a goal.",
-  goalsEmpty:"No goals yet. Tap + below to add your first goal.",
+  goalsLede:"Pick something to save for. Set an amount you can add each week.",
+  goalsEmpty:"No goals yet.",
   addGoal:"Add a goal", goalFull:"You can keep 5 goals. Delete one first.",
   goalNameQ:"What are you saving for? (example: Work boots)",
   goalTargetQ:"How much do you need? (numbers only)",
@@ -1609,9 +1583,9 @@ en:{
   goalDelQ:function(n){ return 'Delete the goal "'+n+'" and its saved amount?'; },
   goalDeleted:"Goal deleted", goalAdded:"Goal added", goalRenamed:"Name saved",
   goalTargetL:"Goal amount", goalSavedL:"Saved so far",
-  goalTo:"to go", goalMet:"Done. You saved the full amount.",
+  goalTo:"to go", goalMet:"You saved it all",
   chipCustomQ:"Set your own quick-add amount (numbers only):",
-  chipCustom:"Set my amount",
+  chipCustom:"Other amount", goalOf:function(a){ return "saved of "+a; }, goalSavedOnly:"saved", goalEditA:function(n){ return "Edit "+n; }, goalDelBtn:"Delete this goal",
   addedTo:function(a,n){ return "Added "+a+" to "+n; },
   weeksAway:function(w,amt){ return "At "+amt+" left over a week, about "+w+" week"+(w===1?"":"s")+" to go."; },
   planL:"Add every week", planDayL:"Day",
@@ -1620,14 +1594,14 @@ en:{
   planAdd:function(a){ return "Add "+a; }, planSkip:"Skip",
   planNote:"The app tracks your plan. It can't move money.",
   goalWhereH:"Where to keep savings",
-  goalWhere:"Cash at hand gets spent. A BankOn savings account is free, has no minimum, and you can take the money out the day you need it. Find one at bankon.org.",
-  learnH:"Learn", learnLede:"Short reads. Each one saves you money or stress.",
+  goalWhere:"Cash is easy to spend. A Bank On checking account keeps it safe, and you can take it out when you need it. You can open one with $25 or less, and there are no overdraft fees. The monthly fee is $5 or less, or up to $10 if the bank gives you ways to skip it. Ask if they offer a free savings account too. Find one at joinbankon.org/accounts.",
+  learnH:"Learn", learnLede:"How to avoid fees, build credit, and find free help.",
   feesH:"Stop losing money to fees",
   qChk:"Do you cash your paycheck at a store?",
   chkDef:"Check cashing: a store turns your paycheck into cash and keeps a cut, often 1 to 6 percent.",
   chkAmtL:"Paycheck amount", chkTimesL:"Times per month", chkPctL:"Their cut (%)",
-  costYear:"Cost per year:", freeMove:"Free instead:",
-  chkFree:"a BankOn account with direct deposit cashes your pay at no cost. No minimum, no overdraft. Find one at bankon.org.",
+  costYear:"Cost per year:", freeMove:"Free instead:", tryMove:"Try instead:",
+  chkFree:"get your pay by direct deposit into a Bank On account. The deposit is free, and there are no overdraft fees. The account costs $5 a month or less, or up to $10 if the bank gives you ways to skip the fee. Find one at joinbankon.org/accounts.",
   qMO:"Do you buy money orders?",
   moDef:"Money order: a paper payment you buy with cash and mail like a check. Each one costs a fee.",
   moTimesL:"Money orders per month", moFeeL:"Cost of each ($)",
@@ -1639,24 +1613,24 @@ en:{
   qPP:"Do you use a prepaid card?",
   ppDef:"Prepaid card: a card you load money onto before you spend. Many charge monthly and ATM fees.",
   ppFeeL:"Monthly card fee ($)", atmTimesL:"ATM visits per month", atmFeeL:"ATM fee each time ($)",
-  ppFree:"BankOn accounts have free ATM networks and no monthly fee. bankon.org.",
+  ppFree:"a Bank On account. ATMs in the bank's network are free. The account costs $5 a month or less, or up to $10 if the bank gives you ways to skip the fee. Find one at joinbankon.org/accounts.",
   creditH:"Credit",
   creditLede:"What a credit score is, how to check yours free, and how to build one from nothing.",
   cr1H:"What a credit score is",
-  cr1a:"A number from 300 to 850. It tracks one thing: do you pay what you owe on time. Landlords, phone companies, and lenders check it before they say yes.",
-  cr1b:"Here's what makes up the number:",
+  cr1a:"A number from 300 to 850. It shows lenders how likely you are to pay what you owe on time. Landlords and phone companies check it too.",
+  cr1b:"What goes into the number:",
   wb1:"Paying on time", wb2:"How much of your limit you use", wb3:"Age of your accounts",
   wb4:"New applications", wb5:"Types of accounts",
-  cr1c:"Paying on time is the biggest piece. Start there.",
+  cr1c:"Paying on time counts the most.",
   cr2H:"Check your report free",
   cr2a:"One official site gives you your report free every week:",
-  cr2b:". Other sites with similar names charge money. Close them.",
+  cr2b:". Other sites with similar names charge money.",
   cr2c:"The report lists your accounts and payment history. Errors on it are common, and fixing them is free. See \"Fix errors\" below.",
   cr3H:"Build a score from nothing, in about 6 months",
   secDef:"Secured card: a credit card backed by your own deposit.",
   cr3s1:"Put down a deposit at a bank. Most secured cards start at $200.",
   cr3s2:"You get a card with a $200 limit. The deposit covers the bank, so approval is easy with no history.",
-  cr3s3:"Put one small bill on it, like your phone. Keep the balance under $60. That's a third of the limit.",
+  cr3s3:"Put one small bill on it, like your phone. Keep the balance under $60, about a third of the limit.",
   cr3s4:"Pay the full balance every month, on time.",
   cr3s5:"After about 6 months of this, you'll have your first score. Ask the bank when you get the deposit back.",
   cr3boost:"Also free: Experian Boost counts your phone and utility payments toward your credit file. Sign up at",
@@ -1667,18 +1641,18 @@ en:{
   cr4s2:"Mark anything wrong.",
   cr4s3:"File a dispute on the bureau's website (Equifax, Experian, or TransUnion) or by mail.",
   cr4s4:"They must answer within 30 days.",
-  cr4s5:"Get the result in writing. A fixed report fixes the score.",
+  cr4s5:"Get the result in writing. Removing an error can raise your score.",
   cr5H:"Traps to skip",
-  trap1:"Paid \"credit repair\" companies. Everything they sell, you can do free with the steps above.",
+  trap1:"Paid \"credit repair\" companies. You can do the same work free with the steps above.",
   trap2:"Payday and title loans. They're illegal in New Jersey. If someone offers you one, don't sign.",
   trap3:"Report sites that charge. Only annualcreditreport.com is the official free one.",
   helpH:"Free help near you",
-  helpLede:"Everything on this page is free. Not sure where to start? Call 211.",
+  helpLede:"Everything on this page is free. If you're not sure where to start, call 211.",
   h211H:"Any problem: call 211",
   h211a:"Free, 24 hours, in English and Spanish. They connect you to food, housing, and bill help in Hudson County.",
   callW:"Call:", webW:"Online:", applyW:"Apply:",
   hSnapH:"Food money: NJ SNAP",
-  hSnapA:"Monthly money for groceries on a card. Many working people qualify.",
+  hSnapA:"Money each month for groceries, on a card. Many working people qualify.",
   hHeatH:"Heat and lights: LIHEAP",
   hHeatA:"Help paying heating and electric bills, about $300 to $400 a season for most who qualify.",
   hFamH:"Health coverage: NJ FamilyCare",
@@ -1686,7 +1660,7 @@ en:{
   hVitaH:"Free tax filing: VITA",
   eitcDef:"EITC: a tax refund for workers with low pay. It can be thousands of dollars. VITA volunteers check if you qualify.",
   hVitaA:"IRS-trained volunteers file your taxes free.",
-  hVitaLocal:"Free tax prep in Hoboken: HOPES, 301 Garden St. Call 201-468-8805 or search \"HOPES VITA\" to book an appointment. Sites and hours change each tax season — the always-current list is at irs.gov (search VITA) or 800-906-9887.",
+  hVitaLocal:"Free tax prep in Hoboken: HOPES, 301 Garden St. Call 201-468-8805 or search \"HOPES VITA\" to book an appointment. Sites and hours change each tax season. For the current list, search VITA at irs.gov or call 800-906-9887.",
   hShelH:"The Hoboken Shelter",
   hShelA:"Meals, showers, case management, and budgeting help. Entrance on 3rd Street, on the ramp.",
   hReadyH:"Have this ready when you call",
@@ -1699,10 +1673,10 @@ en:{
   menuTitle:"Menu",
   menuRestart:"Start over (this week)",
   restartQ:"This clears what you entered for this week. Other weeks stay the same. Start over?",
-  restartOk:"Start over", restartDone:"This week starts fresh",
+  restartOk:"Start over", restartDone:"This week is cleared",
   eraseArm:"Tap again to erase everything",
   profilesH:"People",
-  profilesLede:"For shared phones. Each profile keeps its own budget, goals, and bills. Profiles live on this phone only. Tap + below to add a person.",
+  profilesLede:"For shared phones. Each profile keeps its own budget, goals, and bills. Profiles live on this phone only.",
   addProfile:"Add a profile", profileFull:"This phone can hold 4 profiles. Delete one first.",
   profileNameQ:"Name for this profile:",
   profileRenameQ:"New name:",
@@ -1722,15 +1696,14 @@ en:{
   themeAuto:"Auto", themeLight:"Light", themeDark:"Dark",
   tsNormal:"Normal", tsLg:"Large", tsXl:"Extra large",
   langName:"English",
-  ftDate:"November 2026",
-  ftBy:"Built by Alexander G., student volunteer",
+  ftDate:"December 2026",
   aboutH:"About and privacy",
   abWhatH:"What this is",
   abWhat:"Money Basics helps you plan a week of money, sort bills when cash is short, and save toward a goal. Alexander G., a student volunteer, built it for guests of the Hoboken Shelter.",
   abPrivH:"Privacy",
-  abPriv:"This app has no accounts and no tracking. It doesn't connect to the internet. What you type stays on this phone. To erase it all, tap ⋯ at the top and then \"Erase everything on this phone.\"",
+  abPriv:"This app has no accounts and no tracking. It doesn't connect to the internet. What you type stays on this phone. Web links open in your browser. To erase it all, tap ⋯ at the top and then \"Erase everything on this phone.\"",
   abDiscH:"Not financial advice",
-  abDisc:"This app teaches general money skills. It's not financial advice. For help with your own situation, use the free services under Get help.",
+  abDisc:"This app covers general money skills. For help with your own situation, use the free services under Get help.",
   abInstH:"Add this app to your phone",
   abInst:"It opens full screen and works without internet.",
   abInstIos:"On iPhone: tap Share, then \"Add to Home Screen.\" On Android: tap the browser menu, then \"Add to Home screen.\"",
@@ -1742,14 +1715,14 @@ en:{
   foot1:"Built by Alexander G., student volunteer, for guests of the Hoboken Shelter.",
   foot2:"General money education, not financial advice.",
   btnPrint:"Print this receipt",
-  saved:"Saved ✓", saveFailed:"This phone didn't save your changes. Leave private browsing or free up space.",
+  saved:"Saved", saveFailed:"This phone didn't save your changes. Leave private browsing or free up space.",
   btnCancel:"Cancel", btnOk:"Save", btnAdd:"Add", btnDelete:"Delete", btnEraseOk:"Erase it all",
   nameL:"Name", amountL:"Amount", presetPH:"Normal week",
   goalNameL:"What are you saving for?", goalNamePH:"Work boots",
-  renameGoalT:"Rename this goal", renameProfT:"Rename this profile",
+  renameProfT:"Rename this profile",
   tapeAdd:"ADD YOUR NUMBERS", tapeLeft:"LEFT OVER", tapeShort:"SHORT",
   tapeOpen:"▲ OPEN", tapeClose:"▼ CLOSE", tapeAria:"Running total",
-  rcpTitle:"YOUR WEEK · MONEY BASICS", rcpInc:"MONEY IN",
+  rcpTitle:function(d){ return "WEEK OF "+d; }, rcpInc:"MONEY IN",
   rcpPlanH:"THE PLAN", rcpNowH:"RIGHT NOW",
   rcpBills:"BILLS", rcpGoal:"GOALS",
   rcpPayingH:"PAYING NOW", rcpWaitH:"CAN WAIT", stillOwedL:"STILL OWED",
@@ -1757,7 +1730,7 @@ en:{
   planAfter:"Call anything that waits before its due date. 211 can connect you to bill help.",
   rcpFoot:"✂ NOTHING SENT · SAVED ON THIS PHONE ONLY",
   stampLeft:"LEFT OVER", stampShort:"SHORT",
-  afterEven:"Money in equals money out. One surprise breaks even weeks. The fees section under Learn can find slack.",
+  afterEven:"Money in equals money out, so any extra cost would leave you short. See the fees section under Learn for ways to save.",
   afterPos:"You can add some of this to a goal.",
   wkThis:"This week",
   wkPrevA:"Previous week", wkNextA:"Next week",
@@ -1768,7 +1741,7 @@ en:{
   billDelQ:function(n){ return 'Delete the bill "'+n+'"?'; },
   moneyAdded:function(a){ return "Added "+a+" to money in"; },
   customFull:"You can keep 6 extra bills. Delete one first.",
-  legend:"LEGEND",
+  legend:"Key",
   legendKey:"Filled: today · Ring: your pick · Dot: week with saved changes",
   pickOk:"OK", pickPrevM:"Previous month", pickNextM:"Next month",
   monthsS:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
@@ -1783,18 +1756,19 @@ en:{
 es:{
   tabBudget:"Presupuesto", tabBills:"Cuentas", tabGoals:"Metas", tabLearn:"Aprender",
   budgetH:"Planee su semana",
-  heroInL:"ENTRA", heroOutL:"SALE (PLAN)",
-  heroLineLeft:function(a){ return "le quedan "+a; },
-  heroLineShort:function(a){ return "faltan "+a; },
+  heroInL:"Entra", heroOutL:"Sale (plan)",
+  heroLeftL:"Le quedan", heroShortL:"Le faltan",
   heroLineEmpty:"Ponga lo que entra para empezar",
-  greetH:function(n){ return "Hola, "+n+". Planee su semana"; },
+  greetH:function(n){ return "La semana de "+n; },
   budgetLede:"Escriba lo que entra y lo que paga. La cinta de abajo muestra lo que queda.",
   qPay:"¿Cómo le pagan?",
   modeSteady:"Casi igual cada semana", modeVaries:"Cambia",
-  moneyInL:"Dinero que entra esta semana", incSteadyHint:"¿Le pagan por mes? Divida entre 4.",
+  moneyInL:"Dinero que entra esta semana", monthlyBtn:"¿Le pagan por mes? Calcule su semana",
+  monthlyT:"De pago mensual a semanal", monthlyMsg:"Un mes dura un poco más de 4 semanas. La app reparte un año de pago en 52 semanas iguales y pone la cantidad de esta semana.",
+  monthlyL:"Pago de cada mes", monthlyOk:"Poner", monthlyDone:function(a){ return "Quedó en "+a+" por semana"; },
   incLowL:"Una semana baja para usted", incNormalL:"Una semana normal",
   lowNote1:"Planee con su semana baja:",
-  lowNote2:". Lo que pase de ahí es respaldo, no gasto.",
+  lowNote2:". Guarde lo que pase de ahí como respaldo.",
   latelyNote:"Su semana real más baja últimamente:",
   planSumH:"Su plan",
   weeksPlan:function(w,amt){ return "Con "+amt+" a la semana, faltan unas "+w+" semana"+(w===1?"":"s")+"."; },
@@ -1803,32 +1777,34 @@ es:{
   presetDelQ:function(n){ return '¿Borrar el presupuesto "'+n+'"?'; },
   presetFull:"Puede guardar 6 presupuestos. Borre uno primero.",
   billsH:"Qué pagar primero",
-  billsLede:"Marque lo que debe. La lista muestra qué pagar ahora y qué puede esperar. Toque PAGUE cuando entregue el dinero.",
+  billsLede:"Marque lo que debe. La lista muestra qué pagar ahora y qué puede esperar. Toque Pague cuando entregue el dinero.",
   youHaveH:"Lo que tiene esta semana", fromBudget:"De su Presupuesto.", yourNumber:"Su número para esta semana.",
   noIncomeHint:"Primero ponga lo que entra en Presupuesto, o fije una cantidad aquí.",
   overrideBtn:"Usar otra cantidad", overrideOff:"Usar mi número del Presupuesto", overrideL:"Cantidad para esta semana",
-  billsNote:"¿No alcanza para todo? Pague en este orden hasta donde llegue. Luego llame a los demás antes de la fecha de pago. La mayoría acepta un plan de pagos. Llame al 211 para ayuda con cuentas.",
+  billsNote:"Si no alcanza para todo, pague en este orden hasta donde llegue. Llame a los demás antes de la fecha de pago. La mayoría acepta un plan de pagos. Llame al 211 para ayuda con cuentas.",
   owedL:"¿Cuánto?",
-  stPaid:function(a){ return "PAGUE "+a; },
-  stDone:function(a){ return "✓ PAGÓ "+a; },
-  stPart:function(a,o){ return a+" DE "+o; },
-  stWaits:"PUEDE ESPERAR",
+  stPaid:function(a){ return "Pague "+a; },
+  stDone:function(a){ return "Pagó "+a; },
+  stPart:function(a,o){ return "Pague "+a+" de "+o; },
+  stDonePart:function(a,o){ return "Pagó "+a+" de "+o; },
+  stMore:function(a){ return "Pague "+a+" más"; },
+  stWaits:"Puede esperar",
   scriptPart:function(paid){ return 'Pague '+paid+' hoy y luego llame: "Pagué '+paid+' hoy. ¿Puedo pagar el resto en mi próximo pago?"'; },
   scriptWaits:'Llame antes de la fecha: "No puedo pagar esto hoy. ¿Podemos hacer un plan de pagos?"',
   bills:[
-    {b:"Renta o cuota del programa", w:"La vivienda hace posible todo lo demás."},
+    {b:"Renta o cuota del programa", w:"Cuide su vivienda antes que nada."},
     {b:"Luz, gas, agua", w:"Un corte suma depósitos y cargos de reconexión."},
     {b:"Comida y medicinas", w:"Alimente a su familia antes que cualquier deuda."},
-    {b:"Bus, PATH o gasolina para trabajar", w:"Sin transporte no hay pago."},
+    {b:"Bus, PATH o gasolina para trabajar", w:"Lo necesita para seguir trabajando y cobrar."},
     {b:"Manutención de hijos", w:"Es orden de la corte. Si bajó su ingreso, pida a la corte que baje el monto."},
     {b:"Pago del carro, si lo necesita para trabajar", w:"Si deja de pagar, se lo pueden llevar."},
     {b:"Teléfono", w:"Pregunte por Lifeline, un descuento federal en el teléfono."},
     {b:"Rent-to-own o préstamos de título", w:"Pueden llevarse la cosa si deja de pagar."},
-    {b:"Tarjetas, cuentas médicas, deudas viejas", w:"Esperan al final. Nadie puede quitarle la casa por ellas. Pregunte al hospital por asistencia financiera."}
+    {b:"Tarjetas, cuentas médicas, deudas viejas", w:"Páguelas al final. Nadie puede quitarle la casa por ellas. Pregunte al hospital por asistencia financiera."}
   ],
   goalsH:"Sus metas",
-  goalsLede:"Elija algo para ahorrar. Fije una cantidad que pueda agregar cada semana. Toque + abajo para agregar una meta.",
-  goalsEmpty:"Todavía no hay metas. Toque + abajo para agregar su primera meta.",
+  goalsLede:"Elija algo para ahorrar. Fije una cantidad que pueda agregar cada semana.",
+  goalsEmpty:"Todavía no hay metas.",
   addGoal:"Agregar una meta", goalFull:"Puede tener 5 metas. Borre una primero.",
   goalNameQ:"¿Para qué está ahorrando? (ejemplo: Botas de trabajo)",
   goalTargetQ:"¿Cuánto necesita? (solo números)",
@@ -1836,9 +1812,9 @@ es:{
   goalDelQ:function(n){ return '¿Borrar la meta "'+n+'" y lo ahorrado?'; },
   goalDeleted:"Meta borrada", goalAdded:"Meta agregada", goalRenamed:"Nombre guardado",
   goalTargetL:"Monto de la meta", goalSavedL:"Ahorrado hasta hoy",
-  goalTo:"faltan", goalMet:"Listo. Ahorró la cantidad completa.",
+  goalTo:"faltan", goalMet:"Ya ahorró todo",
   chipCustomQ:"Fije su propia cantidad rápida (solo números):",
-  chipCustom:"Fijar mi cantidad",
+  chipCustom:"Otra cantidad", goalOf:function(a){ return "ahorrados de "+a; }, goalSavedOnly:"ahorrados", goalEditA:function(n){ return "Editar "+n; }, goalDelBtn:"Borrar esta meta",
   addedTo:function(a,n){ return "Agregó "+a+" a "+n; },
   weeksAway:function(w,amt){ return "Con "+amt+" que sobra a la semana, faltan unas "+w+" semana"+(w===1?"":"s")+"."; },
   planL:"Agregar cada semana", planDayL:"Día",
@@ -1847,14 +1823,14 @@ es:{
   planAdd:function(a){ return "Agregar "+a; }, planSkip:"Ahora no",
   planNote:"La app lleva la cuenta del plan. No puede mover dinero.",
   goalWhereH:"Dónde guardar los ahorros",
-  goalWhere:"El efectivo a la mano se gasta. Una cuenta de ahorros BankOn es gratis, sin mínimo, y puede sacar el dinero el día que lo necesite. Búsquela en bankon.org.",
-  learnH:"Aprender", learnLede:"Lecturas cortas. Cada una le ahorra dinero o estrés.",
+  goalWhere:"El efectivo se gasta fácil. Una cuenta de cheques Bank On lo mantiene seguro, y puede sacarlo cuando lo necesite. Se abre con $25 o menos y no cobra por sobregiro. La cuota mensual es de $5 o menos, o hasta $10 si el banco le da formas de no pagarla. Pregunte si también ofrecen una cuenta de ahorros gratis. Búsquela en joinbankon.org/accounts.",
+  learnH:"Aprender", learnLede:"Cómo evitar cobros, crear crédito y encontrar ayuda gratis.",
   feesH:"Deje de perder dinero en cobros",
   qChk:"¿Cambia su cheque en una tienda?",
   chkDef:"Cambio de cheques: una tienda convierte su cheque en efectivo y se queda con una parte, entre 1 y 6 por ciento.",
   chkAmtL:"Monto del cheque", chkTimesL:"Veces al mes", chkPctL:"Lo que cobran (%)",
-  costYear:"Costo al año:", freeMove:"Gratis en su lugar:",
-  chkFree:"una cuenta BankOn con depósito directo le entrega su pago sin costo. Sin mínimo, sin sobregiro. Búsquela en bankon.org.",
+  costYear:"Costo al año:", freeMove:"Gratis en su lugar:", tryMove:"Otra opción:",
+  chkFree:"reciba su pago por depósito directo en una cuenta Bank On. El depósito es gratis y no hay cobros por sobregiro. La cuenta cuesta $5 al mes o menos, o hasta $10 si el banco le da formas de no pagar la cuota. Búsquela en joinbankon.org/accounts.",
   qMO:"¿Compra giros (money orders)?",
   moDef:"Giro: un pago en papel que se compra con efectivo y se manda como un cheque. Cada uno cobra una cuota.",
   moTimesL:"Giros al mes", moFeeL:"Costo de cada uno ($)",
@@ -1866,24 +1842,24 @@ es:{
   qPP:"¿Usa una tarjeta prepagada?",
   ppDef:"Tarjeta prepagada: una tarjeta a la que se le carga dinero antes de gastar. Muchas cobran cuota mensual y por cajero.",
   ppFeeL:"Cuota mensual ($)", atmTimesL:"Visitas al cajero por mes", atmFeeL:"Cobro por cajero ($)",
-  ppFree:"las cuentas BankOn tienen cajeros gratis y sin cuota mensual. bankon.org.",
+  ppFree:"una cuenta Bank On. Los cajeros de la red del banco son gratis. La cuenta cuesta $5 al mes o menos, o hasta $10 si el banco le da formas de no pagar la cuota. Búsquela en joinbankon.org/accounts.",
   creditH:"Crédito",
   creditLede:"Qué es el puntaje de crédito, cómo verlo gratis y cómo construirlo desde cero.",
   cr1H:"Qué es el puntaje de crédito",
-  cr1a:"Un número de 300 a 850. Mide una sola cosa: si usted paga lo que debe a tiempo. Caseros, compañías de teléfono y prestamistas lo revisan antes de decir que sí.",
-  cr1b:"Esto es lo que forma el número:",
+  cr1a:"Un número de 300 a 850. Muestra a los prestamistas qué tan probable es que usted pague a tiempo lo que debe. Los caseros y las compañías de teléfono también lo revisan.",
+  cr1b:"Qué cuenta para el número:",
   wb1:"Pagar a tiempo", wb2:"Cuánto de su límite usa", wb3:"Edad de sus cuentas",
   wb4:"Solicitudes nuevas", wb5:"Tipos de cuentas",
-  cr1c:"Pagar a tiempo es la parte más grande. Empiece ahí.",
+  cr1c:"Pagar a tiempo es lo que más cuenta.",
   cr2H:"Vea su reporte gratis",
   cr2a:"Un solo sitio oficial le da su reporte gratis cada semana:",
-  cr2b:". Otros sitios con nombres parecidos cobran. Ciérrelos.",
+  cr2b:". Otros sitios con nombres parecidos cobran.",
   cr2c:"El reporte muestra sus cuentas y su historial de pagos. Los errores son comunes y corregirlos es gratis. Vea \"Corrija errores\" abajo.",
   cr3H:"Construya un puntaje desde cero, en unos 6 meses",
   secDef:"Tarjeta asegurada: una tarjeta de crédito respaldada por su propio depósito.",
   cr3s1:"Deje un depósito en un banco. La mayoría de las tarjetas aseguradas empiezan en $200.",
   cr3s2:"Recibe una tarjeta con límite de $200. El depósito cubre al banco, así que aprueban fácil sin historial.",
-  cr3s3:"Ponga una sola cuenta chica en la tarjeta, como el teléfono. Mantenga el saldo bajo $60. Eso es un tercio del límite.",
+  cr3s3:"Ponga una sola cuenta chica en la tarjeta, como el teléfono. Mantenga el saldo por debajo de $60, cerca de un tercio del límite.",
   cr3s4:"Pague el saldo completo cada mes, a tiempo.",
   cr3s5:"Después de unos 6 meses así, tendrá su primer puntaje. Pregunte al banco cuándo le devuelven el depósito.",
   cr3boost:"También gratis: Experian Boost cuenta sus pagos de teléfono y servicios para su historial. Regístrese en",
@@ -1894,18 +1870,18 @@ es:{
   cr4s2:"Marque lo que esté mal.",
   cr4s3:"Presente una disputa en el sitio del buró (Equifax, Experian o TransUnion) o por correo.",
   cr4s4:"Deben responder en 30 días.",
-  cr4s5:"Pida el resultado por escrito. Un reporte corregido corrige el puntaje.",
+  cr4s5:"Pida el resultado por escrito. Quitar un error puede subir su puntaje.",
   cr5H:"Trampas que debe evitar",
-  trap1:"Compañías de \"reparación de crédito\" que cobran. Todo lo que venden, usted lo puede hacer gratis con los pasos de arriba.",
+  trap1:"Compañías de \"reparación de crédito\" que cobran. Usted puede hacer lo mismo gratis con los pasos de arriba.",
   trap2:"Préstamos payday y de título. Son ilegales en New Jersey. Si alguien le ofrece uno, no firme.",
   trap3:"Sitios de reportes que cobran. Solo annualcreditreport.com es el oficial gratis.",
   helpH:"Ayuda gratis cerca de usted",
-  helpLede:"Todo en esta página es gratis. ¿No sabe por dónde empezar? Llame al 211.",
+  helpLede:"Todo en esta página es gratis. Si no sabe por dónde empezar, llame al 211.",
   h211H:"Cualquier problema: llame al 211",
   h211a:"Gratis, 24 horas, en inglés y español. Lo conectan con comida, vivienda y ayuda con cuentas en el condado de Hudson.",
   callW:"Llame:", webW:"En línea:", applyW:"Solicite:",
   hSnapH:"Dinero para comida: NJ SNAP",
-  hSnapA:"Dinero mensual para el mercado en una tarjeta. Mucha gente que trabaja califica.",
+  hSnapA:"Dinero cada mes para comida, en una tarjeta. Mucha gente que trabaja califica.",
   hHeatH:"Calefacción y luz: LIHEAP",
   hHeatA:"Ayuda para pagar calefacción y luz, entre $300 y $400 por temporada para la mayoría que califica.",
   hFamH:"Seguro médico: NJ FamilyCare",
@@ -1913,7 +1889,7 @@ es:{
   hVitaH:"Impuestos gratis: VITA",
   eitcDef:"EITC: un reembolso de impuestos para trabajadores con pago bajo. Puede ser de miles de dólares. Los voluntarios de VITA revisan si califica.",
   hVitaA:"Voluntarios entrenados por el IRS preparan sus impuestos gratis.",
-  hVitaLocal:"Impuestos gratis en Hoboken: HOPES, 301 Garden St. Llame al 201-468-8805 o busque \"HOPES VITA\" para hacer una cita. Los sitios y horarios cambian cada temporada de impuestos — la lista siempre al día está en irs.gov (busque VITA) o al 800-906-9887.",
+  hVitaLocal:"Impuestos gratis en Hoboken: HOPES, 301 Garden St. Llame al 201-468-8805 o busque \"HOPES VITA\" para hacer una cita. Los sitios y horarios cambian cada temporada de impuestos. Para la lista actual, busque VITA en irs.gov o llame al 800-906-9887.",
   hShelH:"El Hoboken Shelter",
   hShelA:"Comidas, duchas, manejo de casos y ayuda con presupuestos. Entrada por la calle 3, por la rampa.",
   hReadyH:"Tenga esto listo cuando llame",
@@ -1926,10 +1902,10 @@ es:{
   menuTitle:"Menú",
   menuRestart:"Empezar de nuevo (esta semana)",
   restartQ:"Esto borra lo que escribió para esta semana. Las otras semanas no cambian. ¿Empezar de nuevo?",
-  restartOk:"Empezar de nuevo", restartDone:"Esta semana empieza de nuevo",
+  restartOk:"Empezar de nuevo", restartDone:"Se borró esta semana",
   eraseArm:"Toque otra vez para borrar todo",
   profilesH:"Personas",
-  profilesLede:"Para teléfonos compartidos. Cada perfil guarda su propio presupuesto, metas y cuentas. Los perfiles viven solo en este teléfono. Toque + abajo para agregar una persona.",
+  profilesLede:"Para teléfonos compartidos. Cada perfil guarda su propio presupuesto, metas y cuentas. Los perfiles viven solo en este teléfono.",
   addProfile:"Agregar un perfil", profileFull:"Este teléfono puede tener 4 perfiles. Borre uno primero.",
   profileNameQ:"Nombre para este perfil:",
   profileRenameQ:"Nuevo nombre:",
@@ -1949,15 +1925,14 @@ es:{
   themeAuto:"Automático", themeLight:"Claro", themeDark:"Oscuro",
   tsNormal:"Normal", tsLg:"Grande", tsXl:"Extra grande",
   langName:"Español",
-  ftDate:"noviembre 2026",
-  ftBy:"Hecho por Alexander G., estudiante voluntario",
+  ftDate:"diciembre 2026",
   aboutH:"Acerca de y privacidad",
   abWhatH:"Qué es esto",
   abWhat:"Money Basics le ayuda a planear una semana de dinero, ordenar cuentas cuando falta efectivo y ahorrar para una meta. Alexander G., estudiante voluntario, lo hizo para los huéspedes del Hoboken Shelter.",
   abPrivH:"Privacidad",
-  abPriv:"Esta app no tiene cuentas ni rastreo. No se conecta a internet. Lo que escribe se queda en este teléfono. Para borrarlo todo, toque ⋯ arriba y luego \"Borrar todo en este teléfono\".",
+  abPriv:"Esta app no tiene cuentas ni rastreo. No se conecta a internet. Lo que escribe se queda en este teléfono. Los enlaces se abren en su navegador. Para borrarlo todo, toque ⋯ arriba y luego \"Borrar todo en este teléfono\".",
   abDiscH:"No es asesoría financiera",
-  abDisc:"Esta app enseña destrezas generales de dinero. No es asesoría financiera. Para su situación personal, use los servicios gratis en Buscar ayuda.",
+  abDisc:"Esta app cubre destrezas generales de dinero. Para su situación personal, use los servicios gratis en Buscar ayuda.",
   abInstH:"Agregue esta app a su teléfono",
   abInst:"Se abre en pantalla completa y funciona sin internet.",
   abInstIos:"En iPhone: toque Compartir y luego \"Agregar a inicio\". En Android: toque el menú del navegador y luego \"Agregar a pantalla de inicio\".",
@@ -1969,14 +1944,14 @@ es:{
   foot1:"Hecho por Alexander G., estudiante voluntario, para los huéspedes del Hoboken Shelter.",
   foot2:"Educación general sobre el dinero, no asesoría financiera.",
   btnPrint:"Imprimir este recibo",
-  saved:"Guardado ✓", saveFailed:"Este teléfono no guardó sus cambios. Salga del modo privado o libere espacio.",
+  saved:"Guardado", saveFailed:"Este teléfono no guardó sus cambios. Salga del modo privado o libere espacio.",
   btnCancel:"Cancelar", btnOk:"Guardar", btnAdd:"Agregar", btnDelete:"Borrar", btnEraseOk:"Borrar todo",
   nameL:"Nombre", amountL:"Cantidad", presetPH:"Semana normal",
   goalNameL:"¿Para qué está ahorrando?", goalNamePH:"Botas de trabajo",
-  renameGoalT:"Cambiar el nombre de la meta", renameProfT:"Cambiar el nombre del perfil",
+  renameProfT:"Cambiar el nombre del perfil",
   tapeAdd:"PONGA SUS NÚMEROS", tapeLeft:"LE QUEDA", tapeShort:"FALTA",
   tapeOpen:"▲ ABRIR", tapeClose:"▼ CERRAR", tapeAria:"Su total",
-  rcpTitle:"SU SEMANA · MONEY BASICS", rcpInc:"ENTRA",
+  rcpTitle:function(d){ return "SEMANA DEL "+d; }, rcpInc:"ENTRA",
   rcpPlanH:"EL PLAN", rcpNowH:"AHORA MISMO",
   rcpBills:"CUENTAS", rcpGoal:"METAS",
   rcpPayingH:"PAGANDO AHORA", rcpWaitH:"PUEDE ESPERAR", stillOwedL:"AÚN DEBE",
@@ -1984,7 +1959,7 @@ es:{
   planAfter:"Llame por lo que espera antes de la fecha de pago. El 211 lo conecta con ayuda para cuentas.",
   rcpFoot:"✂ NADA ENVIADO · GUARDADO SOLO EN ESTE TELÉFONO",
   stampLeft:"LE QUEDA", stampShort:"FALTA",
-  afterEven:"Entra lo mismo que sale. Una sorpresa rompe las semanas parejas. La sección de cobros en Aprender puede encontrar espacio.",
+  afterEven:"Entra lo mismo que sale, así que cualquier gasto extra lo dejaría corto. Vea la sección de cobros en Aprender para ahorrar.",
   afterPos:"Puede agregar una parte a una meta.",
   wkThis:"Esta semana",
   wkPrevA:"Semana anterior", wkNextA:"Semana siguiente",
@@ -1995,7 +1970,7 @@ es:{
   billDelQ:function(n){ return '¿Borrar la cuenta "'+n+'"?'; },
   moneyAdded:function(a){ return "Agregó "+a+" a lo que entra"; },
   customFull:"Puede tener 6 cuentas extra. Borre una primero.",
-  legend:"LEYENDA",
+  legend:"Leyenda",
   legendKey:"Relleno: hoy · Aro: su elección · Punto: semana con cambios guardados",
   pickOk:"OK", pickPrevM:"Mes anterior", pickNextM:"Mes siguiente",
   monthsS:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
@@ -2010,18 +1985,18 @@ es:{
 };
 
 /* ================= HELPERS ================= */
-var APP_VERSION = "3.4.3"; /* keep in step with CACHE in sw.js — every push bumps both */
+var APP_VERSION = "3.6.0"; /* keep in step with CACHE in sw.js — every push bumps both */
 function $(id){ return document.getElementById(id); }
 var device, prof; // device meta + active profile data
 function L(){ return STR[device.lang]; }
 function t(k){ return L()[k]; }
 function num(id){
   var el = $(id); if (!el) return 0;
-  var v = parseFloat(String(el.value).replace(/,/g,".").replace(/[^0-9.]/g,""));
+  var v = parseFloat(cleanAmount(el.value));
   return isNaN(v) || v < 0 ? 0 : v;
 }
 function parseAmt(s){
-  var v = parseFloat(String(s||"").replace(/,/g,".").replace(/[^0-9.]/g,""));
+  var v = parseFloat(cleanAmount(s || ""));
   return isNaN(v) || v <= 0 ? 0 : v;
 }
 function fmt(n){
@@ -2094,8 +2069,8 @@ function fastTap(el, handler){
   });
 }
 
-/* every decimal field, typed or pasted: digits plus one decimal point.
-   "$1,234.56" -> 1234.56 · "12,50" (es) -> 12.50 · letters never land. */
+/* how an amount is READ: digits plus one decimal point.
+   "$1,234.56" -> 1234.56 · "2,000" -> 2000 · "12,50" (es) -> 12.50 */
 function cleanAmount(s){
   s = String(s).replace(/[^0-9.,]/g, "");
   if (s.indexOf(".") !== -1) s = s.replace(/,/g, "");
@@ -2109,7 +2084,9 @@ function cleanAmount(s){
 document.addEventListener("input", function(e){
   var el = e.target;
   if (!el || el.tagName !== "INPUT" || el.getAttribute("inputmode") !== "decimal") return;
-  var clean = cleanAmount(el.value);
+  /* letters never land, but commas stay as typed: at "2," nobody can know yet
+     whether 2,000 or 2,50 is coming, and guessing turned $2,000 into $2 */
+  var clean = el.value.replace(/[^0-9.,]/g, "");
   if (clean !== el.value) el.value = clean;
 }, true);
 
@@ -2138,6 +2115,9 @@ function seedFrom(src){
   w.bills.paid = {};
   w.bills.override = ""; w.bills.overrideOn = false;
   w.inSet = false;
+  delete w.cleared;
+  /* pay that changes: last week's money is not next week's, so the low week stands in */
+  if (prof.income.mode === "varies") w.f["money-in"] = "";
   return w;
 }
 function getWeekData(key){
@@ -2151,8 +2131,9 @@ function getWeek(){ return getWeekData(viewKey); }
    fallback the user was LOOKING AT gets stamped in (inSet stays false), so a
    week's numbers and receipt freeze the moment it becomes history. */
 function W(){
-  if (!prof.weeks[viewKey]){
+  if (!prof.weeks[viewKey] || prof.weeks[viewKey].cleared){
     var wk = getWeek();
+    delete wk.cleared;
     if (viewKey >= todayKey && parseAmt(wk.f["money-in"]) === 0){
       var p = planningIncome();
       if (p > 0) wk.f["money-in"] = String(p);
@@ -2195,7 +2176,7 @@ function effectiveIncome(key){
   if (wk.bills.overrideOn) return parseAmt(wk.bills.override);
   var v = parseAmt(wk.f["money-in"]);
   if (v > 0) return v;
-  if (key >= todayKey && !prof.weeks[key]) return planningIncome();
+  if (key >= todayKey && (!prof.weeks[key] || prof.weeks[key].cleared)) return planningIncome();
   return 0;
 }
 function billsPlannedTotal(key){
@@ -2501,7 +2482,7 @@ function closeSheet(){
   document.body.classList.remove("sheet-open");
   var wrap = $("sheet-wrap");
   wrap.className = "sheet-wrap";
-  setTimeout(function(){ wrap.hidden = true; }, 220);
+  setTimeout(function(){ if (wrap.className.indexOf(" on") === -1) wrap.hidden = true; }, 220);
   if (sheetReturnFocus && sheetReturnFocus.focus) sheetReturnFocus.focus();
 }
 function sheetOk(){
@@ -2596,12 +2577,26 @@ function applySettings(){
 }
 
 /* ================= I18N ================= */
+/* web addresses and 10-digit phone numbers inside a sentence become links */
+function setText(el, str){
+  var re = /(joinbankon\.org\/accounts|annualcreditreport\.com|\d{3}-\d{3}-\d{4})/;
+  if (!re.test(str) || el.tagName === "SUMMARY"){ el.textContent = str; return; }
+  el.textContent = "";
+  str.split(re).forEach(function(part, n){
+    if (n % 2 === 0){ el.appendChild(document.createTextNode(part)); return; }
+    var a = document.createElement("a"), tel = /^\d/.test(part);
+    a.className = "inl"; a.textContent = part;
+    a.href = (tel ? "tel:" : "https://") + part;
+    if (!tel){ a.target = "_blank"; a.rel = "noopener"; }
+    el.appendChild(a);
+  });
+}
 function applyLang(){
   applySettings();
   var nodes = document.querySelectorAll("[data-i18n]");
   for (var i=0;i<nodes.length;i++){
     var k = nodes[i].getAttribute("data-i18n");
-    if (typeof L()[k] === "string") nodes[i].textContent = L()[k];
+    if (typeof L()[k] === "string") setText(nodes[i], L()[k]);
   }
   var arias = document.querySelectorAll("[data-i18n-aria]");
   for (var ai=0;ai<arias.length;ai++) arias[ai].setAttribute("aria-label", t(arias[ai].getAttribute("data-i18n-aria")));
@@ -2676,6 +2671,8 @@ function renderWeekBar(){
   $("wk-prev").setAttribute("aria-label", t("wkPrevA"));
   $("wk-next").setAttribute("aria-label", t("wkNextA"));
   $("wk-chip-txt").textContent = away ? fmtRange(viewKey) : t("wkThis");
+  var near = Math.round((keyToDate(viewKey) - keyToDate(todayKey)) / 6048e5);
+  $("wk-chip-sub").textContent = !away ? fmtRange(viewKey) : near === 1 ? t("wkNextA") : near === -1 ? t("wkPrevA") : "";
   $("wk-chip").className = "wk-chip" + (away ? " away" : "");
 }
 function paintWeek(){
@@ -2731,7 +2728,7 @@ function closePicker(){
   var wrap = $("pick-wrap");
   wrap.className = "pick-wrap";
   document.body.classList.remove("sheet-open");
-  setTimeout(function(){ wrap.hidden = true; }, 220);
+  setTimeout(function(){ if (wrap.className.indexOf(" on") === -1) wrap.hidden = true; }, 220);
   if (pickReturnFocus && pickReturnFocus.focus) pickReturnFocus.focus();
 }
 function fmtBig(d){
@@ -2818,7 +2815,7 @@ function closeAddMenu(restoreFocus){
   var wrap = $("add-wrap");
   wrap.className = "sheet-wrap";
   document.body.classList.remove("sheet-open");
-  setTimeout(function(){ wrap.hidden = true; }, 220);
+  setTimeout(function(){ if (wrap.className.indexOf(" on") === -1) wrap.hidden = true; }, 220);
   if (restoreFocus && addReturnFocus && addReturnFocus.focus) addReturnFocus.focus();
 }
 fastTap($("fab"), openAddMenu);
@@ -2830,6 +2827,18 @@ $("add-wrap").addEventListener("keydown", function(e){
   if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
 });
+function addPersonFlow(){
+  if (device.profiles.length >= 4){ toast(t("profileFull")); return; }
+  openSheet({title:t("addProfile"), okLabel:t("btnAdd"), field1:{label:t("nameL"), max:20}, onOk:function(name){
+    if (!name) return;
+    var pid = "p" + Date.now().toString(36);
+    device.profiles.push({id:pid, name:name.slice(0,20)});
+    lsSet(pkey(pid), freshProfileData());
+    persist(true); renderProfiles(); renderYou();
+    showTab("you"); showYou("you-profiles");
+    toast(t("profileAdded"));
+  }});
+}
 $("add-wrap").addEventListener("click", function(e){
   var row = e.target.closest("[data-add]");
   if (!row) return;
@@ -2858,16 +2867,7 @@ $("add-wrap").addEventListener("click", function(e){
   } else if (kind === "goal"){
     addGoalFlow(true);
   } else if (kind === "person"){
-    if (device.profiles.length >= 4){ toast(t("profileFull")); return; }
-    openSheet({title:t("addProfile"), okLabel:t("btnAdd"), field1:{label:t("nameL"), max:20}, onOk:function(name){
-      if (!name) return;
-      var pid = "p" + Date.now().toString(36);
-      device.profiles.push({id:pid, name:name.slice(0,20)});
-      lsSet(pkey(pid), freshProfileData());
-      persist(true); renderProfiles(); renderYou();
-      showTab("you"); showYou("you-profiles");
-      toast(t("profileAdded"));
-    }});
+    addPersonFlow();
   }
 });
 
@@ -2884,7 +2884,7 @@ $("mode-varies").addEventListener("click", function(){ prof.income.mode = "varie
 
 function budgetTouched(){
   var wk = getWeekData(viewKey);
-  if (parseAmt(wk.f["money-in"]) > 0 || wk.bills.overrideOn) return true;
+  if (effectiveIncome(viewKey) > 0 || wk.bills.overrideOn) return true;
   if (wk.bills.checked.length || wk.bills.custom.length) return true;
   if (goalWeeklyTotal() > 0) return true;
   return false;
@@ -2939,6 +2939,11 @@ $("preset-chips").addEventListener("click", function(e){
       wk.bills.owed[k] = ow[k];
       if (wk.bills.checked.indexOf(+k) === -1) wk.bills.checked.push(+k);
     }
+    (p.data.custom || []).forEach(function(b, n){
+      var same = wk.bills.custom.filter(function(x){ return x.name === b.name; })[0];
+      if (same) same.owed = b.owed;
+      else if (wk.bills.custom.length < 6) wk.bills.custom.push({id:"x"+Date.now().toString(36)+n, name:b.name, owed:b.owed});
+    });
     if (p.data.other && parseAmt(p.data.other) > 0){
       var ex = null;
       for (var c=0;c<wk.bills.custom.length;c++) if (wk.bills.custom[c].id === "mig-other") ex = wk.bills.custom[c];
@@ -2967,6 +2972,7 @@ $("btn-save-preset").addEventListener("click", function(){
       var bi = wb.checked[i];
       if (String(wb.owed[bi] === undefined ? "" : wb.owed[bi]).trim() !== "") data.owed[bi] = wb.owed[bi];
     }
+    data.custom = wb.custom.map(function(b){ return {name:b.name, owed:b.owed}; });
     prof.presets.push({name:name.slice(0,30), data:data});
     renderPresets(); persist(true);
     toast(t("presetSaved"));
@@ -2982,10 +2988,16 @@ function allocate(){
   var money = availAmount();
   for (var pk in wb.paid) if (wb.paid.hasOwnProperty(pk)) money -= wb.paid[pk];
   if (money < 0) money = 0;
+  /* paid less than what is owed: the rest stays on the list, in the same place in line */
+  function paidState(paid, owed){
+    var rest = Math.max(0, Math.round((owed - paid) * 100) / 100), more = Math.min(rest, money);
+    money -= more;
+    return {state:"done", pay:paid, owed:owed, rest:rest, more:more};
+  }
   for (var i=0;i<bills.length;i++){
     if (wb.checked.indexOf(i) === -1){ out.push(null); continue; }
-    if (wb.paid[i] !== undefined){ out.push({state:"done", pay:wb.paid[i]}); continue; }
     var owed = billOwedAmt(i);
+    if (wb.paid[i] !== undefined){ out.push(paidState(wb.paid[i], owed)); continue; }
     if (owed <= 0){ out.push({state:"none"}); continue; }
     if (money >= owed){ out.push({state:"pay", pay:owed}); money -= owed; }
     else if (money > 0){ out.push({state:"part", pay:money, owed:owed}); money = 0; }
@@ -2995,7 +3007,7 @@ function allocate(){
   var custom = [];
   for (var c=0;c<wb.custom.length;c++){
     var cb = wb.custom[c], owedC = parseAmt(cb.owed);
-    if (wb.paid[cb.id] !== undefined){ custom.push({state:"done", pay:wb.paid[cb.id]}); continue; }
+    if (wb.paid[cb.id] !== undefined){ custom.push(paidState(wb.paid[cb.id], owedC)); continue; }
     if (owedC <= 0){ custom.push({state:"none"}); continue; }
     if (money >= owedC){ custom.push({state:"pay", pay:owedC}); money -= owedC; }
     else if (money > 0){ custom.push({state:"part", pay:money, owed:owedC}); money = 0; }
@@ -3019,60 +3031,76 @@ function renderAvail(){
   $("override-row").hidden = !wb.overrideOn;
   if (document.activeElement !== $("avail-override")) $("avail-override").value = wb.override;
 }
-var BILL_LOOK = [
-  {icon:"house", tone:"green"}, {icon:"zap", tone:"amber"}, {icon:"utensils", tone:"green"},
-  {icon:"bus", tone:"blue"}, {icon:"baby", tone:"purple"}, {icon:"car", tone:"blue"},
-  {icon:"phone", tone:"purple"}, {icon:"banknote", tone:"amber"}, {icon:"credit-card", tone:"purple"}
+var BILL_ICON = [
+  "house", "zap", "utensils", "bus", "baby", "car", "phone", "banknote", "credit-card"
 ];
+function payChip(key, a){
+  if (!a || a.state === "none") return "";
+  function btn(cls, amt, label, icon){
+    return '<button type="button" class="verdict-chip '+cls+'" data-pay="'+key+'" data-amt="'+amt+'">'
+      + (icon ? '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>' : '') + label + '</button>';
+  }
+  if (a.state === "done"){
+    if (a.more > 0) return btn("pay", a.pay + a.more, t("stMore")(fmt(a.more)));
+    return btn("done", 0, a.rest > 0 ? t("stDonePart")(fmt(a.pay), fmt(a.owed)) : t("stDone")(fmt(a.pay)), true);
+  }
+  if (a.state === "pay") return btn("pay", a.pay, t("stPaid")(fmt(a.pay)));
+  if (a.state === "part") return btn("part", a.pay, t("stPart")(fmt(a.pay), fmt(a.owed)));
+  return '<span class="verdict-chip waits">'+t("stWaits")+'</span>';
+}
+function amountRow(id, attr, name, value, key, a){
+  return '<div class="owed-row"><label class="sr" for="'+id+'">'+esc(name)+': '+t("owedL")+'</label>'
+    + '<div class="field"><span class="cur" aria-hidden="true">$</span>'
+    + '<input type="text" inputmode="decimal" autocomplete="off" id="'+id+'" '+attr+' value="'+esc(value||"")+'" placeholder="0"></div>'
+    + payChip(key, a) + '</div>'
+    + (a && a.state === "part" ? '<p class="script">'+t("scriptPart")(fmt(a.pay))+'</p>'
+      : a && a.state === "waits" ? '<p class="script">'+t("scriptWaits")+'</p>' : '');
+}
+/* redrawing a list must not throw away the cursor or a keyboard user's place */
+function keepFocus(box, draw){
+  var a = document.activeElement, sel = null, first = null, val, pos;
+  if (a && a !== box && box.contains(a)){
+    if (a.id) sel = "#" + a.id;
+    else {
+      sel = "";
+      for (var i=0;i<a.attributes.length;i++) if (a.attributes[i].name.indexOf("data-") === 0){
+        var one = "[" + a.attributes[i].name + '="' + a.attributes[i].value + '"]';
+        sel += one; first = first || one;
+      }
+    }
+    if (a.type === "text"){ val = a.value; pos = a.selectionStart; }
+  }
+  draw();
+  if (!sel) return;
+  var el = box.querySelector(sel) || (first && box.querySelector(first));
+  if (!el) return;
+  el.focus({preventScroll:true});
+  if (val !== undefined){ el.value = val; try { el.setSelectionRange(pos, pos); } catch(e){} }
+}
 function renderBills(){
   renderAvail();
   var bills = L().bills, alloc = allocate(), html = "", wb = getWeek().bills;
   for (var i=0;i<bills.length;i++){
     var checked = wb.checked.indexOf(i) !== -1;
-    var a = alloc[i];
-    var chipHtml = "";
-    if (a && a.state === "done") chipHtml = '<button type="button" class="verdict-chip done" data-pay="'+i+'">'+t("stDone")(fmt(a.pay))+'</button>';
-    else if (a && a.state === "pay") chipHtml = '<button type="button" class="verdict-chip pay" data-pay="'+i+'" data-amt="'+a.pay+'">'+t("stPaid")(fmt(a.pay))+'</button>';
-    else if (a && a.state === "part") chipHtml = '<button type="button" class="verdict-chip part" data-pay="'+i+'" data-amt="'+a.pay+'">'+t("stPart")(fmt(a.pay),fmt(a.owed))+'</button>';
-    else if (a && a.state === "waits") chipHtml = '<span class="verdict-chip waits">'+t("stWaits")+'</span>';
-    var look = BILL_LOOK[i] || {icon:"banknote", tone:"amber"};
-    html += '<div class="bill">'
-      + '<div class="toprow">'
-      + '<label class="tap"><input type="checkbox" data-bill="'+i+'"'+(checked?' checked':'')+'>'
-      + '<span class="cat-tile tone-'+look.tone+'" aria-hidden="true"><svg class="icon"><use href="#i-'+look.icon+'"/></svg></span>'
-      + '<span class="what"><b>'+esc(bills[i].b)+'</b><span class="why">'+esc(bills[i].w)+'</span></span>'
-      + '</label>' + chipHtml + '</div>';
-    if (checked){
-      html += '<div class="owed-row"><label for="owed-'+i+'">'+t("owedL")+'</label>'
-        + '<div class="field"><span class="cur" aria-hidden="true">$</span>'
-        + '<input type="text" inputmode="decimal" autocomplete="off" id="owed-'+i+'" data-owed="'+i+'" value="'+esc(wb.owed[i]||"")+'" placeholder="0"></div></div>';
-      if (a && a.state === "part") html += '<p class="script">'+t("scriptPart")(fmt(a.pay))+'</p>';
-      else if (a && a.state === "waits") html += '<p class="script">'+t("scriptWaits")+'</p>';
-    }
-    html += '</div>';
-  }
-  var customAlloc = allocate.custom;
-  for (var c=0;c<wb.custom.length;c++){
-    var cb = wb.custom[c], ca = customAlloc[c], cchip = "";
-    if (ca && ca.state === "done") cchip = '<button type="button" class="verdict-chip done" data-pay="'+cb.id+'">'+t("stDone")(fmt(ca.pay))+'</button>';
-    else if (ca && ca.state === "pay") cchip = '<button type="button" class="verdict-chip pay" data-pay="'+cb.id+'" data-amt="'+ca.pay+'">'+t("stPaid")(fmt(ca.pay))+'</button>';
-    else if (ca && ca.state === "part") cchip = '<button type="button" class="verdict-chip part" data-pay="'+cb.id+'" data-amt="'+ca.pay+'">'+t("stPart")(fmt(ca.pay),fmt(ca.owed))+'</button>';
-    else if (ca && ca.state === "waits") cchip = '<span class="verdict-chip waits">'+t("stWaits")+'</span>';
     html += '<div class="bill"><div class="toprow">'
-      + '<span class="tap">'
-      + '<span class="cat-tile tone-amber" aria-hidden="true"><svg class="icon"><use href="#i-banknote"/></svg></span>'
-      + '<span class="what"><b>'+esc(cb.name)+'</b></span>'
-      + '</span>' + cchip
+      + '<label class="tap"><input type="checkbox" data-bill="'+i+'"'+(checked?' checked':'')+'>'
+      + '<span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-'+(BILL_ICON[i] || "banknote")+'"/></svg></span>'
+      + '<span class="what"><b>'+esc(bills[i].b)+'</b><span class="why">'+esc(bills[i].w)+'</span></span>'
+      + '</label></div>'
+      + (checked ? amountRow("owed-"+i, 'data-owed="'+i+'"', bills[i].b, wb.owed[i], i, alloc[i]) : '')
+      + '</div>';
+  }
+  for (var c=0;c<wb.custom.length;c++){
+    var cb = wb.custom[c];
+    html += '<div class="bill"><div class="toprow"><span class="tap added">'
+      + '<span class="cat-tile" aria-hidden="true"><svg class="icon"><use href="#i-banknote"/></svg></span>'
+      + '<span class="what"><b>'+esc(cb.name)+'</b></span></span>'
       + '<button type="button" class="iconbtn" data-cdel="'+c+'" aria-label="'+esc(t("billDelQ")(cb.name))+'"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg></button>'
       + '</div>'
-      + '<div class="owed-row"><label for="cowed-'+c+'">'+t("owedL")+'</label>'
-      + '<div class="field"><span class="cur" aria-hidden="true">$</span>'
-      + '<input type="text" inputmode="decimal" autocomplete="off" id="cowed-'+c+'" data-cowed="'+c+'" value="'+esc(cb.owed||"")+'" placeholder="0"></div></div>';
-    if (ca && ca.state === "part") html += '<p class="script">'+t("scriptPart")(fmt(ca.pay))+'</p>';
-    else if (ca && ca.state === "waits") html += '<p class="script">'+t("scriptWaits")+'</p>';
-    html += '</div>';
+      + amountRow("cowed-"+c, 'data-cowed="'+c+'"', cb.name, cb.owed, cb.id, allocate.custom[c])
+      + '</div>';
   }
-  $("bill-list").innerHTML = html;
+  keepFocus($("bill-list"), function(){ $("bill-list").innerHTML = html; });
 }
 $("bill-list").addEventListener("change", function(e){
   var cb = e.target.closest("[data-bill]");
@@ -3081,7 +3109,7 @@ $("bill-list").addEventListener("change", function(e){
   var wb = W().bills;
   var pos = wb.checked.indexOf(i);
   if (cb.checked && pos === -1) wb.checked.push(i);
-  if (!cb.checked && pos !== -1) wb.checked.splice(pos,1);
+  if (!cb.checked && pos !== -1){ wb.checked.splice(pos,1); delete wb.paid[i]; }
   renderBills(); calcAll(); queueSave();
 });
 $("bill-list").addEventListener("input", function(e){
@@ -3096,16 +3124,7 @@ function refreshBillChips(){
   // cheap path: recompute allocation and redraw chips + scripts by full render on blur;
   // while typing, only tape + chips text change matters, so re-render is deferred
   clearTimeout(refreshBillChips.t);
-  refreshBillChips.t = setTimeout(function(){
-    var focused = document.activeElement && document.activeElement.id;
-    var focusVal = focused && document.activeElement.value, selEnd = 0;
-    if (focused && document.activeElement.setSelectionRange) selEnd = document.activeElement.selectionStart;
-    renderBills();
-    if (focused && $(focused)){
-      var el = $(focused); el.focus();
-      if (el.setSelectionRange && focusVal !== undefined){ try{ el.setSelectionRange(selEnd, selEnd); }catch(err){} }
-    }
-  }, 350);
+  refreshBillChips.t = setTimeout(renderBills, 350);
 }
 $("bill-list").addEventListener("click", function(e){
   var del = e.target.closest("[data-cdel]");
@@ -3125,8 +3144,8 @@ $("bill-list").addEventListener("click", function(e){
   if (!b) return;
   var i = b.getAttribute("data-pay"); /* fixed bills: index string; custom: id */
   var wb = W().bills;
-  if (wb.paid[i] !== undefined) delete wb.paid[i];
-  else wb.paid[i] = parseFloat(b.getAttribute("data-amt")) || 0;
+  var amt = parseFloat(b.getAttribute("data-amt")) || 0; /* 0 means undo */
+  if (amt > 0) wb.paid[i] = amt; else delete wb.paid[i];
   renderBills(); calcAll(); queueSave();
 });
 $("btn-override").addEventListener("click", function(){
@@ -3142,19 +3161,20 @@ $("avail-override").addEventListener("input", function(){
   W().bills.override = this.value;
   renderAvail(); refreshBillChips(); calcAll(); queueSave();
 });
-/* what is still owed on every checked or added bill that isn't marked paid */
+/* what is still owed on every checked or added bill, after what was paid on it */
 function owedRemaining(){
   var wb = getWeek().bills, s = 0, i;
   for (i=0;i<wb.checked.length;i++)
-    if (wb.paid[wb.checked[i]] === undefined) s += parseAmt(wb.owed[wb.checked[i]]);
+    s += Math.max(0, parseAmt(wb.owed[wb.checked[i]]) - (wb.paid[wb.checked[i]] || 0));
   for (i=0;i<wb.custom.length;i++)
-    if (wb.paid[wb.custom[i].id] === undefined) s += parseAmt(wb.custom[i].owed);
+    s += Math.max(0, parseAmt(wb.custom[i].owed) - (wb.paid[wb.custom[i].id] || 0));
   return s;
 }
 /* LEFT AFTER PAYING: negative exactly when the week cannot cover what is owed */
 function leftAfterPaying(){ return availAmount() - paidSum() - owedRemaining(); }
 
 /* ================= GOALS ================= */
+var goalEdit = -1; /* which goal has its edit fields open */
 function goalPct(g){
   return g.target>0 ? Math.min(100, Math.round(g.saved/g.target*100)) : 0;
 }
@@ -3166,22 +3186,12 @@ function renderGoals(){
     var g = prof.goals[i], pct = goalPct(g), left = Math.max(0, g.target-g.saved);
     html += '<div class="card goal-card" data-goal="'+i+'">'
       + '<div class="goal-top"><b>'+esc(g.name)+'</b>'
-      + '<button type="button" class="iconbtn" data-grename="'+i+'" aria-label="'+t("goalRenameQ")+'"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button>'
-      + '<button type="button" class="iconbtn" data-gdel="'+i+'" aria-label="'+esc(t("goalDelQ")(g.name))+'"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg></button>'
+      + '<button type="button" class="iconbtn" data-gedit="'+i+'" aria-expanded="'+(goalEdit === i)+'" aria-label="'+esc(t("goalEditA")(g.name))+'"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button>'
       + '</div>'
-      + '<div class="grid2">'
-      + '<div class="row"><label for="gt-'+i+'">'+t("goalTargetL")+'</label><div class="field"><span class="cur" aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" id="gt-'+i+'" data-gtarget="'+i+'" value="'+(g.target||"")+'" placeholder="0"></div></div>'
-      + '<div class="row"><label for="gs-'+i+'">'+t("goalSavedL")+'</label><div class="field"><span class="cur" aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" id="gs-'+i+'" data-gsaved="'+i+'" value="'+(g.saved||"")+'" placeholder="0"></div></div>'
-      + '</div>'
-      + '<div class="chips">'
-      + '<button type="button" class="chip" data-gadd="'+i+'" data-amt="5">+ $5</button>'
-      + '<button type="button" class="chip" data-gadd="'+i+'" data-amt="10">+ $10</button>'
-      + (g.chip ? '<button type="button" class="chip" data-gadd="'+i+'" data-amt="'+g.chip+'">+ '+fmt(g.chip)+'</button>' : '')
-      + '<button type="button" class="chip" data-gchip="'+i+'"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>'+t("chipCustom")+'</button>'
-      + '</div>'
+      + '<p class="goal-sum"><strong>'+fmt(g.saved)+'</strong> '+(g.target>0 ? t("goalOf")(fmt(g.target)) : t("goalSavedOnly"))+'</p>'
       + '<div class="goal-bar" role="img" aria-label="'+pct+'%"><div class="goal-fill" style="transform:scaleX('+(pct/100)+')"></div></div>'
       + '<div class="goal-read"><span class="pct">'+pct+'%</span><span>'
-      + (g.target>0 ? (pct>=100 ? t("goalMet") : fmt(left)+" "+t("goalTo")) : "") + '</span></div>';
+      + (g.target>0 ? (pct>=100 ? t("goalMet") : device.lang === "es" ? t("goalTo")+" "+fmt(left) : fmt(left)+" "+t("goalTo")) : "") + '</span></div>';
     if (g.target>0 && left>0){
       /* a goal with a weekly set-aside paces on the COMMITTED amount, never on leftover */
       if (g.plan && g.plan.amt > 0){
@@ -3192,15 +3202,29 @@ function renderGoals(){
         if (weeks2 <= 104) html += '<div class="goal-weeks">'+t("weeksAway")(weeks2, fmt(spare))+'</div>';
       }
     }
-    html += '<div class="plan-line">'
+    html += '<div class="chips">'
+      + '<button type="button" class="chip" data-gadd="'+i+'" data-amt="5">+ $5</button>'
+      + '<button type="button" class="chip" data-gadd="'+i+'" data-amt="10">+ $10</button>'
+      + (g.chip && g.chip !== 5 && g.chip !== 10 ? '<button type="button" class="chip" data-gadd="'+i+'" data-amt="'+g.chip+'">+ '+fmt(g.chip)+'</button>' : '')
+      + '<button type="button" class="chip" data-gchip="'+i+'">'+t("chipCustom")+'</button>'
+      + '</div>'
+      + '<div class="plan-line">'
       + '<span class="grow">'+t("planL")
       + (g.plan ? ' · '+fmt(g.plan.amt)+' · '+L().daysPl[g.plan.day] : '')
       + '<span class="hint">'+t("planNote")+'</span></span>'
       + '<button type="button" class="switch" role="switch" aria-checked="'+(g.plan?'true':'false')+'" data-gplan="'+i+'" aria-label="'+t("planL")+'"></button>'
-      + '</div>'
       + '</div>';
+    if (goalEdit === i) html += '<div class="goal-edit">'
+      + '<div class="row"><label for="gn-'+i+'">'+t("nameL")+'</label><input type="text" autocomplete="off" maxlength="30" id="gn-'+i+'" data-gname="'+i+'" value="'+esc(g.name)+'"></div>'
+      + '<div class="grid2">'
+      + '<div class="row"><label for="gt-'+i+'">'+t("goalTargetL")+'</label><div class="field"><span class="cur" aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" id="gt-'+i+'" data-gtarget="'+i+'" value="'+(g.target||"")+'" placeholder="0"></div></div>'
+      + '<div class="row"><label for="gs-'+i+'">'+t("goalSavedL")+'</label><div class="field"><span class="cur" aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" id="gs-'+i+'" data-gsaved="'+i+'" value="'+(g.saved||"")+'" placeholder="0"></div></div>'
+      + '</div>'
+      + '<button type="button" class="btn del" data-gdel="'+i+'">'+t("goalDelBtn")+'</button>'
+      + '</div>';
+    html += '</div>';
   }
-  list.innerHTML = html;
+  keepFocus(list, function(){ list.innerHTML = html; });
   $("goals-empty").hidden = prof.goals.length > 0;
   renderGoalDue();
 }
@@ -3212,6 +3236,7 @@ function addGoalFlow(goTab){
     onOk:function(name, target){
       if (!name) return;
       prof.goals.push({name:name.slice(0,30), target:target, saved:0, chip:0, plan:null});
+      goalEdit = target > 0 ? -1 : prof.goals.length - 1; /* no amount yet: open the field for it */
       renderGoals(); persist(true); calcAll();
       if (goTab) showTab("goals");
       toast(t("goalAdded"));
@@ -3228,17 +3253,21 @@ $("goal-list").addEventListener("click", function(e){
   } else if ((b = e.target.closest("[data-gchip]"))){
     var gi = +b.getAttribute("data-gchip");
     openSheet({title:t("chipCustom"), field2:{label:t("amountL")}, onOk:function(_, v){
-      if (v > 0){ prof.goals[gi].chip = v; renderGoals(); persist(true); }
+      if (v <= 0) return;
+      var g3 = prof.goals[gi];
+      g3.chip = v; /* and it stays as a button for next time */
+      g3.saved = Math.round((g3.saved + v)*100)/100;
+      renderGoals(); persist(true); calcAll();
+      toast(t("addedTo")(fmt(v), g3.name));
     }});
-  } else if ((b = e.target.closest("[data-grename]"))){
-    var gr = +b.getAttribute("data-grename");
-    openSheet({title:t("renameGoalT"), field1:{label:t("nameL"), value:prof.goals[gr].name}, onOk:function(name){
-      if (name){ prof.goals[gr].name = name.slice(0,30); renderGoals(); persist(true); toast(t("goalRenamed")); }
-    }});
+  } else if ((b = e.target.closest("[data-gedit]"))){
+    var gr = +b.getAttribute("data-gedit");
+    goalEdit = goalEdit === gr ? -1 : gr;
+    renderGoals();
   } else if ((b = e.target.closest("[data-gdel]"))){
     var gd = +b.getAttribute("data-gdel");
     openSheet({title:t("goalDelQ")(prof.goals[gd].name), okLabel:t("btnDelete"), danger:true, onOk:function(){
-      prof.goals.splice(gd,1);
+      prof.goals.splice(gd,1); goalEdit = -1;
       renderGoals(); persist(true); calcAll();
       toast(t("goalDeleted"));
     }});
@@ -3254,21 +3283,20 @@ $("goal-list").addEventListener("click", function(e){
 });
 $("goal-list").addEventListener("input", function(e){
   var ti2;
-  if ((ti2 = e.target.closest("[data-gtarget]"))) prof.goals[+ti2.getAttribute("data-gtarget")].target = parseAmt(ti2.value);
+  if ((ti2 = e.target.closest("[data-gname]"))) prof.goals[+ti2.getAttribute("data-gname")].name = ti2.value.trim() || prof.goals[+ti2.getAttribute("data-gname")].name;
+  else if ((ti2 = e.target.closest("[data-gtarget]"))) prof.goals[+ti2.getAttribute("data-gtarget")].target = parseAmt(ti2.value);
   else if ((ti2 = e.target.closest("[data-gsaved]"))) prof.goals[+ti2.getAttribute("data-gsaved")].saved = parseAmt(ti2.value);
   else return;
   clearTimeout(renderGoals.t);
-  renderGoals.t = setTimeout(function(){
-    var focused = document.activeElement && document.activeElement.id;
-    renderGoals();
-    if (focused && $(focused)) $(focused).focus();
-  }, 700);
+  renderGoals.t = setTimeout(renderGoals, 700);
   calcAll(); queueSave();
 });
+/* counting by date, so a Friday plan is due on Friday morning, not 24 hours later */
+function dayStart(x){ var d = new Date(x); d.setHours(0,0,0,0); return d; }
 /* missed scheduled adds */
 function weeksMissed(plan){
   var now = new Date(), last = new Date(plan.last || Date.now());
-  var count = 0, d = new Date(last);
+  var count = 0, d = dayStart(last);
   d.setDate(d.getDate()+1);
   for (; d <= now && count < 8; d.setDate(d.getDate()+1)){
     if (d.getDay() === plan.day) count++;
@@ -3362,7 +3390,7 @@ function closeMenu(restoreFocus){
   var wrap = $("menu-wrap");
   wrap.className = "sheet-wrap";
   document.body.classList.remove("sheet-open");
-  setTimeout(function(){ wrap.hidden = true; }, 220);
+  setTimeout(function(){ if (wrap.className.indexOf(" on") === -1) wrap.hidden = true; }, 220);
   if (restoreFocus && menuReturnFocus && menuReturnFocus.focus) menuReturnFocus.focus();
 }
 $("menu-btn").addEventListener("click", openMenu);
@@ -3377,6 +3405,8 @@ $("menu-wrap").addEventListener("keydown", function(e){
 $("menu-people").addEventListener("click", function(){ closeMenu(false); renderProfiles(); showTab("you"); showYou("you-profiles"); });
 $("menu-settings").addEventListener("click", function(){ closeMenu(false); showTab("you"); showYou("you-settings"); });
 $("menu-about").addEventListener("click", function(){ closeMenu(false); showTab("you"); showYou("you-about"); });
+$("btn-first-goal").addEventListener("click", function(){ addGoalFlow(false); });
+$("btn-add-profile").addEventListener("click", addPersonFlow);
 $("menu-help").addEventListener("click", function(){
   closeMenu(false);
   showTab("learn");
@@ -3386,7 +3416,9 @@ $("menu-help").addEventListener("click", function(){
 $("menu-restart").addEventListener("click", function(){
   closeMenu(false);
   openSheet({title:t("menuRestart"), message:t("restartQ"), okLabel:t("restartOk"), danger:true, onOk:function(){
-    delete prof.weeks[todayKey];
+    /* a saved blank: deleting the week would refill it from the one before */
+    prof.weeks[todayKey] = blankWeek();
+    prof.weeks[todayKey].cleared = true;
     if (viewKey === todayKey) paintWeek(); else renderWeekBar();
     renderGoals(); persist(true);
     toast(t("restartDone"));
@@ -3403,8 +3435,8 @@ function renderProfiles(){
   for (var i=0;i<device.profiles.length;i++){
     var p = device.profiles[i], isActive = p.id === device.active;
     html += '<div class="rowitem static">'
-      + '<span class="avatar" style="width:36px;height:36px;font-size:1rem">'+esc(profileName(p).charAt(0).toUpperCase())+'</span>'
-      + '<button type="button" class="grow" style="background:none;border:none;text-align:left;font:inherit;font-weight:600;cursor:pointer;min-height:48px" data-pswitch="'+i+'">'
+      + '<span class="avatar" aria-hidden="true">'+esc(profileName(p).charAt(0).toUpperCase())+'</span>'
+      + '<button type="button" class="grow profile-pick" data-pswitch="'+i+'">'
       + esc(profileName(p)) + (isActive ? ' <span class="val">· '+t("activeMark")+'</span>' : '') + '</button>'
       + '<button type="button" class="iconbtn" data-prename="'+i+'" aria-label="'+t("profileRenameQ")+'"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button>'
       + (device.profiles.length > 1 ? '<button type="button" class="iconbtn" data-pdel="'+i+'" aria-label="'+esc(t("profileDelQ")(profileName(p)))+'"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg></button>' : '')
@@ -3422,7 +3454,7 @@ $("profile-list").addEventListener("click", function(e){
       prof = migrateProfile(lsGet(pkey(p.id)) || freshProfileData());
       viewKey = todayKey; /* a different person's timeline opens on today */
       persist(false);
-      profToFields(); setModeUI(prof.income.mode); applyLang();
+      goalEdit = -1; profToFields(); setModeUI(prof.income.mode); applyLang(); checkReminder();
       toast(t("profileSwitched")(profileName(p)));
     }
     renderProfiles(); renderYou();
@@ -3440,7 +3472,7 @@ $("profile-list").addEventListener("click", function(e){
         device.active = device.profiles[0].id;
         prof = migrateProfile(lsGet(pkey(device.active)) || freshProfileData());
         viewKey = todayKey;
-        profToFields(); setModeUI(prof.income.mode); applyLang();
+        goalEdit = -1; profToFields(); setModeUI(prof.income.mode); applyLang(); checkReminder();
       }
       persist(false); renderProfiles(); renderYou();
       toast(t("profileDeleted"));
@@ -3489,6 +3521,7 @@ $("set-reminder").addEventListener("click", function(){
 });
 $("rem-day").addEventListener("change", function(){
   prof.reminder.day = +this.value;
+  prof.reminder.lastAck = Date.now(); /* a day already gone this week is not a missed one */
   persist(true);
 });
 $("set-erase").addEventListener("click", function(){
@@ -3513,7 +3546,7 @@ function doErase(){
 function reminderDue(){
   if (!prof.reminder.on) return false;
   var last = new Date(prof.reminder.lastAck || 0), now = new Date();
-  var d = new Date(last); d.setDate(d.getDate()+1);
+  var d = dayStart(last); d.setDate(d.getDate()+1);
   for (; d <= now; d.setDate(d.getDate()+1)){
     if (d.getDay() === prof.reminder.day) return true;
   }
@@ -3521,6 +3554,7 @@ function reminderDue(){
 }
 function clearBadge(){ $("you-badge").className = "badge"; }
 function checkReminder(){
+  $("reminder-banner").hidden = true; clearBadge(); /* it belongs to the person using the phone now */
   if (!reminderDue()) return;
   $("reminder-text").textContent = t("remBanner");
   $("reminder-banner").hidden = false;
@@ -3560,7 +3594,10 @@ fastTap($("tape-bar"), function(){
 $("scrim").addEventListener("click", closeTape);
 document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ if (pickerOpen()) closePicker(); else if (menuOpen()) closeMenu(true); else if (addMenuOpen()) closeAddMenu(true); else if (sheetCfg) closeSheet(); else closeTape(); } });
 
-function tapeVisible(){ return activeTab === "budget" || activeTab === "bills" || activeTab === "goals"; }
+/* on a wide screen the receipt stands open beside every page */
+var wideMq = window.matchMedia("(min-width: 1160px)");
+if (wideMq.addEventListener) wideMq.addEventListener("change", function(){ closeTape(); updateTape(); });
+function tapeVisible(){ return wideMq.matches || activeTab === "budget" || activeTab === "bills" || activeTab === "goals"; }
 /* ONE headline everywhere: the plan verdict; any shortfall reads SHORT $Z,
    right-now shortfall winning over plan shortfall */
 function updateTape(){
@@ -3585,7 +3622,7 @@ function updateTape(){
 }
 /* ONE RECEIPT, identical on every tab: THE PLAN, then RIGHT NOW, then goals progress */
 function renderReceipt(){
-  $("rcp-title").textContent = t("rcpTitle");
+  $("rcp-title").textContent = t("rcpTitle")(fmtRange(viewKey).toUpperCase());
   var A = effectiveIncome(viewKey), B = billsPlannedTotal(viewKey), C = goalWeeklyTotal(), D = A - B - C;
   var wb = getWeek().bills, alloc = allocate(), custom = allocate.custom, bills = L().bills;
   function line(lbl, amt, cls, sub){
@@ -3594,7 +3631,7 @@ function renderReceipt(){
   function money(nv){ return nv < 0 ? "−"+fmt(-nv) : fmt(nv); }
   var h = '<div class="sect">'+t("rcpPlanH")+'</div>';
   h += line(t("rcpInc"), fmt(A));
-  h += line(t("rcpBills"), "−"+fmt(B));
+  h += line(t("rcpBills"), money(-B));
   if (C > 0) h += line(t("rcpGoal"), "−"+fmt(C));
   h += '<div class="line total"><span class="lbl">'+t("stampLeft")+'</span><span class="amt'+(D<0?' neg':'')+'">'+money(D)+'</span></div>';
   h += '<div class="sect">'+t("rcpNowH")+'</div>';
@@ -3602,11 +3639,13 @@ function renderReceipt(){
   var paying = [], waiting = [];
   function bucket(name, a, owedNow){
     if (!a) return;
-    if (a.state === "none"){ paying.push(line(esc(name.toUpperCase()), t("stPaid")("").trim())); return; }
-    if (a.state === "done"){ paying.push(line(esc(name.toUpperCase()), "✓ "+fmt(a.pay))); return; }
+    if (a.state === "none"){ paying.push(line(esc(name.toUpperCase()), fmt(0))); return; }
+    if (a.state === "done"){ paying.push(line(esc(name.toUpperCase()), "✓ "+fmt(a.pay)));
+      if (a.rest > 0) paying.push(line(t("stillOwedL"), "−"+fmt(a.rest), "neg", true));
+      return; }
     if (a.state === "pay") paying.push(line(esc(name.toUpperCase()), fmt(a.pay)));
     else if (a.state === "part"){
-      paying.push(line(esc(name.toUpperCase()), t("stPart")(fmt(a.pay), fmt(a.owed))));
+      paying.push(line(esc(name.toUpperCase()), fmt(a.pay)));
       paying.push(line(t("stillOwedL"), "−"+fmt(a.owed - a.pay), "neg", true));
     }
     else if (a.state === "waits") waiting.push(line(esc(name.toUpperCase()), fmt(a.owed)));
@@ -3646,33 +3685,30 @@ function goalsDept(standalone){
 }
 
 /* ================= HERO ================= */
-var TONE_VAR = {green:"--acc-green", amber:"--acc-amber", blue:"--acc-blue", purple:"--acc-purple"};
 function renderHero(){
   var A = effectiveIncome(viewKey), B = billsPlannedTotal(viewKey), C = goalWeeklyTotal(), D = A - B - C;
   $("hero-in-l").textContent = t("heroInL");
   $("hero-out-l").textContent = t("heroOutL");
   $("hero-in-fig").textContent = fmt(A);
   $("hero-out-fig").textContent = fmt(B + C);
-  var line = $("hero-line");
-  if (!budgetTouched()){
-    line.textContent = t("heroLineEmpty"); line.className = "hero-line zero";
-  } else if (D >= 0){
-    line.textContent = t("heroLineLeft")(fmt(D)); line.className = "hero-line";
-  } else {
-    line.textContent = t("heroLineShort")(fmt(-D)); line.className = "hero-line neg";
-  }
+  var touched = budgetTouched();
+  $("hero").className = "hero" + (!touched ? " zero" : D < 0 ? " neg" : "");
+  $("hero-left-l").textContent = t(!touched ? "heroLineEmpty" : D < 0 ? "heroShortL" : "heroLeftL");
+  $("hero-left").textContent = fmt(Math.abs(D));
+  $("budget-lede").hidden = touched; /* the how-to goes once there is something to read */
+  /* one block per bill; goals take the money green */
   var segs = "", wb = getWeek().bills, i, v;
+  function billSeg(v){
+    return '<span style="width:'+Math.min(100, v/A*100)+'%; background:var(--seg-2)"></span>';
+  }
   if (A > 0){
     for (i=0;i<wb.checked.length;i++){
       v = parseAmt(wb.owed[wb.checked[i]]);
-      if (v > 0){
-        var look = BILL_LOOK[wb.checked[i]] || {tone:"amber"};
-        segs += '<span style="width:'+Math.min(100, v/A*100)+'%; background:var('+TONE_VAR[look.tone]+')"></span>';
-      }
+      if (v > 0) segs += billSeg(v);
     }
     for (i=0;i<wb.custom.length;i++){
       v = parseAmt(wb.custom[i].owed);
-      if (v > 0) segs += '<span style="width:'+Math.min(100, v/A*100)+'%; background:var(--line-strong)"></span>';
+      if (v > 0) segs += billSeg(v);
     }
     if (C > 0) segs += '<span style="width:'+Math.min(100, C/A*100)+'%; background:var(--money)"></span>';
   }
@@ -3704,6 +3740,18 @@ $("money-in").addEventListener("input", function(){
   wk.f["money-in"] = this.value;
   wk.inSet = parseAmt(this.value) > 0; /* only THIS field and the + money add mint a real week */
   calcAll(); queueSave();
+});
+/* 12 months over 52 weeks, rounded down so the plan never counts money that isn't there */
+$("btn-monthly").addEventListener("click", function(){
+  openSheet({title:t("monthlyT"), message:t("monthlyMsg"), okLabel:t("monthlyOk"), field2:{label:t("monthlyL")}, onOk:function(_, monthly){
+    var weekly = Math.floor(monthly * 12 / 52);
+    if (weekly <= 0) return;
+    var wk = W();
+    wk.f["money-in"] = String(weekly);
+    wk.inSet = true;
+    profToFields(); calcAll(); persist(true);
+    toast(t("monthlyDone")(fmt(weekly)));
+  }});
 });
 $("inc-low").addEventListener("input", function(){
   prof.income.low = this.value; /* profile setting: no week materializes */
