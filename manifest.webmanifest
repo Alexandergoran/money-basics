@@ -1,12 +1,12 @@
 {
   "name": "Money Basics",
   "short_name": "Money Basics",
-  "description": "A free, private money app. Plan your week, sort your bills, save toward a goal. Nothing you type leaves your phone.",
+  "description": "A free, private money app. See what to pay first and what is left. What you type stays on your phone.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#15181D",
-  "theme_color": "#15181D",
+  "background_color": "#F6F7F6",
+  "theme_color": "#F6F7F6",
   "lang": "en",
   "icons": [
     {
